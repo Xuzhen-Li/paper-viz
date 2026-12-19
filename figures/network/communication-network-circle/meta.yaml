@@ -1,0 +1,27 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: Circular cell-cell communication network
+title_zh: 细胞通讯环形网络图
+slug: communication-network-circle
+category: network
+tags:
+  - cell-communication
+  - network
+  - circular
+  - single-cell
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  source: data.csv 中边的发送细胞群（字符串）
+  target: data.csv 中边的接收细胞群（字符串）
+  weight: 通讯强度（数值）
+  node: data_nodes.csv 中的细胞群名称（字符串）
+  n_cells: 该群细胞数，决定节点大小（整数）
+when_to_use: 总览若干细胞群之间的定向通讯时用：节点排成一圈，节点大小表示细胞数，有向弧的宽度表示通讯强度，弧的颜色跟发送群一致，群名直接写在圈外。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时替换 `data.csv` 与 `data_nodes.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`node_order`、`node_cols`、`node_scale`、`edge_lw_min`、`edge_lw_max`、`label_radius`。本图为单个 2×2 面板（89 × 89 mm），导出时字号自动 +2 pt。
+lang: Python
+style: house
+cells: 2x2
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.

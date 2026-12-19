@@ -1,0 +1,26 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: UMAP with 2-D density contours
+title_zh: 带二维密度等高线的 UMAP
+slug: umap-density-contour
+category: dimension-reduction
+tags:
+  - umap
+  - density
+  - contour
+  - single-cell
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  cell: 细胞编号（字符串）
+  condition: 条件名称（字符串）
+  umap1: UMAP 第一维坐标（数值）
+  umap2: UMAP 第二维坐标（数值）
+when_to_use: 比较两种条件在同一 UMAP 上的细胞聚集位置时用：浅色点为单个细胞，暖色填色和黑色等高线表示二维核密度，便于看出哪一团在刺激后变密或移位。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`conditions`、`bandwidth`（核宽度）、`n_levels`、`point_alpha`。本图 2×1 格（89 × 43 mm）：两个条件并排，正方形 UMAP 面板刚好铺满这一档；若用 2×2，面板上下会空出大块空白。
+lang: Python
+style: house
+cells: 2x1
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.

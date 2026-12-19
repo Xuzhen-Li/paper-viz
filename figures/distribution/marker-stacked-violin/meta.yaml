@@ -1,0 +1,26 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: Stacked violin of marker genes across clusters
+title_zh: 标记基因在细胞群间的堆叠小提琴图
+slug: marker-stacked-violin
+category: distribution
+tags:
+  - stacked-violin
+  - marker-gene
+  - single-cell
+  - cluster
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  cell: 细胞编号（字符串）
+  cluster: 细胞群名称（字符串）
+  gene: 标记基因名（字符串）
+  expression: 对数归一化表达量（数值）
+when_to_use: 比较多个标记基因在各细胞群中的表达分布时用：每一行是一个基因，每一列是一个细胞群，小提琴宽度表示该群内表达密度，白线为中位数。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`cluster_order`、`gene_order`、`cluster_cols`、`violin_half`、`kde_bw`。本图 4×2 格（183 × 89 mm），因为 8 个基因 × 6 个群在更窄画布上会挤在一起。
+lang: Python
+style: house
+cells: 4x2
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.

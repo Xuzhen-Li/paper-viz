@@ -1,0 +1,26 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: Temporal cell-type abundance with confidence bands
+title_zh: 细胞类型丰度随时间变化（带置信带）
+slug: temporal-cell-abundance
+category: composition
+tags:
+  - time-series
+  - cell-abundance
+  - single-cell
+  - confidence-interval
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  day: 采样日（整数）
+  replicate: 重复样本编号（字符串）
+  cell_type: 细胞类型（字符串）
+  proportion: 该重复中该类型的比例（0 到 1）
+when_to_use: 追踪若干细胞类型在时间或处理后的丰度变化时用：每条线是重复样本的平均比例，同色浅带是 95% 置信区间，类型名用同色写在终点右侧。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`type_order`、`type_cols`、`ci_z`、`label_nudge`。本图 2×2 格（89 × 89 mm）：默认折线是 2×1，但 6 条带置信带的曲线和终点标签需要更高的面板。
+lang: Python
+style: house
+cells: 2x2
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.

@@ -1,0 +1,26 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: Ligand-receptor communication dot plot
+title_zh: 配体-受体通讯气泡图
+slug: ligand-receptor-dot
+category: network
+tags:
+  - ligand-receptor
+  - cell-communication
+  - dot-plot
+  - single-cell
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  pair: 配体-受体对名称（字符串）
+  route: 发送细胞群与接收细胞群，写作 Sender>Receiver（字符串）
+  strength: 通讯强度（数值）
+  pvalue: 置换或检验 P 值（数值）
+when_to_use: 展示哪些配体-受体对在哪些细胞群之间显著通讯时用：横轴为发送群到接收群，纵轴为配体-受体对，点的颜色表示强度，点的大小表示 -log10 P；P > 0.05 的点画成浅灰。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`pair_order`、`route_order`、`p_cut`、`size_min`、`size_max`。本图 4×2 格（183 × 89 mm）：8 列发送-接收标签在 2×2 宽度里会挤在一起，点大小图例也放不进框内。
+lang: Python
+style: house
+cells: 4x2
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.
