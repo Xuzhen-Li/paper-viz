@@ -1,26 +1,55 @@
 # paper-viz
 
-paper-viz is a free MIT R library of journal-style scientific figures with plotting code and synthetic sample data. An AI agent finds a figure with tools/find_figure.py or catalog.json, copies that folder, replaces data.csv without renaming the declared columns, edits the parameters at the top of plot.R, and renders with Rscript. There are also 20 draw.io schematics with editable SVG in their own section.
+paper-viz is a free MIT R library of journal-style scientific figures with plotting code and synthetic sample data. An AI agent finds a figure with tools/find_figure.py or catalog.json, copies that folder, replaces data.csv without renaming the declared columns, edits the parameters at the top of plot.R, and renders with Rscript. There are also 45 draw.io schematics with editable SVG in their own section.
 
 - [README](https://github.com/Xuzhen-Li/paper-viz/blob/main/README.md)
 - [AGENTS.md](https://github.com/Xuzhen-Li/paper-viz/blob/main/AGENTS.md)
 - [catalog.json](https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/catalog.json)
 
+- [Decision curve analysis of two prediction models](https://xuzhen-li.github.io/paper-viz/#decision-curve): 评价预测模型在不同干预阈值下是否值得用时用：横轴是阈值概率，纵轴是净获益，灰线为全部干预、黑线为都不干预，两条模型曲线直接在线旁标名；灰色带标出模型 A 同时优于两种默认策略和模型 B 的阈值范围。
 - [Forest plot](https://xuzhen-li.github.io/paper-viz/#forest): 多个研究或亚组要并列展示效应量和区间时用。
+- [Funnel plot with pseudo 95% limits and Egger test](https://xuzhen-li.github.io/paper-viz/#funnel-plot): Meta 分析检查小样本研究效应或发表偏倚时用：纵轴标准误倒置，灰色三角是固定效应估计的伪 95% 界，框内写固定效应、Egger 截距与 P（双侧，正态近似，未作多重校正）。
 - [Kaplan-Meier curves](https://xuzhen-li.github.io/paper-viz/#km): 要比较两组或多组的时间-事件结局时用。
+- [Phenome-wide association plot of one variant](https://xuzhen-li.github.io/paper-viz/#phewas-plot): 一个变异（或一个暴露）同时检验上千种表型时用：横轴按表型大类分组着色，纵轴 -log10 P，三角朝上表示风险增加、朝下表示降低，红色虚线为 Bonferroni 线，最显著的几个表型直接标名。
+- [Precision-recall curves with iso-F1 contours](https://xuzhen-li.github.io/paper-viz/#pr-curve-isof1): 阳性样本少、ROC 显得过于乐观时用：每个模型一条 PR 曲线并在线旁写平均精确率（AP），灰色点线是等 F1 线（数值标在顶端），灰色虚线是按阳性比例的随机基线。
 - [ROC curve](https://xuzhen-li.github.io/paper-viz/#roc): 几个连续标志物要比较区分病例和对照的能力时用。
 - [Ablation study bars (house style)](https://xuzhen-li.github.io/paper-viz/#ablation-bar): 消融实验（逐一去掉某个模块看性能下降多少的实验）中，比较完整模型与各删减变体在多次重复实验下的平均得分与差值时用。
 - [Grouped bar chart](https://xuzhen-li.github.io/paper-viz/#bar-grouped): 类别少、要并排比较两个或多个系列的汇总数值时用。
 - [Bump chart](https://xuzhen-li.github.io/paper-viz/#bump-chart): 比较多个对象在若干时间点的名次升降时用。
+- [Reliability diagrams before and after temperature scaling, with ECE](https://xuzhen-li.github.io/paper-viz/#calibration-before-after): Show what post-hoc temperature scaling does to the calibration of one classifier: same accuracy, confidence pulled toward accuracy, lower ECE.
+- [Reliability diagrams with ECE](https://xuzhen-li.github.io/paper-viz/#calibration-reliability): Compare how well predicted confidence matches observed accuracy for two models; bars per confidence bin against the diagonal, with expected calibration error in the panel.
+- [Caterpillar plot of random-effect estimates](https://xuzhen-li.github.io/paper-viz/#caterpillar-re): Display group-level random intercepts from a mixed model, ordered by the estimate, with intervals that show precision and shrinkage.
 - [Cleveland dot plot](https://xuzhen-li.github.io/paper-viz/#cleveland-dot): 多类指标要按大小排序、并在同一行比较两个或多个系列时用；比柱状图更省墨、更易读排序。
+- [Critical-difference diagram after a Friedman test](https://xuzhen-li.github.io/paper-viz/#critical-difference): Compare several methods across the same datasets by average rank after a Friedman test, and show which methods a Nemenyi critical difference does not separate.
+- [Cumming estimation plot: multiple groups vs a shared control](https://xuzhen-li.github.io/paper-viz/#cumming-estimation): Three or more independent groups each compared with the same control: raw data on top, every mean difference vs the shared control with its bootstrap distribution below. For two groups use gardner-altman.
 - [Diverging bar chart](https://xuzhen-li.github.io/paper-viz/#diverging-bar): 一批指标有正有负、需要以 0 为中心比较方向和幅度时用。
+- [Event-study plot of dynamic estimates](https://xuzhen-li.github.io/paper-viz/#event-study): Show how an outcome changes with time relative to an event, with a pre-period, an omitted reference period and interval estimates. This template is not a causal claim.
+- [Exam percentile bars: two models compared](https://xuzhen-li.github.io/paper-viz/#exam-percentile-bars): Compare two models (or two versions) across many exams or benchmarks scored as a percentile of human test-takers; long category names go on the y axis.
+- [Forest plot with aligned numeric table](https://xuzhen-li.github.io/paper-viz/#forest-with-table): Summarise the same two-group contrast across several studies or endpoints, with the estimate, 95% CI and n per arm aligned to each forest row inside the frame.
+- [Two-group unpaired Gardner-Altman estimation plot](https://xuzhen-li.github.io/paper-viz/#gardner-altman): Compare two unpaired groups: raw values as a swarm in the left panel, and the mean difference with its bootstrap distribution and 95% CI in the right panel on an aligned difference axis (zero at the first group mean). This is the classic two-group form, not a multi-group Cumming plot (see estimation-plot).
 - [Bar chart with points and P values (house style)](https://xuzhen-li.github.io/paper-viz/#house-bar): 几个处理与对照比较均值时用；柱为均值、误差棒为 s.d.，叠加原始点，柱内写均值，括号线标出与对照的 t 检验 P。
 - [Forest plot of effects (house style)](https://xuzhen-li.github.io/paper-viz/#house-forest): 多个条目的效应量（± 95% CI）在两个批次或条件下对照时用；CI 跨 0 的点画成空心，数值写在 CI 右侧，N 写在角落。
+- [Kaplan-Meier curves with number-at-risk table](https://xuzhen-li.github.io/paper-viz/#km-risk-table): Compare time-to-event curves between a few groups, with censoring marks, 95% CI bands and the number still at risk under the time axis.
 - [Lollipop chart](https://xuzhen-li.github.io/paper-viz/#lollipop): 特征较多、要按大小排序并标出需要强调的条目时用。
+- [Love plot of covariate balance before and after weighting](https://xuzhen-li.github.io/paper-viz/#love-plot): Diagnose covariate balance in an observational comparison: absolute standardized mean differences before and after weighting or matching, against the conventional |SMD| = 0.1 threshold.
+- [Means with 95% CI (dot and interval)](https://xuzhen-li.github.io/paper-viz/#mean-ci-dot): Compare several group means with 95% confidence intervals, without using a bar-and-error (dynamite) chart.
 - [Multi-metric faceted bars (house style)](https://xuzhen-li.github.io/paper-viz/#metric-facet-bar): 在多个具有不同单位或量纲的评价指标下，分小面板并排比较几种方法在多折交叉验证（把数据分成几份轮流测试）中的平均表现时用。
+- [Paired estimation plot (before/after + paired mean difference)](https://xuzhen-li.github.io/paper-viz/#paired-estimation): Show paired measurements: each subject joined Before to After in the left panel, and the paired mean difference with its bootstrap distribution and 95% CI in the right panel on an aligned axis (zero at the Before mean). Distinct from the unpaired gardner-altman template and the multi-group estimation-plot.
+- [Paired gain bars: one model alone vs with other models answers](https://xuzhen-li.github.io/paper-viz/#paired-gain-bars): Show, for each of several models, a score under a baseline condition next to the same model under an added condition, with the gain written above each pair.
+- [Paired before/after spaghetti plot](https://xuzhen-li.github.io/paper-viz/#paired-spaghetti): Show every subject as a line between two paired conditions (before/after), so that individual changes stay visible next to the condition means. Not for showing a difference distribution (paired estimation plot) or a two-group Gardner-Altman plot.
+- [Precision-recall curves with a random-classifier baseline](https://xuzhen-li.github.io/paper-viz/#pr-curve): Compare binary classifiers on an imbalanced task with classic precision-recall curves; the random-classifier baseline sits at precision = positive-class prevalence. No iso-F1 contours.
+- [Preference split bars and multi-dimension scores: two systems](https://xuzhen-li.github.io/paper-viz/#preference-split-bars): Human (or model) evaluation of two systems: per-task preference shares as 100 % split bars, next to per-dimension scores with rater-level dots and a mean with 95 % CI.
+- [Proportion bars with Wilson CI by keyword](https://xuzhen-li.github.io/paper-viz/#proportion-bars-ci): Share of items per category that show a binary property, with a binomial interval and the k/n count beside each bar. Not for cell-type proportions (cell-proportion-bars).
 - [Slope chart](https://xuzhen-li.github.io/paper-viz/#slope-chart): 一批指标只有前后两个时间点、要看谁升谁降时用。
+- [SuperPlot of cell-level data with replicate means](https://xuzhen-li.github.io/paper-viz/#superplot): 细胞或图像测量里每个重复有很多细胞时用：小点是细胞，按重复着色；大点是各重复均值，黑线与误差棒是重复均值的均值与 s.d.；检验在重复均值上做（n = 重复数），避免把细胞当独立样本。
+- [TOST equivalence plot](https://xuzhen-li.github.io/paper-viz/#tost-equivalence): Ask whether a mean difference is small enough to be practically equivalent: the mean difference and its (1 - 2 alpha) CI against pre-specified bounds -Delta and +Delta, with both one-sided tests printed.
+- [Training-accuracy curve: pass@1 and majority vote vs training step](https://xuzhen-li.github.io/paper-viz/#training-accuracy-curve): Show how a benchmark score develops over training checkpoints under two scoring rules (mean single-sample accuracy and majority vote over the same samples), against a fixed reference model.
+- [Cumulative success over repeated trials](https://xuzhen-li.github.io/paper-viz/#trial-success-curve): 比较 agent 方法随尝试次数增加的累计解决率时用：每条线一个方法并在右端直接标名，色带为 Wilson 95% 置信区间，左上角写最好方法从第 1 次到最后一次的提升。
 - [Waterfall chart](https://xuzhen-li.github.io/paper-viz/#waterfall): 要把期初水平拆成若干增减项并接到期末总量时用；适合贡献分解、预算桥接。
+- [Pairwise win-rate matrix with marginal average win rate and battle counts](https://xuzhen-li.github.io/paper-viz/#winrate-marginals): Summarise a pairwise arena: who beats whom, each model average win rate, and how many battles each estimate rests on.
+- [Agent evaluation dashboard: Pareto front, cost breakdown, accuracy with CI](https://xuzhen-li.github.io/paper-viz/#agent-eval-dashboard): Compare agents on accuracy and cost at once: which are on the cost-accuracy Pareto front, where their money goes, and how uncertain the accuracy is over repeated runs.
 - [Alluvial and Sankey](https://xuzhen-li.github.io/paper-viz/#alluvial): 同一批样本在两三个分类之间怎么分流时用。
+- [Fish plot of clonal evolution](https://xuzhen-li.github.io/paper-viz/#fish-plot): 展示肿瘤（或微生物群体）克隆随时间和治疗的兴衰时用：带高为癌细胞分数，子克隆嵌套在母克隆内，竖虚线为采样点并在顶部标名，灰色带为治疗期，克隆名写在各自最宽处。
 - [Donut chart with direct labels (house style)](https://xuzhen-li.github.io/paper-viz/#house-donut): 一个整体分成 ≤6 份时用；百分比写在环上，类别名用扇区同色写在环外，中心写总量；<3% 的类别合并为 Other。
 - [UpSet plot of set intersections (house style)](https://xuzhen-li.github.io/paper-viz/#house-upset): 4 个以上集合比较重叠时用（集合多时比韦恩图清楚）；上方柱为互斥交集大小，下方点阵标出交集由哪些集合组成，左侧横柱为各集合大小。只属于一个集合的柱与点用该集合的颜色，多个集合的交集用黑色；数值直接写在柱上，点阵列交替浅灰底，集合名用同色写在点阵旁。
 - [Mosaic plot](https://xuzhen-li.github.io/paper-viz/#mosaic): 两个分类变量的联合计数要同时看边际和条件比例时用。
@@ -42,57 +71,91 @@ paper-viz is a free MIT R library of journal-style scientific figures with plott
 - [Line chart with CI ribbons (house style)](https://xuzhen-li.github.io/paper-viz/#house-line): 少数几组随时间（或剂量）变化、每个时间点有重复时用；画均值线 + 95% 置信带，线尾直标组名，组间差和 P 写在图内。
 - [Dense open-circle time series with line-end labels (house style)](https://xuzhen-li.github.io/paper-viz/#house-point-series): 适用于展示不多于 5 个均匀且密集采样的系列以保持单个读数可见，采用单面板 2x2 89 × 89 mm 尺寸及 9/10 pt Arial 字体，数据为 0 至 3600 秒的模拟叶片温度，使用 pv_palette("house") 分配四种颜色的空心圆点且无连线，线尾带粗体同色标注并在图内计算 2400 至 3600 秒的平均温差。
 - [Scatter with group fits (house style)](https://xuzhen-li.github.io/paper-viz/#house-scatter): 两个连续变量、分几组看关系时用；每组一条拟合线，R² 与 P 写在图内，组名和重点样品直接标在点旁，不用图例。
+- [IsoFLOP curves with compute-optimal fit](https://xuzhen-li.github.io/paper-viz/#isoflop-curves): Show a U-shaped loss-vs-size curve for each fixed compute budget, mark the fitted minimum, and fit how the optimum scales with compute (scaling-law papers, hyper-parameter sweeps).
+- [Learning curves across random seeds](https://xuzhen-li.github.io/paper-viz/#learning-curve-multiseed): Compare how a metric changes with training-set size (or epoch) when several random seeds are available, showing every seed, the mean and a spread band.
 - [Line chart](https://xuzhen-li.github.io/paper-viz/#line-basic): 自变量有顺序、要比较几条带噪声的轨迹时用。
+- [Mendelian randomisation scatter with IVW and MR-Egger fits](https://xuzhen-li.github.io/paper-viz/#mr-scatter): 两样本孟德尔随机化报告主结果时用：每个点是一个工具变量，灰色十字为 95% CI；橙线是过原点的 IVW 估计，绿色虚线是带截距的 MR-Egger，截距偏离 0 提示水平多效性；斜率与区间写在框内。
 - [Parallel coordinates](https://xuzhen-li.github.io/paper-viz/#parallel-coordinates): 多个量纲不同的指标要放在一起比较各组轮廓时用。
+- [Accuracy-compute Pareto front (house style)](https://xuzhen-li.github.io/paper-viz/#pareto-compute): 比较许多模型的效果与成本，突出在同等或更少算力下没有被超越的模型时用。
+- [Position-curve small multiples: accuracy by answer position at 10, 20 and 30 documents](https://xuzhen-li.github.io/paper-viz/#position-curve-multiples): Compare a position curve across several context lengths: one small panel per length on a shared y axis, plus a summary panel of the edge-minus-middle gap per model.
+- [Scaling mosaic: training-curve envelope, isoFLOP minima and compute-optimal extrapolation](https://xuzhen-li.github.io/paper-viz/#scaling-envelope-mosaic): Show three views of one compute-optimal analysis side by side: all training runs with their minimum-loss envelope, isoFLOP U-curves with fitted minima, and the power-law fit of optimal model size against compute extrapolated to a larger budget.
+- [Scaling law: loss vs model size (house style)](https://xuzhen-li.github.io/paper-viz/#scaling-law): 比较不同模型规模（可再按数据量分组）下的验证损失、展示幂律缩放关系时用。
 - [Scatter with regression](https://xuzhen-li.github.io/paper-viz/#scatter): 两个连续变量要看趋势，并按组别比较斜率时用。
 - [Scatter with marginal distributions](https://xuzhen-li.github.io/paper-viz/#scatter-marginal): 要同时看两个连续变量的组间相关，以及各变量在各组里的边缘分布时用。Use when a grouped scatter should also show each axis as a marginal density, histogram, or boxplot.
+- [SHAP beeswarm summary of feature effects](https://xuzhen-li.github.io/paper-viz/#shap-beeswarm): 解释树模型或其他模型的预测时用：每行一个特征，按平均 |SHAP| 从上到下排（数值写在特征名后），每个点是一个样本，横轴为 SHAP 值，颜色表示特征值高低，色条放在框内右下角。
 - [Expression trend](https://xuzhen-li.github.io/paper-viz/#expression-trend): 时间序列基因已分成几种变化模式、要叠看单基因和类群均值时用。
 - [MA plot](https://xuzhen-li.github.io/paper-viz/#ma-plot): 要同时看平均表达和倍数变化、并标出显著基因时用。
+- [Four-way plot of fold changes in two contrasts](https://xuzhen-li.github.io/paper-viz/#quadrant-fc): 比较两种处理（或两个物种、两个时间点）的差异表达是否一致时用：两轴各为一个对比的 log2FC，虚线为阈值，四个象限的基因分别着色并在角上写数量，框内写相关系数。
 - [Volcano plot](https://xuzhen-li.github.io/paper-viz/#volcano): 两组比较要同时看倍数变化和显著性时用。
 - [OPLS-DA scores](https://xuzhen-li.github.io/paper-viz/#opls-da): 两组代谢或表型数据要看监督分离是否高于置换空分布时用。
 - [PCA score plot](https://xuzhen-li.github.io/paper-viz/#pca-biplot): 已有样本的主成分坐标、要按组看分离时用。
 - [Pseudotime trajectory](https://xuzhen-li.github.io/paper-viz/#trajectory): 要在低维嵌入上看细胞沿拟时序如何分叉时用。
 - [UMAP and t-SNE](https://xuzhen-li.github.io/paper-viz/#umap-tsne): 要看非线性降维后的类群是否分开时用。
+- [Velocity streamlines on a cell embedding](https://xuzhen-li.github.io/paper-viz/#velocity-stream): 展示细胞分化方向时用：点为细胞并按群着色，黑色流线由每个细胞的速度向量经高斯核平滑到网格后画出，群名直接写在图中。
 - [Density plot](https://xuzhen-li.github.io/paper-viz/#density): 要在同一坐标上比较几组平滑分布，并标出主峰位置时用。
 - [Empirical CDF](https://xuzhen-li.github.io/paper-viz/#ecdf): 要在同一坐标上比较多组累积分布、看整体偏移或尾部差异时用。
+- [Half-eye plot of posterior distributions with intervals](https://xuzhen-li.github.io/paper-viz/#halfeye-interval): 报告贝叶斯模型或 bootstrap 的分组效应时用：每行上半是密度，点为中位数，粗线为 66% 区间，细线为 95% 区间，左侧写效应大于 0 的后验概率，合并估计用橙色区分。
 - [Histogram](https://xuzhen-li.github.io/paper-viz/#histogram): 要看一两个组的取值频数，并对照分布形状时用。
 - [Density curves with group means (house style)](https://xuzhen-li.github.io/paper-viz/#house-density): 2–4 组连续数值比较分布形状时用；半透明填充 + 同色轮廓，均值用同色虚线并在线顶写组名和数值，Kruskal–Wallis P 写在角落。
 - [Raincloud plot (house style)](https://xuzhen-li.github.io/paper-viz/#house-raincloud): 几组连续数值比较分布时用；半小提琴 + 窄箱 + 抖动点，相邻两组的 Wilcoxon P 用括号线写在上方，每组 n 写在底部。
+- [P-value histograms with a Uniform(0,1) reference](https://xuzhen-li.github.io/paper-viz/#pvalue-histogram): Inspect the distribution of many p-values against the Uniform(0,1) density expected under the null, for example a well-behaved null set next to a set with excess near 0. Colour marks the set only; no p-value threshold, star or p-based colouring.
 - [Normal QQ plot](https://xuzhen-li.github.io/paper-viz/#qq-plot): 检查单变量是否近似正态、或看尾部偏离时用。
 - [Raincloud plot](https://xuzhen-li.github.io/paper-viz/#raincloud): 要在同一张图里看原始点、箱线摘要和分布形状时用。
+- [Paired raincloud: repeated measures with pairing lines](https://xuzhen-li.github.io/paper-viz/#raincloud-paired): Two repeated conditions per subject: show both distributions (clouds, boxes, points) and every subject's change as a line. Unpaired variant: an ordinary raincloud.
 - [Ridgeline plot](https://xuzhen-li.github.io/paper-viz/#ridgeline): 组数较多、要比较多条分布的位置和重叠时用。
+- [Violin grid: scores by domain and base model](https://xuzhen-li.github.io/paper-viz/#violin-grid): Compare score distributions across two crossed factors (panels x violins) when n per cell is moderate (about 20-60).
 - [Enrichment dot plot](https://xuzhen-li.github.io/paper-viz/#enrichment-dot): 通路要同时看基因比例、命中数和显著性时用。
+- [Enrichment map: pathway-similarity network with cluster colouring (house style)](https://xuzhen-li.github.io/paper-viz/#enrichment-network): 富集分析得到很多相互重叠的通路时，用相似度网络把共享基因多的通路连成簇、按簇着色，看结果归为哪几类生物学主题时用。
 - [GSEA running score](https://xuzhen-li.github.io/paper-viz/#gsea): 要看一个基因集在排序列表的哪一头富集时用。
 - [BUSCO stacked bar](https://xuzhen-li.github.io/paper-viz/#busco-bar): 比较多份基因组组装的完整度、重复、碎片和缺失比例时用。
 - [Chromosome ideogram](https://xuzhen-li.github.io/paper-viz/#chromosome-ideogram): 展示植物染色体相对长度、着丝粒与短臂 NOR，并叠加基因密度时用。
 - [Circos plot](https://xuzhen-li.github.io/paper-viz/#circos): 在一张圈图里同时看染色体密度和区间之间的连线时用。
+- [Coordinated multi-view: embedding, spatial and heatmap with linked clusters (house style)](https://xuzhen-li.github.io/paper-viz/#coordinated-views): 同一批细胞要在嵌入空间、组织空间和标记基因热图三个视图里并排展示，并用统一的聚类颜色和同一个被选中的聚类把三个视图联系起来时用。
 - [Coverage and signal tracks](https://xuzhen-li.github.io/paper-viz/#coverage-track): 在同一 2 Mb 位点上对照测序深度、ATAC、RNA 和拷贝数变化时用。
 - [aDNA damage curve](https://xuzhen-li.github.io/paper-viz/#damage-curve): 检查古 DNA 是否表现为 5' 端 C→T、3' 端 G→A 的末端损伤时用。
 - [Fragment length distribution](https://xuzhen-li.github.io/paper-viz/#fragment-length): 比较古 DNA 短片段、核小体保护峰和现代文库插入长度时用。
 - [Gene structure](https://xuzhen-li.github.io/paper-viz/#gene-structure): 比较转录本外显子、UTR、结构域和点突变位置时用。
+- [Whole-genome alignment dot plot](https://xuzhen-li.github.io/paper-viz/#genome-dotplot): 比较两个组装的整体共线性时用：每段比对画成一条线段，按一致度分三档着色（图例放在框内右下），反向线段是倒位，跑到别的染色体上的线段是易位；染色体长度另存 `lengths.csv`。
 - [GWAS Manhattan and QQ](https://xuzhen-li.github.io/paper-viz/#gwas-manhattan): 全基因组关联要同时看染色体峰和 p 值校准（QQ）时用。
+- [Regional association plot (house style)](https://xuzhen-li.github.io/paper-viz/#gwas-regional): 放大展示单个关联位点：-log10 P 随位置变化、按与先导 SNP 的 r² 着色，下方附重组率轨道和基因轨道；不用于全基因组 Manhattan。
 - [Hi-C contact map](https://xuzhen-li.github.io/paper-viz/#hic-contact): 查看染色体领地、距离衰减，以及植物中着丝粒之间的 Rabl 接触时用。
 - [Manhattan plot with chrom12 colours (house style)](https://xuzhen-li.github.io/paper-viz/#house-manhattan): Use this for a 4x1 layout measuring 183 x 43 mm with 7 or 8 pt text. The dataset includes 12 chromosomes and 6,000 SNPs. The Bonferroni threshold is 0.05 / 6,000, which equals 8.33 x 10^-6. The -log10 P threshold is 5.079, displayed as -log10 P = 5.08. There are 47 significant SNPs, with peaks on chr3 and chr8. Place the threshold label above the left end of the dashed line. The upper y limit is the highest peak plus 0.8. Place a single-line footnote inside the figure, below the plot box. The lead SNP is a red diamond with a black outline, about twice the significant point size (1.9 vs 0.9). Label the lead SNP as "chrN lead SNP". The data represents a simulated 12-chromosome genome like rice or tomato. The in-plot footnote uses 7 pt text. The footnote reads: "Simulated 12-chromosome genome (rice/tomato-like). Simulated data for illustration; not biological results". The data.csv file is 88 KB, remaining well under the 200 KB limit.
 - [k-mer spectrum](https://xuzhen-li.github.io/paper-viz/#kmer-spectrum): 从 k-mer 频谱看错误峰、杂合 1n 峰和纯合 2n 峰，判断植物基因组杂合度时用。
+- [Ks distribution and LTR insertion age (house style)](https://xuzhen-li.github.io/paper-viz/#ks-ltr-age): a 面板看旁系/直系同源基因对 Ks 峰（全基因组复制与物种分化），b 面板看完整 LTR 反转录转座子的插入时间分布时用。
+- [LD triangle heatmap (house style)](https://xuzhen-li.github.io/paper-viz/#ld-triangle): 展示一个区段内所有 SNP 两两之间的 LD（r²），看单倍型块边界、块内连锁强度，并标出先导 SNP 位置时用。
+- [Metagene profile with clustered signal heatmap around TSS](https://xuzhen-li.github.io/paper-viz/#metagene-heatmap): 看一组区域（TSS、峰中心）周围的信号分布时用：上方是各簇平均曲线并直接标簇名与基因数，下方热图每行一个基因，簇内按平均信号从高到低排，色条放在热图框内右下角。
+- [Miami plot of two GWAS traits](https://xuzhen-li.github.io/paper-viz/#miami-plot): 比较两个性状（或两个群体、两种模型）的全基因组关联结果时用：上半是性状 A，下半是性状 B，虚线为全基因组显著线，两者共有的位点在中线上用菱形标出。
 - [Multiple sequence alignment](https://xuzhen-li.github.io/paper-viz/#msa): 短蛋白片段要同时看残基差异和逐位保守性时用。
 - [Mutation spectrum](https://xuzhen-li.github.io/paper-viz/#mutation-spectrum): 按 SBS96 展示 6 类替换乘 16 种三核苷酸上下文的突变计数或比例时用。
 - [Oncoplot](https://xuzhen-li.github.io/paper-viz/#oncoplot): 展示多样品、多基因的突变类型，并在上方汇总转换与颠换时用。
+- [Linear graph-pangenome bubbles with per-path alleles (house style)](https://xuzhen-li.github.io/paper-viz/#pangenome-bubbles): 示意线性化的图泛基因组：参考骨架上各气泡（SNV、插入、缺失、多等位分歧区）的位置与长度，并在同一坐标下看每条单倍型路径在各气泡上走哪个等位时用。与 pangenome-saturation-curves（泛基因组大小随基因组数的饱和曲线）不同。
 - [Pangenome pie and growth](https://xuzhen-li.github.io/paper-viz/#pangenome-curve): 概括植物泛基因组的 core/shell/cloud 组成，并看 pan 与 core 随基因组数的饱和时用。
 - [PAV heatmap](https://xuzhen-li.github.io/paper-viz/#pav-heatmap): 比较多个基因组里基因家族的有无，并按核心、外壳和云基因查看时用。
 - [Protein lollipop](https://xuzhen-li.github.io/paper-viz/#protein-lollipop): 把突变位点标在蛋白结构域上、并用高度表示复发次数时用。
+- [Rainfall plot of inter-mutation distances](https://xuzhen-li.github.io/paper-viz/#rainfall-plot): 看体细胞突变是否在局部成簇时用：横轴按染色体首尾相接，纵轴是与前一个突变的距离（log10 bp），成簇区掉到底部并标注；6 类替换颜色直接写在框内左上角。
+- [Sashimi plot of a cassette exon in two conditions](https://xuzhen-li.github.io/paper-viz/#sashimi-plot): 展示某个外显子在两种条件下包含与跳过的变化时用：每行一种条件，柱为覆盖度，弧线为剪接 junction 并写读数（包含型弧在上，跳过型弧在下），右上角写 PSI，底部为基因模型。
 - [Sequence logo](https://xuzhen-li.github.io/paper-viz/#sequence-logo): 展示一个 DNA 模体各位置的保守性和碱基偏好时用。
+- [Spatial spot map with region clusters and two feature channels (house style)](https://xuzhen-li.github.io/paper-viz/#spatial-spot-map): 在组织切片坐标上展示空间 spot 的区域聚类，并在同一批 spot 上并排看一两个分子通道（转录本、代谢物 m/z 等）的空间分布时用。
 - [SV size distribution](https://xuzhen-li.github.io/paper-viz/#sv-size): 比较缺失、插入、重复和倒位的长度谱，尤其是植物 LTR 尺度的插入峰时用。
 - [Synteny ribbon and dotplot](https://xuzhen-li.github.io/paper-viz/#synteny): 比较两个基因组的共线性区块、方向和锚点一致性时用。
 - [TE composition](https://xuzhen-li.github.io/paper-viz/#te-composition): 比较植物基因组的 TE 类别占比，并看 Gypsy/Copia 等的分歧度（年龄）景观时用。
+- [Single-cell copy-number heatmap](https://xuzhen-li.github.io/paper-viz/#cnv-heatmap): 从单细胞数据推断拷贝数并比较亚克隆时用：行是细胞、列是按染色体排的基因组 bin，红色为扩增、蓝色为缺失；左侧色条与框内右上角文字标出分组和细胞数，色条紧贴右侧。
+- [Row-normalised confusion matrix](https://xuzhen-li.github.io/paper-viz/#confusion-matrix): 评估分类或细胞类型注释时用：每行按真实类别归一化，对角线加粗写比例，非对角只写大于阈值的混淆，行名后括号是该类样本数，框内右上角写总体准确率与宏平均 F1。
 - [Dot heatmap](https://xuzhen-li.github.io/paper-viz/#dot-heatmap): 格子要同时编码强度和比例，又不想用色块铺满时用。
+- [Haplotype block structure (house style)](https://xuzhen-li.github.io/paper-viz/#haplotype-blocks): 展示分相单倍型在若干单倍型块上的结构、各群体内主单倍型的频率差异（例如某块在一个群体中被扫荡成单一单倍型）时用。
+- [Head-to-head grid: win-rate heatmaps per metric and corpus](https://xuzhen-li.github.io/paper-viz/#head-to-head-grid): Several judged criteria (metrics) and/or corpora, each with all pairwise method comparisons: one small win-rate matrix per metric so that rankings can be compared across metrics. For a single pairwise matrix use win-rate-matrix.
 - [Clustered heatmap](https://xuzhen-li.github.io/paper-viz/#heatmap): 基因对样本的矩阵要同时看模块和组别时用。
 - [Annotated diverging heatmap (house style)](https://xuzhen-li.github.io/paper-viz/#house-heatmap): 少量行 × 少量列、正负都有的数值矩阵时用；蓝–红发散色以 0 为中心，每格写数值（深底白字），行按聚类排序。
+- [Module-trait correlation heatmap](https://xuzhen-li.github.io/paper-viz/#module-trait-heatmap): 共表达网络分析后看哪个模块与哪个性状相关时用：格子颜色为相关系数，格内上行写 r、下行括号写 P，行名后括号是模块基因数，色条放在框右侧中部。
 - [Composite figure](https://xuzhen-li.github.io/paper-viz/#composite-figure): 一张期刊图里要并排放散点、分组柱、时间曲线和小热图，并共用处理组图例时用。Use when a double-column figure should assemble those four panels in one font, palette, and legend.
 - [Ensemble small multiples with side boxes (house style)](https://xuzhen-li.github.io/paper-viz/#house-ensemble-multiples): 适用于展示多个组的重复轨迹集合以强调分布与趋势，采用 4x4 183 × 183 mm 多面板及 7/8 pt Arial 字体，排布为 2 列 5 行小多图，使用 pv_palette("geo", 10) 绘制模拟的 80 代性状偏移数据，包含灰色重复细线、彩色均值线、组名与计算斜率，以及展示最后 10 代分布的侧边箱线。
 - [ABA kinetics page, single column (house mosaic, 2x4)](https://xuzhen-li.github.io/paper-viz/#house-mosaic-aba-kinetics): 模拟数据，仅作示意，不是生物学结果（Simulated data for illustration; not biological results）。单栏（89 mm 宽、整页高 183 mm）讲一条通路的动态：a 时间曲线（2×1）、b 四基因与水势的小多图（2×2）、c 横向雨云图与 d 密度曲线（各 1×1）。b 的标题写相关最强的基因及 Pearson r（由数据计算），并说明它所在位点也有最强的 GWAS 信号（Fig. 3a），不作因果推断；每个小图标 Pearson r 与 n。
 - [GWAS page with a 4x1 Manhattan (house mosaic, 4x2)](https://xuzhen-li.github.io/paper-viz/#house-mosaic-gwas): 模拟数据，仅作示意，不是生物学结果（Simulated data for illustration; not biological results）。DTI = drought tolerance index（耐旱指数）。双栏半页讲一个 GWAS：a 是通栏 4×1 曼哈顿图，b 为头号位点区域图（2×1，按 r² 着色并画基因模型），c 头号 SNP 的基因型效应（箱线 + 原始点），d 各群体等位基因频率（堆叠条）。
 - [Transcriptome overview page (house mosaic, 4x3)](https://xuzhen-li.github.io/paper-viz/#house-mosaic-transcriptome): 模拟数据，仅作示意，不是生物学结果（Simulated data for illustration; not biological results）。DEG 定义：|log2FC| >= 1，padj < 0.05，SD vs WW，单一采样时间（不跨时间点取并集），写在图底一行脚注里；b、e、f 都按此计数，e/f 只算上调且去重（unique DEGs）。双栏一整页讲一个转录组结果：左上 PCA 与 DEG 计数是数据总览，中间热图是主结果，右侧 GO 森林图（10 个 GO 正式名称）是统计，底部 3×1 UpSet 看上调 DEG 在组织间的共享，旁边 1×1 环图把去重后的上调 DEG 按共享组织数（1 / 2 / 3+）分成 3 段。七种图型在一页上，面板框上下、左右对齐。
 - [Small multiples with in-panel trends (house style)](https://xuzhen-li.github.io/paper-viz/#house-small-multiples): 同一指标在多个地区或类别上并排比较时用；共享坐标轴、只在外侧写刻度，每个面板左上写名称和线性趋势 ± s.e.（含显著性星号），显著上升红色、下降蓝色、不显著灰色。
+- [Polygenic score distribution and prevalence by percentile](https://xuzhen-li.github.io/paper-viz/#prs-percentile): 展示多基因评分的区分能力时用：a 为病例与对照的评分密度并直接标名，b 为按评分百分位分箱的患病率，顶端几个百分位红色高亮，框内写顶端与其余人群的优势比和 95% CI（Woolf 法，双侧）。
+- [ROC, calibration, and decision-curve analysis](https://xuzhen-li.github.io/paper-viz/#roc-calibration-dca): Show discrimination (ROC with AUROC), calibration (binned curve with ECE) and clinical net benefit against threshold probability together for one or more risk models.
+- [Specification curve (multiverse analysis)](https://xuzhen-li.github.io/paper-viz/#specification-curve): 展示结论对分析选择是否稳健时用：a 把所有设定的估计值和 95% CI 按大小排序，红线是中位数；b 的点阵标出每个设定用了哪些选择，CI 不含 0 的设定为蓝色。
 - [Mantel test plot](https://xuzhen-li.github.io/paper-viz/#mantel-plot): 同时看环境因子之间的相关，以及它们与组学距离的 Mantel 关系时用。
 - [Rarefaction curve](https://xuzhen-li.github.io/paper-viz/#rarefaction): 比较各组物种丰富度是否随测序深度趋于饱和时用。
 - [RDA biplot](https://xuzhen-li.github.io/paper-viz/#rda-biplot): 样方群落要同时看生境分组和几个环境因子的方向时用。Use when sites should be ordinated with environmental arrows on the same RDA axes.
@@ -100,14 +163,18 @@ paper-viz is a free MIT R library of journal-style scientific figures with plott
 - [Taxa bar with tree](https://xuzhen-li.github.io/paper-viz/#taxa-tree-bar): 按样品聚类树的顺序展示类群相对丰度时用。
 - [Chord diagram](https://xuzhen-li.github.io/paper-viz/#chord): 展示若干组别之间的定向流量或互作强度时用。
 - [Correlation network](https://xuzhen-li.github.io/paper-viz/#network): 看特征之间的相关边、边权和社区结构时用。
+- [Gene family expansion and contraction on a species tree (house style)](https://xuzhen-li.github.io/paper-viz/#gene-family-cafe): 在定年物种树每条枝上标出基因家族扩张/收缩数目，并在右侧用发散柱给出各物种显著快速变化的家族数时用。
 - [Annotated phylogeny](https://xuzhen-li.github.io/paper-viz/#phylo-tree): 按群体给分支上色，并在内部节点标出支持率时用。
 - [Tree with heatmap](https://xuzhen-li.github.io/paper-viz/#tree-heatmap): 把系统树和叶节点性状矩阵或单个性状条形对齐展示时用。
 - [ADMIXTURE stacked bar](https://xuzhen-li.github.io/paper-viz/#admixture-bar): 展示个体祖先成分，并沿群体比较 K = 2 到 6 的结构。
 - [ADMIXTURE CV error](https://xuzhen-li.github.io/paper-viz/#admixture-cv): 选 ADMIXTURE 的 K 时，看交叉验证误差在哪一档最低。
+- [Allele frequency trajectories from time-series ancient DNA](https://xuzhen-li.github.io/paper-viz/#allele-trajectory): 用不同时期样本看某个等位频率是否在受选择上升时用：点大小为样本量，竖线为 Wilson 95% CI，似然比显著的位点画出 logistic 拟合曲线，左上角同色写各位点的选择系数。
 - [Pairwise Fst heatmap](https://xuzhen-li.github.io/paper-viz/#fst-heatmap): 十二个群体的成对分化要按地理或驯化顺序排开、而不是按聚类字母序时用。
 - [f-statistic point range](https://xuzhen-li.github.io/paper-viz/#fstats-point): 一组 D 或 f4 检验要同时看估计、置信区间和是否跨过 0 时用。
+- [Haplotype x site allele matrix sorted by core-haplotype tract length (house style)](https://xuzhen-li.github.io/paper-viz/#haplotype-matrix): 看一个焦点位点周围的分相单倍型：携带衍生等位的单倍型是否共享一条长核心单倍型（选择性清除的信号），以及各群体中核心单倍型被重组打断的程度时用。与按块划分的 haplotype-blocks 不同，这里是逐位点矩阵，并按与核心单倍型一致的片段长度排序。
 - [Geo-grouped PCA scatter (house style)](https://xuzhen-li.github.io/paper-viz/#house-pca-geo): Use this layout for a 2x2 grid measuring 89 x 89 mm. Base panel sizes increase by 2 pt, ticks use 9 pt, and axis titles use 10 pt. The dataset contains 120 individuals across 6 regions with 20 individuals each. The 6 regions are Iberia, W Europe, Balkans, Caucasus, Central Asia, and East Asia. Order the regions from west to east using geo colors 1 through 6. The data comprises 300 unlinked SNPs, which is equivalent to LD-pruned data. The plot.R script calculates the PCA directly. Variance explained is 16.42% for PC1 and 5.71% for PC2, written as 16.4% and 5.7% in the axis titles. Use direct labeling with group color text and no color blocks. Labels are placed within 2 mm of the nearest point of their own group without overlapping points. Do not use a legend. Axis limits equal the data range plus or minus 6%. Each label must be closer to its own group centroid in mm than to any other group. Place labels on the side facing away from the nearest other group. Place the footnote inside the figure, below the plot box. The in-plot footnote uses 7 pt text across two lines. The footnote reads: "n = 20 per region; 300 unlinked SNPs (equivalent to LD-pruned)" and "Simulated data for illustration; not biological results". Do not use coord_fixed because fixing the 3:1 variance ratio flattens the 2x2 canvas.
 - [Isolation by distance](https://xuzhen-li.github.io/paper-viz/#isolation-by-distance): 检验分化是否随地理距离增加，并看不同区域斜率是否不一样。
+- [Joint site frequency spectrum (house style)](https://xuzhen-li.github.io/paper-viz/#joint-sfs): 比较两个群体的联合位点频率谱（如人口历史推断前的观测 2D SFS），看共享多态、群体特有变异与分化程度时用。
 - [LD decay](https://xuzhen-li.github.io/paper-viz/#ld-decay): 比较野生、农家种和栽培种的连锁不平衡随物理距离衰减有多快。
 - [Population PCA](https://xuzhen-li.github.io/paper-viz/#pca-population): 用个体主成分看群体是否分开、栽培种是否比野生种更紧时用。
 - [Effective population size](https://xuzhen-li.github.io/paper-viz/#psmc-ne): 看驯化瓶颈和野生种、栽培种在哪个时间尺度上 Ne 分开或重新汇合。
@@ -116,24 +183,48 @@ paper-viz is a free MIT R library of journal-style scientific figures with plott
 - [Selection scan](https://xuzhen-li.github.io/paper-viz/#selection-scan): 沿基因组找选择信号，XP-CLR 看群体间扫描，|iHS| 看单倍型纯合延伸。
 - [Site frequency spectrum](https://xuzhen-li.github.io/paper-viz/#sfs): 比较野生种、农家种和栽培种的稀有等位基因是过多还是被瓶颈削平。
 - [TreeMix migration tree](https://xuzhen-li.github.io/paper-viz/#treemix): 在最大似然群体树上画出迁移边，并用颜色表示迁移权重时用。
+- [Agent with an action space mined from the literature](https://xuzhen-li.github.io/paper-viz/#action-space-agent): 画"先离线构建工具与数据库、再在线检索-计划-写码-执行"的科研 agent 时用：左区从文献挖出工具、数据库和软件，右区按查询检索资源，计划、写代码、在沙箱执行，观察后更新计划直到给出答案。
 - [Ancient DNA processing](https://xuzhen-li.github.io/paper-viz/#adna-processing): 按顺序交代古 DNA 从取样到真实性检验的主线步骤。
 - [Ancient DNA workflow by role](https://xuzhen-li.github.io/paper-viz/#adna-swimlane): 野外、实验和计算分成三条泳道。
+- [LLM agent framework: perception, brain and action](https://xuzhen-li.github.io/paper-viz/#agent-brain-perception-action): 综述或引言里给出 agent 总体框架时用：三区分别列感知输入、LLM 大脑的五个能力、行动输出，底部绿色回路表示与环境的观察和作用。
+- [LM agent working through an agent-computer interface](https://xuzhen-li.github.io/paper-viz/#agent-computer-interface): 说明为 agent 设计的命令接口如何改善表现时用：左区是模型与压缩后的历史，中区是搜索、查看、编辑、提交四类命令和精简的反馈，右区是终端与任务；红线为观察结果回到历史。
 - [Assembly strategy comparison](https://xuzhen-li.github.io/paper-viz/#assembly-compare): 比较 HiFi、纳米孔、混合和短读长四条组装路线。
 - [Genome assembly iteration](https://xuzhen-li.github.io/paper-viz/#assembly-iteration): 组装、抛光、评估、修订构成循环，通过后再发布。
 - [Case-control sequencing design](https://xuzhen-li.github.io/paper-viz/#case-control-arms): 病例和对照两条臂平行取样测序，再联合分析。
+- [Multi-agent hypothesis generation with tournament ranking](https://xuzhen-li.github.io/paper-viz/#co-scientist-tournament): 画 AI 辅助科研的多 agent 系统时用：左区是科学家给出目标与反馈、拿到排名后的假设；右区由监督者分派任务，六个专门 agent 组成生成-评审-排名-进化闭环，共享记忆保存状态，右下小条形图示意 Elo 排名。
+- [JSON tool calls versus executable code actions](https://xuzhen-li.github.io/paper-viz/#code-as-action): 说明 agent 用代码当动作的好处时用：左区每轮只能发一个 JSON 工具调用，三轮才拿齐结果；右区一段代码在解释器里循环调用工具，观察结果（输出或报错）绿色回传给 agent。
+- [Design-filter-test funnel with counts per stage](https://xuzhen-li.github.io/paper-viz/#design-validate-funnel): 报告"大量生成、计算筛选、少量实验验证"的设计流程时用：左列是各阶段的方法与阈值，右列条宽按对数刻度表示数量并写出数字，最右写保留比例。
+- [Encoder-processor-decoder graph network for forecasting](https://xuzhen-li.github.io/paper-viz/#encoder-processor-decoder): 介绍网格到网格的图神经网络预报模型时用：左边是 t 时刻的经纬网格，编码器映射到多尺度网格，处理器做多层消息传递，解码器映回网格得到 t + 6 h，橙色虚线表示自回归滚动预报。
+- [Genomic language model: pretraining, probing and fine-tuning](https://xuzhen-li.github.io/paper-viz/#genomic-fm-eval): 介绍 DNA 语言模型的训练与评估设计时用：左区多物种基因组切成 k-mer token 做掩码预训练，右区比较冻结嵌入加探针与参数高效微调两条路线，在同一组下游任务上打分。
+- [Graph-based retrieval-augmented generation pipeline](https://xuzhen-li.github.io/paper-viz/#graph-rag-pipeline): 同时画"建索引"和"回答问题"两段流程时用：上行是文档到知识图谱再到社区，下行是问题经社区摘要 map-reduce 得到全局回答，紫色折线连接两行；底部一行写对比结果。
+- [PPO versus GRPO for reinforcement learning of language models](https://xuzhen-li.github.io/paper-viz/#grpo-vs-ppo): 说明两种策略优化方法差在哪里时用：上行 PPO 用奖励模型和价值模型经 GAE 算优势，下行 GRPO 对同一提示采样一组输出、组内归一化奖励得到优势，不需要价值模型；橙色是训练中的模型，蓝色是冻结模型。
 - [GWAS analysis flow](https://xuzhen-li.github.io/paper-viz/#gwas-io): 表型、基因型和协变量进入模型，右侧是结果。
+- [Low-rank adapter beside a frozen weight (LoRA)](https://xuzhen-li.github.io/paper-viz/#lora-adapter): 解释参数高效微调时用：左边蓝色是冻结的预训练权重，右边橙色是可训练的低秩矩阵 A 与 B，两路输出相加；底部一行写可训练参数占比。
+- [Layered mixture-of-agents](https://xuzhen-li.github.io/paper-viz/#mixture-of-agents-layers): 画"多层多个模型、每层读上一层全部回答、最后由聚合者综合"的集成结构时用：三层三色，层间全连接细线，最后一层箭头汇入聚合者。
+- [Sparse mixture-of-experts layer with top-2 routing](https://xuzhen-li.github.io/paper-viz/#moe-routing): 解释稀疏混合专家层时用：路由器对 4 个专家给出概率（小条形图），只激活概率最高的两个（橙色实线框），输出为两者按重新归一化的权重相加；其余专家为灰色虚线框。
 - [Multi-omics integration](https://xuzhen-li.github.io/paper-viz/#multiomics-hub): 基因组、转录组、表观和表型汇入一个联合模型。
 - [Multi-omics from one cohort](https://xuzhen-li.github.io/paper-viz/#multiomics-parallel): 同一批样本分出多条测定，再汇到整合。
+- [Multi-stage training pipeline of a reasoning language model](https://xuzhen-li.github.io/paper-viz/#multistage-training-pipeline): 介绍 SFT 与强化学习交替的多阶段训练时用：上区四个阶段从左到右，蓝色为监督微调、橙色为强化学习，灰线表示用上一阶段检查点采样数据；下区虚线框是纯强化学习变体与蒸馏两个旁支。
 - [Pangenome construction](https://xuzhen-li.github.io/paper-viz/#pangenome-phases): 把泛基因组工作分成采集、组装、图和下游四段。
 - [Analysis platform layers](https://xuzhen-li.github.io/paper-viz/#platform-layers): 从数据、处理、模型到报告，自下而上四层。
 - [Population-genetic study design](https://xuzhen-li.github.io/paper-viz/#popgen-three-aims): 一个问题拆成结构、历史和选择三条线，再汇合。
+- [Prior-fitted network for tabular prediction](https://xuzhen-li.github.io/paper-viz/#prior-fitted-network): 说明表格基础模型的两阶段时用：左区从先验抽取大量合成表格训练 Transformer 预测留出标签，右区把真实训练行和测试行一起输入同一个模型，一次前向得到预测，不做梯度更新。
 - [Technical route for a genomics project](https://xuzhen-li.github.io/paper-viz/#project-phases): 课题按设计、产生数据、分析和写作四段往下走。
+- [Rank-value encoding of single-cell transcriptomes](https://xuzhen-li.github.io/paper-viz/#rank-value-encoding): 解释"把一个细胞写成按相对表达排序的基因序列"再送入 Transformer 时用：左区三列依次是原始计数、除以全库中位数后的值、排序后的基因 token，右区是预训练模型与微调、虚拟删除两类下游用法。
+- [LLM reasoning topologies (IO, chain of thought, self-consistency, tree of thoughts)](https://xuzhen-li.github.io/paper-viz/#reasoning-topologies): 方法论文或综述里并排比较几种提示/推理方式时用：四栏各画一种结构，从单次调用、单链步骤、多链投票到带打分和剪枝的树搜索，每栏底部一句话说明调用方式。
+- [Three-step RLHF pipeline (SFT, reward model, PPO)](https://xuzhen-li.github.io/paper-viz/#rlhf-three-steps): 介绍指令微调与人类反馈强化学习时用：三栏各四张卡片自上而下，栏间彩色折线表示上一步的产物（SFT 策略、奖励模型）被下一步使用。
 - [RNA-seq analysis route](https://xuzhen-li.github.io/paper-viz/#rnaseq-stages): 每个分析阶段对应一项工作和一项交付。
 - [Sample routing by material](https://xuzhen-li.github.io/paper-viz/#sample-routing): 新鲜组织、馆藏标本和沉积物走不同前处理。
 - [Field sampling timeline](https://xuzhen-li.github.io/paper-viz/#sampling-timeline): 按年份排采样和分析里程碑。
 - [Convergent evidence for selection](https://xuzhen-li.github.io/paper-viz/#selection-evidence): 多种选择或关联证据汇到候选位点，再做功能验证。
 - [Selective sweep concept](https://xuzhen-li.github.io/paper-viz/#selective-sweep-concept): 演示有利突变在群体中频率上升时，如何带动周围单倍型（同一条染色体上一起遗传的变异组合）趋同并造成局部核苷酸多样性（π，序列间差异程度）出现低谷。
+- [Retrieval on demand with self-critique tokens](https://xuzhen-li.github.io/paper-viz/#self-rag): 说明模型先判断要不要检索、再对每个候选段落打相关性、支持度和有用性标记并择优时用：上支为检索后并行生成三个候选，下支为不检索直接生成，橙色卡片写各自的批判标记，绿色卡片择优后进入下一段。
 - [Sequencing quality gate](https://xuzhen-li.github.io/paper-viz/#sequencing-qc-gate): 质控通过才继续，不通过回到建库。
+- [Single-cell foundation model from token embedding to downstream tasks](https://xuzhen-li.github.io/paper-viz/#single-cell-foundation): 介绍单细胞基础模型的整体框架时用：左区每个基因的三种 token 相加成输入，中区 Transformer 预训练并输出细胞嵌入，右区列出注释、批次整合、扰动预测、基因网络等下游任务。
+- [Lifelong agent with curriculum, iterative prompting and a skill library](https://xuzhen-li.github.io/paper-viz/#skill-library-agent): 画"提出任务-写代码-执行-反馈-自检-存技能"的 agent 闭环时用：左区课程模块按状态提出下一任务，中区多轮迭代提示（红线为未通过时修改），右区技能库在通过后存入新程序，并在写代码前检索相关技能（绿色虚线）。
+- [Role-based multi-agent pipeline with a shared message pool](https://xuzhen-li.github.io/paper-viz/#sop-role-pipeline): 画多个角色 agent 按标准作业流程依次交付文档时用：上行五个角色从左到右传递产物，下方共享消息池表示发布与订阅，红色回线表示测试不通过时返工。
+- [Encoder-decoder transformer block](https://xuzhen-li.github.io/paper-viz/#transformer-block): 介绍 Transformer 结构时用：自下而上，左栏编码器、右栏解码器，橙色为自注意力，紫色为交叉注意力（紫线表示编码器输出提供键和值），蓝色为前馈层，灰线为残差连接。
 - [Variant filtering cascade](https://xuzhen-li.github.io/paper-viz/#variant-filter-cascade): 变异集逐级变窄，直到高置信集合。
 - [Variant discovery modules](https://xuzhen-li.github.io/paper-viz/#variant-modules): 比对读段分到 SNV、indel、SV 和 CNV，再合并。
+- [Virtual lab of LLM agents with team and individual meetings](https://xuzhen-li.github.io/paper-viz/#virtual-lab-meetings): 画"人给议程、PI agent 主持多位专家 agent 开会、批评者把关"的科研协作流程时用：左区是人的议程、审阅与产出，中区团队会议多轮讨论，右区单个专家与批评者反复修改。
 - [Whole-genome sequencing pipeline](https://xuzhen-li.github.io/paper-viz/#wgs-pipeline): 从采样到变异检出的一条直线流程。

@@ -1,0 +1,5080 @@
+vocab:
+  domains:
+    - id: bulk-transcriptomics
+      zh: 转录组
+      en: Bulk transcriptomics
+    - id: single-cell
+      zh: 单细胞
+      en: Single-cell
+    - id: spatial
+      zh: 空间组学
+      en: Spatial omics
+    - id: microbiome
+      zh: 微生物组
+      en: Microbiome
+    - id: gwas-genetic-association
+      zh: 遗传关联
+      en: GWAS / genetic association
+    - id: population-genetics
+      zh: 群体遗传
+      en: Population genetics
+    - id: phylogenetics-comparative
+      zh: 系统发育与比较基因组
+      en: Phylogenetics and comparative genomics
+    - id: genome-assembly-annotation
+      zh: 基因组与注释
+      en: Genome assembly and annotation
+    - id: epigenomics
+      zh: 表观与染色质
+      en: Epigenomics and chromatin
+    - id: variants-cancer
+      zh: 变异与肿瘤
+      en: Variants and cancer
+    - id: clinical-survival
+      zh: 临床与生存
+      en: Clinical and survival
+    - id: multi-omics
+      zh: 多组学
+      en: Multi-omics
+    - id: metabolomics-proteomics
+      zh: 代谢与蛋白
+      en: Metabolomics and proteomics
+    - id: statistics-general
+      zh: 通用统计
+      en: General statistics
+    - id: ml-evaluation
+      zh: 模型评估
+      en: Model evaluation
+  data_shapes:
+    - id: grouped-numeric
+      zh: 分组数值
+      en: Grouped numeric
+    - id: paired
+      zh: 配对
+      en: Paired
+    - id: distribution
+      zh: 单变量分布
+      en: Univariate distribution
+    - id: two-continuous
+      zh: 两个连续变量
+      en: Two continuous variables
+    - id: matrix
+      zh: 矩阵
+      en: Matrix
+    - id: correlation
+      zh: 相关矩阵
+      en: Correlation matrix
+    - id: sets
+      zh: 集合
+      en: Sets
+    - id: composition
+      zh: 组成比例
+      en: Composition
+    - id: flow
+      zh: 流向
+      en: Flow
+    - id: network-edges
+      zh: 网络边
+      en: Network edges
+    - id: tree
+      zh: 树
+      en: Tree
+    - id: genomic-coordinates
+      zh: 基因组坐标
+      en: Genomic coordinates
+    - id: embedding
+      zh: 降维坐标
+      en: Embedding
+    - id: spatial-coordinates
+      zh: 空间坐标
+      en: Spatial coordinates
+    - id: time-series
+      zh: 时间序列
+      en: Time series
+    - id: time-to-event
+      zh: 生存时间
+      en: Time to event
+    - id: effect-ci
+      zh: 效应量与区间
+      en: Effect size and interval
+    - id: model-scores
+      zh: 模型预测与评分
+      en: Model scores
+  chart_families:
+    - id: distribution
+      zh: 分布
+      en: Distribution
+    - id: comparison
+      zh: 比较
+      en: Comparison
+    - id: relationship
+      zh: 关系
+      en: Relationship
+    - id: composition
+      zh: 组成
+      en: Composition
+    - id: matrix-heatmap
+      zh: 矩阵热图
+      en: Matrix heatmap
+    - id: circular
+      zh: 环形
+      en: Circular
+    - id: flow-network
+      zh: 流向与网络
+      en: Flow and network
+    - id: embedding
+      zh: 降维
+      en: Embedding
+    - id: genome-track
+      zh: 基因组轨道
+      en: Genome track
+    - id: tree
+      zh: 树
+      en: Tree
+    - id: clinical-stats
+      zh: 临床统计
+      en: Clinical statistics
+    - id: composite
+      zh: 组合图
+      en: Composite
+  visual_styles:
+    - id: house
+      zh: House 风格
+      en: House
+    - id: legacy
+      zh: 旧风格
+      en: Legacy
+    - id: circular
+      zh: 环形
+      en: Circular
+    - id: radial
+      zh: 径向
+      en: Radial
+    - id: polar
+      zh: 极坐标
+      en: Polar
+    - id: faceted
+      zh: 分面
+      en: Faceted
+    - id: annotated-stats
+      zh: 标注统计
+      en: Annotated statistics
+    - id: with-table
+      zh: 附表
+      en: With table
+    - id: inset
+      zh: 插图
+      en: Inset
+    - id: broken-axis
+      zh: 断轴
+      en: Broken axis
+    - id: multi-ring
+      zh: 多圈
+      en: Multi-ring
+figures:
+  decision-curve:
+    domains:
+      - clinical-survival
+    data_shapes:
+      - model-scores
+    chart_family: clinical-stats
+    visual_style:
+      - house
+    aliases:
+      - 决策曲线
+      - DCA
+      - 净获益
+      - Decision curve analysis of two prediction models
+      - 决策曲线分析（两个预测模型的净获益）
+      - decision curve
+      - decision-curve
+      - net-benefit
+      - prediction-model
+      - clinical
+      - house-style
+    question: 在不同阈值下模型的净获益是否高于全部治疗或全不治疗？
+    alternatives: []
+    panels: 1
+  forest:
+    domains:
+      - clinical-survival
+    data_shapes:
+      - effect-ci
+    chart_family: clinical-stats
+    visual_style:
+      - house
+    aliases:
+      - 森林图
+      - forest plot
+      - 效应量森林图
+      - Forest plot
+      - forest
+      - hazard-ratio
+      - confidence-interval
+    question: 多个研究或亚组的效应量和区间怎样并列？
+    alternatives:
+      - slug: house-forest
+        when: 要用 house 风格森林图时
+      - slug: forest-with-table
+        when: 每一行还要对齐数值表时
+    panels: 1
+  funnel-plot:
+    domains:
+      - clinical-survival
+    data_shapes:
+      - model-scores
+    chart_family: clinical-stats
+    visual_style:
+      - house
+    aliases:
+      - 漏斗图
+      - funnel plot
+      - Funnel plot with pseudo 95% limits and Egger test
+      - Meta 分析漏斗图（伪 95% 界与 Egger 检验）
+      - meta-analysis
+      - funnel-plot
+      - publication-bias
+      - egger
+      - house-style
+    question: Meta 分析是否存在发表偏倚？
+    alternatives: []
+    panels: 1
+  km:
+    domains:
+      - clinical-survival
+    data_shapes:
+      - time-to-event
+    chart_family: clinical-stats
+    visual_style:
+      - house
+    aliases:
+      - 生存曲线
+      - Kaplan-Meier
+      - KM曲线
+      - kaplan meier
+      - Kaplan-Meier curves
+      - Kaplan-Meier 生存曲线
+      - km
+      - survival
+      - kaplan-meier
+    question: 两组或多组的生存或事件时间有没有差别？
+    alternatives:
+      - slug: km-risk-table
+        when: 曲线下方还要列出风险人数时
+    panels: 1
+  phewas-plot:
+    domains:
+      - gwas-genetic-association
+      - clinical-survival
+    data_shapes:
+      - model-scores
+    chart_family: clinical-stats
+    visual_style:
+      - house
+    aliases:
+      - PheWAS
+      - 全表型组关联
+      - Phenome-wide association plot of one variant
+      - 全表型组关联图（PheWAS）
+      - phewas plot
+      - phewas
+      - association
+      - ehr
+      - pleiotropy
+      - house-style
+    question: 一个变异和许多表型的关联怎样按系统排列？
+    alternatives: []
+    panels: 1
+  pr-curve-isof1:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - model-scores
+    chart_family: clinical-stats
+    visual_style:
+      - house
+    aliases:
+      - 等F1线
+      - PR iso-F1
+      - Precision-recall curves with iso-F1 contours
+      - 精确率-召回率曲线与等 F1 线
+      - pr curve isof1
+      - precision-recall
+      - classifier
+      - imbalanced
+      - evaluation
+      - house-style
+    question: 阳性样本少、ROC 显得过于乐观时用：每个模型一条 PR 曲线并在线旁写平均精确率（AP），灰色点线是等 F1 线（数值标在顶端），灰色虚线是按阳性比例的随机基线。
+    alternatives: []
+    panels: 1
+  roc:
+    domains:
+      - clinical-survival
+    data_shapes:
+      - model-scores
+    chart_family: clinical-stats
+    visual_style:
+      - house
+    aliases:
+      - ROC曲线
+      - ROC
+      - AUC曲线
+      - ROC curve
+      - ROC 曲线
+      - roc
+      - auc
+      - biomarker
+    question: 连续标志物区分病例和对照的能力如何？
+    alternatives:
+      - slug: pr-curve
+        when: 阳性很少、更关心精确率-召回率时
+      - slug: roc-calibration-dca
+        when: 还要同时看校准和决策曲线时
+    panels: 1
+  ablation-bar:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 消融实验
+      - ablation
+      - Ablation study bars (house style)
+      - 消融实验柱图（house 风格）
+      - ablation bar
+      - bar
+      - baseline
+      - model-comparison
+      - house-style
+    question: 消融实验（逐一去掉某个模块看性能下降多少的实验）中，比较完整模型与各删减变体在多次重复实验下的平均得分与差值时用。
+    alternatives: []
+    panels: 1
+  bar-grouped:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 分组柱状图
+      - grouped bar
+      - Grouped bar chart
+      - bar grouped
+      - bar
+      - grouped
+      - comparison
+    question: 类别少、要并排比较两个或多个系列的汇总数值时用。
+    alternatives: []
+    panels: 1
+  bump-chart:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 凹凸图
+      - bump chart
+      - Bump chart
+      - bump-chart
+      - rank
+      - comparison
+    question: 比较多个对象在若干时间点的名次升降时用。
+    alternatives: []
+    panels: 1
+  calibration-before-after:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - model-scores
+    chart_family: comparison
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 温度缩放
+      - 校准前后对照
+      - Reliability diagrams before and after temperature scaling, with ECE
+      - 温度缩放前后的可靠性图对照（含 ECE）
+      - calibration before after
+      - calibration
+      - reliability-diagram
+      - temperature-scaling
+      - ece
+      - classifier
+      - house-style
+    question: 'Show what post-hoc temperature scaling does to the calibration of one classifier: same accuracy, confidence pulled toward accuracy, lower ECE.'
+    alternatives: []
+    panels: 2
+  calibration-reliability:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - model-scores
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 校准曲线
+      - 可靠性图
+      - ECE
+      - reliability diagram
+      - Reliability diagrams with ECE
+      - 可靠性图（校准曲线）与 ECE
+      - calibration reliability
+      - calibration
+      - reliability-diagram
+      - llm
+      - classifier
+      - ece
+    question: 预测置信度是否匹配实际准确率？
+    alternatives: []
+    panels: 1
+  caterpillar-re:
+    domains:
+      - statistics-general
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 毛虫图
+      - caterpillar plot
+      - 随机效应图
+      - Caterpillar plot of random-effect estimates
+      - 随机效应毛虫图（分组截距）
+      - caterpillar re
+      - caterpillar
+      - random-effects
+      - blup
+      - mixed-model
+      - house-style
+    question: 各组随机效应估计怎样按大小排列？
+    alternatives: []
+    panels: 1
+  circular-bar:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: circular
+    visual_style:
+      - legacy
+      - circular
+      - polar
+    aliases:
+      - 环状柱形图
+      - circular bar
+      - Circular bar
+      - circular-bar
+      - comparison
+      - polar
+    question: 类别较多、又要并排比较两组时，用环形柱代替长条形图。
+    alternatives: []
+    panels: 1
+  cleveland-dot:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - Cleveland点图
+      - 点图排序
+      - Cleveland dot plot
+      - Cleveland 点图
+      - cleveland dot
+      - cleveland
+      - dot
+      - ranking
+      - comparison
+    question: 多类指标要按大小排序、并在同一行比较两个或多个系列时用；比柱状图更省墨、更易读排序。
+    alternatives: []
+    panels: 1
+  critical-difference:
+    domains:
+      - ml-evaluation
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 临界差图
+      - CD图
+      - Nemenyi
+      - Critical-difference diagram after a Friedman test
+      - 临界差（CD）图（Friedman / Nemenyi）
+      - critical difference
+      - critical-difference
+      - friedman
+      - nemenyi
+      - ranks
+      - house-style
+    question: 多模型排名差异是否超过临界差？
+    alternatives: []
+    panels: 1
+  cumming-estimation:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - Cumming估计图
+      - 多组估计图
+      - 'Cumming estimation plot: multiple groups vs a shared control'
+      - 多组共享对照的 Cumming 估计图（上原始、下效应）
+      - cumming estimation
+      - estimation
+      - cumming
+      - shared-control
+      - bootstrap
+      - mean-difference
+      - house-style
+    question: 'Three or more independent groups each compared with the same control: raw data on top, every mean difference vs the shared control with its bootstrap distribution below. For two groups use gardner-altman.'
+    alternatives: []
+    panels: 2
+  diverging-bar:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 正负条形图
+      - 发散条形图
+      - Diverging bar chart
+      - diverging bar
+      - bar
+      - diverging
+      - comparison
+    question: 一批指标有正有负、需要以 0 为中心比较方向和幅度时用。
+    alternatives: []
+    panels: 1
+  dumbbell:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 哑铃图
+      - dumbbell
+      - Dumbbell chart
+      - comparison
+      - before-after
+    question: 同一批对象要比较两个时间点或两种状态的变化方向时用。
+    alternatives: []
+    panels: 1
+  event-study:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 事件研究图
+      - event study
+      - Event-study plot of dynamic estimates
+      - 事件研究图（相对时间动态效应）
+      - event-study
+      - dynamic-treatment-effect
+      - confidence-interval
+      - panel
+      - house-style
+    question: 处理前后各期的动态效应是什么？
+    alternatives: []
+    panels: 1
+  exam-percentile-bars:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 百分位条
+      - exam percentile
+      - 'Exam percentile bars: two models compared'
+      - 考试百分位水平条：两模型对照
+      - exam percentile bars
+      - llm
+      - benchmark
+      - exam
+      - percentile
+      - horizontal-bar
+      - house-style
+    question: Compare two models (or two versions) across many exams or benchmarks scored as a percentile of human test-takers; long category names go on the y axis.
+    alternatives: []
+    panels: 1
+  forest-with-table:
+    domains:
+      - statistics-general
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+      - with-table
+    aliases:
+      - 森林图附表
+      - forest table
+      - 带表格的森林图
+      - Forest plot with aligned numeric table
+      - 森林图（效应量，附对齐数值表）
+      - forest with table
+      - forest
+      - effect-size
+      - confidence-interval
+      - mean-difference
+      - house-style
+    question: 效应量森林图怎样和每行的估计值、区间、样本量对齐？
+    alternatives:
+      - slug: house-forest
+        when: 不需要右侧数值表时
+    panels: 2
+  gardner-altman:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - Gardner-Altman
+      - 估计图
+      - estimation plot
+      - Two-group unpaired Gardner-Altman estimation plot
+      - 两组非配对 Gardner-Altman 估计图（原始点 + 均值差 bootstrap 分布）
+      - gardner altman
+      - gardner-altman
+      - estimation
+      - mean-difference
+      - bootstrap
+      - house-style
+    question: 两组原始点和均值差的 bootstrap 分布怎样一起看？
+    alternatives:
+      - slug: cumming-estimation
+        when: 有多组共享同一个对照时
+    panels: 2
+  grouped-boxplot-signif:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - legacy
+      - annotated-stats
+    aliases:
+      - 分组箱线图
+      - 箱线图显著性
+      - Grouped boxplot with significance
+      - 分组箱线图与显著性
+      - grouped boxplot signif
+      - boxplot
+      - significance
+      - wilcoxon
+    question: 少数组的连续指标要看分布并标两两比较时用。
+    alternatives: []
+    panels: 1
+  house-bar:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+      - annotated-stats
+    aliases:
+      - 柱图加P值
+      - 带原始点的柱图
+      - Bar chart with points and P values (house style)
+      - 带原始点与 P 值的柱图（house 风格）
+      - house bar
+      - bar
+      - mean-sd
+      - t-test
+      - raw-points
+      - house-style
+    question: 几个处理与对照比较均值时用；柱为均值、误差棒为 s.d.，叠加原始点，柱内写均值，括号线标出与对照的 t 检验 P。
+    alternatives: []
+    panels: 1
+  house-forest:
+    domains:
+      - statistics-general
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 森林图
+      - house 森林图
+      - Forest plot of effects (house style)
+      - 效应量森林图（house 风格）
+      - house forest
+      - forest
+      - dot-plot
+      - effect-size
+      - confidence-interval
+      - house-style
+    question: 多个效应量（±95% CI）怎样用 house 风格并列？
+    alternatives:
+      - slug: forest-with-table
+        when: 需要附对齐数值表时
+    panels: 1
+  km-risk-table:
+    domains:
+      - clinical-survival
+    data_shapes:
+      - time-to-event
+    chart_family: comparison
+    visual_style:
+      - house
+      - with-table
+    aliases:
+      - 生存曲线风险表
+      - KM风险人数
+      - Kaplan-Meier risk table
+      - Kaplan-Meier curves with number-at-risk table
+      - Kaplan-Meier 生存曲线 + 风险人数表
+      - km risk table
+      - survival
+      - kaplan-meier
+      - log-rank
+      - number-at-risk
+      - house-style
+    question: 生存曲线下方怎样对齐各时间点的风险人数？
+    alternatives:
+      - slug: km
+        when: 只需要生存曲线本身时
+    panels: 2
+  lollipop:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 棒棒糖图
+      - lollipop
+      - Lollipop chart
+      - ranking
+      - importance
+    question: 特征较多、要按大小排序并标出需要强调的条目时用。
+    alternatives: []
+    panels: 1
+  love-plot:
+    domains:
+      - clinical-survival
+      - statistics-general
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - Love图
+      - 协变量平衡
+      - love plot
+      - Love plot of covariate balance before and after weighting
+      - Love 图（加权前后协变量绝对标准化均差）
+      - love-plot
+      - covariate-balance
+      - standardized-mean-difference
+      - weighting
+      - house-style
+    question: 加权前后协变量是否达到平衡？
+    alternatives: []
+    panels: 1
+  mean-ci-dot:
+    domains:
+      - statistics-general
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 均值置信区间点图
+      - dot-and-interval
+      - Means with 95% CI (dot and interval)
+      - 均值与 95% 置信区间（点+区间，非 dynamite）
+      - mean ci dot
+      - mean
+      - confidence-interval
+      - dot-plot
+      - house-style
+    question: Compare several group means with 95% confidence intervals, without using a bar-and-error (dynamite) chart.
+    alternatives:
+      - slug: house-bar
+        when: 需要柱高表示均值并叠加原始点时
+    panels: 1
+  metric-facet-bar:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - Multi-metric faceted bars (house style)
+      - 多指标分面柱图（house 风格）
+      - metric facet bar
+      - bar
+      - facet
+      - small-multiples
+      - benchmark
+      - multi-metric
+      - house-style
+    question: 在多个具有不同单位或量纲的评价指标下，分小面板并排比较几种方法在多折交叉验证（把数据分成几份轮流测试）中的平均表现时用。
+    alternatives: []
+    panels: 1
+  paired-estimation:
+    domains:
+      - statistics-general
+    data_shapes:
+      - paired
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 配对估计图
+      - Paired estimation plot (before/after + paired mean difference)
+      - 配对估计图（前后连线 + 配对均值差 bootstrap 分布）
+      - paired estimation
+      - paired
+      - estimation
+      - before-after
+      - bootstrap
+      - house-style
+    question: 'Show paired measurements: each subject joined Before to After in the left panel, and the paired mean difference with its bootstrap distribution and 95% CI in the right panel on an aligned axis (zero at the Before mean). Distinct from the unpaired gardner-altman template and the multi-group estimation-plot.'
+    alternatives: []
+    panels: 2
+  paired-gain-bars:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - paired
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 'Paired gain bars: one model alone vs with other models answers'
+      - 单模型 vs 加入他模型回答后的胜率成对条
+      - paired gain bars
+      - llm
+      - multi-agent
+      - win-rate
+      - paired-bar
+      - house-style
+    question: Show, for each of several models, a score under a baseline condition next to the same model under an added condition, with the gain written above each pair.
+    alternatives: []
+    panels: 1
+  paired-spaghetti:
+    domains:
+      - statistics-general
+    data_shapes:
+      - paired
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 意大利面条图
+      - 配对连线
+      - spaghetti plot
+      - Paired before/after spaghetti plot
+      - 配对前后意大利面条图（个体连线）
+      - paired spaghetti
+      - paired
+      - spaghetti
+      - before-after
+      - within-subject
+      - house-style
+    question: 每个个体从对照到处理怎样变化？
+    alternatives: []
+    panels: 1
+  pr-curve:
+    domains:
+      - ml-evaluation
+      - clinical-survival
+    data_shapes:
+      - model-scores
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - PR曲线
+      - 精确率召回率
+      - precision-recall
+      - Precision-recall curves with a random-classifier baseline
+      - 精确率-召回率曲线（含随机分类器基线）
+      - pr curve
+      - classifier
+      - average-precision
+      - house-style
+    question: Compare binary classifiers on an imbalanced task with classic precision-recall curves; the random-classifier baseline sits at precision = positive-class prevalence. No iso-F1 contours.
+    alternatives:
+      - slug: roc
+        when: 类别较平衡、习惯看 ROC 时
+    panels: 1
+  preference-split-bars:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 偏好分割条
+      - pairwise preference
+      - 'Preference split bars and multi-dimension scores: two systems'
+      - 逐任务偏好分割条 + 多维评分对比
+      - preference split bars
+      - llm
+      - agent
+      - human-evaluation
+      - preference
+      - split-bar
+      - house-style
+    question: 'Human (or model) evaluation of two systems: per-task preference shares as 100 % split bars, next to per-dimension scores with rater-level dots and a mean with 95 % CI.'
+    alternatives: []
+    panels: 2
+  proportion-bars-ci:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 比例横条
+      - Wilson区间
+      - Proportion bars with Wilson CI by keyword
+      - 按关键词的任务比例横条（Wilson 置信区间）
+      - proportion bars ci
+      - proportion
+      - binomial
+      - wilson-ci
+      - horizontal-bar
+      - house-style
+    question: Share of items per category that show a binary property, with a binomial interval and the k/n count beside each bar. Not for cell-type proportions (cell-proportion-bars).
+    alternatives: []
+    panels: 1
+  radar:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: circular
+    visual_style:
+      - legacy
+      - polar
+      - radial
+    aliases:
+      - 雷达图
+      - radar chart
+      - Radar chart
+      - radar
+      - comparison
+      - profile
+    question: 少数组别要在同一组性状上比较轮廓差异时用。
+    alternatives: []
+    panels: 1
+  slope-chart:
+    domains:
+      - statistics-general
+    data_shapes:
+      - paired
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 斜率图
+      - slope chart
+      - Slope chart
+      - slope
+      - comparison
+      - before-after
+    question: 一批指标只有前后两个时间点、要看谁升谁降时用。
+    alternatives: []
+    panels: 1
+  superplot:
+    domains:
+      - single-cell
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - SuperPlot
+      - SuperPlot of cell-level data with replicate means
+      - SuperPlot：细胞级数据叠加重复均值
+      - superplot
+      - replicates
+      - cell-biology
+      - paired-test
+      - house-style
+    question: 细胞或图像测量里每个重复有很多细胞时用：小点是细胞，按重复着色；大点是各重复均值，黑线与误差棒是重复均值的均值与 s.d.；检验在重复均值上做（n = 重复数），避免把细胞当独立样本。
+    alternatives: []
+    panels: 1
+  tost-equivalence:
+    domains:
+      - statistics-general
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - TOST
+      - 等效性检验
+      - TOST equivalence plot
+      - 双向单侧检验（TOST）等效性图
+      - tost equivalence
+      - tost
+      - equivalence
+      - confidence-interval
+      - two-one-sided-tests
+      - house-style
+    question: 两组差异是否落在等效区间内？
+    alternatives: []
+    panels: 1
+  training-accuracy-curve:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - time-series
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 训练准确率曲线
+      - pass@1
+      - 'Training-accuracy curve: pass@1 and majority vote vs training step'
+      - 训练步数-准确率曲线：pass@1 与多数投票 + 参考水平线
+      - training accuracy curve
+      - llm
+      - reinforcement-learning
+      - training-curve
+      - pass-at-1
+      - majority-vote
+      - house-style
+    question: Show how a benchmark score develops over training checkpoints under two scoring rules (mean single-sample accuracy and majority vote over the same samples), against a fixed reference model.
+    alternatives: []
+    panels: 1
+  trial-success-curve:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - time-series
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 累计成功率
+      - Cumulative success over repeated trials
+      - 多次尝试的累计成功率曲线
+      - trial success curve
+      - agent
+      - evaluation
+      - learning-curve
+      - benchmark
+      - house-style
+    question: 比较 agent 方法随尝试次数增加的累计解决率时用：每条线一个方法并在右端直接标名，色带为 Wilson 95% 置信区间，左上角写最好方法从第 1 次到最后一次的提升。
+    alternatives: []
+    panels: 1
+  waterfall:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 瀑布图
+      - waterfall
+      - Waterfall chart
+      - contribution
+      - bridge
+      - comparison
+    question: 要把期初水平拆成若干增减项并接到期末总量时用；适合贡献分解、预算桥接。
+    alternatives: []
+    panels: 1
+  winrate-marginals:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+      - with-table
+    aliases:
+      - 胜率矩阵
+      - win rate
+      - Pairwise win-rate matrix with marginal average win rate and battle counts
+      - 胜率矩阵 + 顶部平均胜率 + 右侧对局数
+      - winrate marginals
+      - win-rate
+      - pairwise
+      - arena
+      - heatmap
+      - marginals
+      - wilson
+      - house-style
+    question: 'Summarise a pairwise arena: who beats whom, each model average win rate, and how many battles each estimate rests on.'
+    alternatives: []
+    panels: 3
+  agent-eval-dashboard:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - composition
+    chart_family: composite
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 智能体评测三联图
+      - agent dashboard
+      - 'Agent evaluation dashboard: Pareto front, cost breakdown, accuracy with CI'
+      - 智能体评测三联图：Pareto 前沿、成本分解、准确率置信区间
+      - agent eval dashboard
+      - agent
+      - evaluation
+      - pareto
+      - cost
+      - confidence-interval
+      - dashboard
+      - house-style
+    question: 'Compare agents on accuracy and cost at once: which are on the cost-accuracy Pareto front, where their money goes, and how uncertain the accuracy is over repeated runs.'
+    alternatives: []
+    panels: 3
+  alluvial:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+      - composition
+    chart_family: flow-network
+    visual_style:
+      - house
+    aliases:
+      - 桑基图
+      - 冲积图
+      - Sankey
+      - sankey
+      - alluvial
+      - 桑基
+      - Alluvial and Sankey
+      - 桑基 / 冲积图
+      - flow
+    question: 同一批样本在两三个分类之间怎样分流？
+    alternatives:
+      - slug: chord
+        when: 类别之间是双向流量、适合画成弦图时
+      - slug: stacked-bar
+        when: 只比较各阶段组成、不追踪个体路径时
+    panels: 1
+  donut:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 环形图
+      - 甜甜圈图
+      - donut
+      - Donut chart
+      - ring
+      - composition
+      - proportion
+    question: 一个整体拆成少数几份、要用中空环强调份额时用；需要独立 slug 的环形图，而不是改 pie。
+    alternatives: []
+    panels: 1
+  fish-plot:
+    domains:
+      - variants-cancer
+    data_shapes:
+      - time-series
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 鱼图
+      - 克隆演化
+      - Fish plot of clonal evolution
+      - 克隆演化鱼图
+      - fish plot
+      - clonal-evolution
+      - fish-plot
+      - tumour
+      - subclone
+      - house-style
+    question: 展示肿瘤（或微生物群体）克隆随时间和治疗的兴衰时用：带高为癌细胞分数，子克隆嵌套在母克隆内，竖虚线为采样点并在顶部标名，灰色带为治疗期，克隆名写在各自最宽处。
+    alternatives: []
+    panels: 1
+  house-donut:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 直标环图
+      - 环形图
+      - Donut chart with direct labels (house style)
+      - 直标环图（house 风格）
+      - house donut
+      - donut
+      - proportion
+      - composition
+      - house-style
+    question: 一个整体分成 ≤6 份时用；百分比写在环上，类别名用扇区同色写在环外，中心写总量；<3% 的类别合并为 Other。
+    alternatives: []
+    panels: 1
+  house-upset:
+    domains:
+      - statistics-general
+    data_shapes:
+      - sets
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - UpSet
+      - house UpSet
+      - UpSet plot of set intersections (house style)
+      - UpSet 交集图（house 风格）
+      - house upset
+      - upset
+      - intersection
+      - venn-alternative
+      - sets
+      - house-style
+    question: 4 个以上集合比较重叠时用（集合多时比韦恩图清楚）；上方柱为互斥交集大小，下方点阵标出交集由哪些集合组成，左侧横柱为各集合大小。只属于一个集合的柱与点用该集合的颜色，多个集合的交集用黑色；数值直接写在柱上，点阵列交替浅灰底，集合名用同色写在点阵旁。
+    alternatives: []
+    panels: 1
+  mosaic:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - Mosaic plot
+      - 马赛克图
+      - mosaic
+      - spine
+      - composition
+    question: 两个分类变量的联合计数要同时看边际和条件比例时用。
+    alternatives: []
+    panels: 1
+  pie:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 饼图
+      - pie chart
+      - Pie and donut
+      - 饼图与环形图
+      - pie
+      - donut
+      - composition
+    question: 一个整体拆成少数几份、要强调份额时用。
+    alternatives: []
+    panels: 1
+  stacked-area:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 堆叠面积图
+      - Stacked area
+      - stacked area
+      - stacked-area
+      - streamgraph
+      - composition
+      - time-series
+    question: 若干组分随时间同时变化、要看总量和份额时用。
+    alternatives: []
+    panels: 1
+  stacked-bar:
+    domains:
+      - microbiome
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 堆积柱状图
+      - stacked bar
+      - 物种组成柱
+      - Stacked bar
+      - stacked-bar
+      - composition
+      - microbiome
+    question: 每个样本由若干组分构成、要比较组间比例时用。
+    alternatives: []
+    panels: 1
+  sunburst:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: circular
+    visual_style:
+      - legacy
+      - circular
+    aliases:
+      - 旭日图
+      - sunburst
+      - Sunburst
+      - composition
+      - hierarchy
+    question: 一个整体分成大类、大类再分成子类，要在同一张圆图里看两层份额时用。Use when a whole splits into parent categories and their children, drawn as two concentric rings.
+    alternatives: []
+    panels: 1
+  ternary:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 三元图
+      - ternary
+      - Ternary plot
+      - composition
+      - simplex
+    question: 三个组分之和为 1、要看样本落在单纯形的哪一区时用。
+    alternatives: []
+    panels: 1
+  treemap:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 矩形树图
+      - treemap
+      - Treemap
+      - composition
+    question: 两组里各有多块、要用面积比较大小时用。
+    alternatives: []
+    panels: 1
+  upset:
+    domains:
+      - statistics-general
+    data_shapes:
+      - sets
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - UpSet
+      - 交集图
+      - 韦恩替代
+      - UpSet plot
+      - UpSet 图
+      - upset
+      - sets
+      - intersection
+    question: 四个以上集合要看组合交集的大小时用。
+    alternatives:
+      - slug: venn
+        when: 集合不超过三四个、需要经典韦恩图时
+    panels: 1
+  venn:
+    domains:
+      - statistics-general
+    data_shapes:
+      - sets
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 韦恩图
+      - Venn
+      - Venn diagram
+      - venn
+      - sets
+      - overlap
+    question: 两三个集合要看共享和独有的元素个数时用。
+    alternatives:
+      - slug: upset
+        when: 集合较多、韦恩图难以阅读时
+    panels: 1
+  waffle:
+    domains:
+      - statistics-general
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 华夫图
+      - waffle
+      - Waffle chart
+      - parliament
+      - composition
+    question: 用可数的格子表示份额、总数固定为一百时用。
+    alternatives: []
+    panels: 1
+  bland-altman:
+    domains:
+      - statistics-general
+    data_shapes:
+      - paired
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - Bland-Altman
+      - 一致性图
+      - Bland–Altman plot
+      - Bland–Altman 图
+      - bland altman
+      - bland-altman
+      - agreement
+      - method-comparison
+      - correlation
+    question: 比较两种测量方法是否一致时用；看差值是否随均值漂移，并标出均值差与一致性界限。
+    alternatives: []
+    panels: 1
+  bubble:
+    domains:
+      - statistics-general
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 气泡图
+      - bubble chart
+      - Bubble chart
+      - bubble
+      - scatter
+      - effect-size
+    question: 两个连续坐标之外还要用点的面积表示第三个数时用。
+    alternatives: []
+    panels: 1
+  correlation-matrix:
+    domains:
+      - statistics-general
+    data_shapes:
+      - correlation
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 相关矩阵
+      - 相关热图
+      - Correlation matrix
+      - correlation matrix
+      - correlation
+      - matrix
+      - heatmap
+    question: 十几个连续指标要一眼看出谁和谁同向或反向时用。
+    alternatives: []
+    panels: 1
+  cumulative-timeline:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 累计曲线
+      - Cumulative count over time with event markers (house style)
+      - 带事件标注的累计数量时间曲线（house 风格）
+      - cumulative timeline
+      - cumulative
+      - time-series
+      - step
+      - events
+      - literature
+      - house-style
+    question: 展示一个或多个主题随年份增长的累计数量变化（如文献逐年累计发表量），并在时间轴上标出关键历史事件时用。
+    alternatives: []
+    panels: 1
+  hexbin:
+    domains:
+      - statistics-general
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 六边形分箱
+      - hexbin
+      - Hexbin density
+      - 六边形分箱密度图
+      - density
+      - scatter
+      - correlation
+    question: 散点很密、普通散点叠成一团时用；用六边形分箱看二维密度与热点，比透明散点更清晰。
+    alternatives: []
+    panels: 1
+  house-area-scenarios:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 情景面积图
+      - Stacked area with scenario lines and gap arrows (house style)
+      - 堆叠面积与情景折线、差距箭头（house 风格）
+      - house area scenarios
+      - area
+      - stacked-area
+      - scenario
+      - projection
+      - line
+      - direct-labels
+      - house-style
+    question: 适用于展示总量拆分及多个未来情景从共享历史产生分歧时的差距，采用单面板 2x2 89 × 89 mm 尺寸及 9/10 pt Arial 字体，数据为模拟的 2000 至 2100 年杂草种子库，包含黑色历史实线、无控制、当前实践、目标及激进情景折线，底层为深浅 house_div 蓝色的年度和多年生杂草堆叠面积，图内标注了由 data.csv 在 2050 年计算得出的差距及灰色向下箭头。
+    alternatives: []
+    panels: 1
+  house-line:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 置信带折线
+      - Line chart with CI ribbons (house style)
+      - 带置信带的折线图（house 风格）
+      - house line
+      - line
+      - time-series
+      - confidence-band
+      - direct-labels
+      - house-style
+    question: 少数几组随时间（或剂量）变化、每个时间点有重复时用；画均值线 + 95% 置信带，线尾直标组名，组间差和 P 写在图内。
+    alternatives: []
+    panels: 1
+  house-point-series:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 时间序列点线
+      - Dense open-circle time series with line-end labels (house style)
+      - 空心圆点时间序列与线尾标注（house 风格）
+      - house point series
+      - time-series
+      - open-circles
+      - line-end-labels
+      - direct-labels
+      - house-style
+    question: 适用于展示不多于 5 个均匀且密集采样的系列以保持单个读数可见，采用单面板 2x2 89 × 89 mm 尺寸及 9/10 pt Arial 字体，数据为 0 至 3600 秒的模拟叶片温度，使用 pv_palette("house") 分配四种颜色的空心圆点且无连线，线尾带粗体同色标注并在图内计算 2400 至 3600 秒的平均温差。
+    alternatives: []
+    panels: 1
+  house-scatter:
+    domains:
+      - statistics-general
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 分组散点
+      - 回归散点
+      - Scatter with group fits (house style)
+      - 分组散点与回归（house 风格）
+      - house scatter
+      - scatter
+      - regression
+      - direct-labels
+      - house-style
+    question: 两个连续变量、分几组看关系时用；每组一条拟合线，R² 与 P 写在图内，组名和重点样品直接标在点旁，不用图例。
+    alternatives: []
+    panels: 1
+  isoflop-curves:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - IsoFLOP
+      - 等计算量曲线
+      - IsoFLOP curves with compute-optimal fit
+      - 等计算量（IsoFLOP）曲线与最优模型规模拟合
+      - isoflop curves
+      - scaling-law
+      - llm
+      - isoflop
+      - log-scale
+      - power-law
+      - ai4science
+    question: 固定计算量时最优模型规模在哪里？
+    alternatives: []
+    panels: 1
+  learning-curve-multiseed:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - time-series
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 学习曲线
+      - 多种子学习曲线
+      - Learning curves across random seeds
+      - learning curve multiseed
+      - learning-curve
+      - multi-seed
+      - validation-error
+      - training-set-size
+      - house-style
+    question: Compare how a metric changes with training-set size (or epoch) when several random seeds are available, showing every seed, the mean and a spread band.
+    alternatives: []
+    panels: 1
+  line-basic:
+    domains:
+      - statistics-general
+    data_shapes:
+      - time-series
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 折线图
+      - Line chart
+      - line basic
+      - line
+      - time-series
+      - ribbon
+    question: 自变量有顺序、要比较几条带噪声的轨迹时用。
+    alternatives: []
+    panels: 1
+  mr-scatter:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 孟德尔随机化
+      - MR散点
+      - Mendelian randomisation scatter with IVW and MR-Egger fits
+      - 孟德尔随机化散点图（IVW 与 MR-Egger 斜率）
+      - mr scatter
+      - mendelian-randomisation
+      - causal-inference
+      - gwas
+      - scatter
+      - house-style
+    question: 两样本孟德尔随机化报告主结果时用：每个点是一个工具变量，灰色十字为 95% CI；橙线是过原点的 IVW 估计，绿色虚线是带截距的 MR-Egger，截距偏离 0 提示水平多效性；斜率与区间写在框内。
+    alternatives: []
+    panels: 1
+  parallel-coordinates:
+    domains:
+      - statistics-general
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 平行坐标
+      - Parallel coordinates
+      - parallel coordinates
+      - parallel-coordinates
+      - multivariate
+    question: 多个量纲不同的指标要放在一起比较各组轮廓时用。
+    alternatives: []
+    panels: 1
+  pareto-compute:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - Pareto前沿
+      - 准确率-算力
+      - Accuracy-compute Pareto front (house style)
+      - 准确率-算力 Pareto 前沿（house 风格）
+      - pareto compute
+      - pareto
+      - compute
+      - efficiency
+      - llm
+      - house-style
+    question: 准确率和计算成本的权衡前沿是什么？
+    alternatives: []
+    panels: 1
+  position-curve-multiples:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 位置曲线
+      - lost in the middle
+      - 'Position-curve small multiples: accuracy by answer position at 10, 20 and 30 documents'
+      - 位置曲线小多图：10/20/30 篇文档下答案位置与准确率
+      - position curve multiples
+      - small-multiples
+      - position-bias
+      - long-context
+      - u-shape
+      - multi-panel
+      - house-style
+    question: 'Compare a position curve across several context lengths: one small panel per length on a shared y axis, plus a summary panel of the edge-minus-middle gap per model.'
+    alternatives: []
+    panels: 1
+  scaling-envelope-mosaic:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - two-continuous
+    chart_family: composite
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 缩放律组合图
+      - 'Scaling mosaic: training-curve envelope, isoFLOP minima and compute-optimal extrapolation'
+      - 缩放律组合图：训练曲线包络、IsoFLOP 最优点与计算最优外推
+      - scaling envelope mosaic
+      - scaling-law
+      - envelope
+      - isoflop
+      - extrapolation
+      - multi-panel
+      - house-style
+    question: 'Show three views of one compute-optimal analysis side by side: all training runs with their minimum-loss envelope, isoFLOP U-curves with fitted minima, and the power-law fit of optimal model size against compute extrapolated to a larger budget.'
+    alternatives: []
+    panels: 3
+  scaling-law:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 缩放定律
+      - scaling law
+      - 损失-参数量
+      - 'Scaling law: loss vs model size (house style)'
+      - 缩放定律：损失-参数量双对数图（house 风格）
+      - scaling-law
+      - llm
+      - log-log
+      - power-law
+      - house-style
+    question: 损失怎样随模型规模按幂律下降？
+    alternatives: []
+    panels: 1
+  scatter:
+    domains:
+      - statistics-general
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 散点图
+      - 回归散点
+      - Scatter with regression
+      - 回归散点图
+      - scatter
+      - regression
+      - correlation
+    question: 两个连续变量要看趋势，并按组别比较斜率时用。
+    alternatives: []
+    panels: 1
+  scatter-marginal:
+    domains:
+      - statistics-general
+    data_shapes:
+      - two-continuous
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 边缘分布散点
+      - Scatter with marginal distributions
+      - 带边缘分布的散点图
+      - scatter marginal
+      - scatter
+      - marginal
+      - density
+      - regression
+    question: 要同时看两个连续变量的组间相关，以及各变量在各组里的边缘分布时用。Use when a grouped scatter should also show each axis as a marginal density, histogram, or boxplot.
+    alternatives: []
+    panels: 1
+  shap-beeswarm:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - model-scores
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - SHAP蜂群图
+      - SHAP summary
+      - SHAP beeswarm summary of feature effects
+      - SHAP 蜂群图（特征贡献汇总）
+      - shap beeswarm
+      - shap
+      - explainable-ai
+      - feature-importance
+      - beeswarm
+      - house-style
+    question: 解释树模型或其他模型的预测时用：每行一个特征，按平均 |SHAP| 从上到下排（数值写在特征名后），每个点是一个样本，横轴为 SHAP 值，颜色表示特征值高低，色条放在框内右下角。
+    alternatives: []
+    panels: 1
+  expression-trend:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - time-series
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 表达趋势
+      - Expression trend
+      - 表达趋势图
+      - expression trend
+      - expression
+      - time-course
+      - trend
+    question: 时间序列基因已分成几种变化模式、要叠看单基因和类群均值时用。
+    alternatives: []
+    panels: 1
+  ma-plot:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - effect-ci
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - MA图
+      - MA plot
+      - 差异基因 MA
+      - MA 图
+      - ma plot
+      - ma-plot
+      - differential-expression
+      - fold-change
+      - 差异基因
+    question: 倍数变化怎样随平均表达量变化？
+    alternatives:
+      - slug: volcano
+        when: 要同时看显著性和倍数变化时
+    panels: 1
+  quadrant-fc:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - effect-ci
+    chart_family: relationship
+    visual_style:
+      - house
+    aliases:
+      - 四象限图
+      - fold-change quadrant
+      - Four-way plot of fold changes in two contrasts
+      - 两组对比倍数变化的四象限图
+      - quadrant fc
+      - fold-change
+      - four-way-plot
+      - rna-seq
+      - quadrant
+      - house-style
+    question: 比较两种处理（或两个物种、两个时间点）的差异表达是否一致时用：两轴各为一个对比的 log2FC，虚线为阈值，四个象限的基因分别着色并在角上写数量，框内写相关系数。
+    alternatives: []
+    panels: 1
+  volcano:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - effect-ci
+    chart_family: relationship
+    visual_style:
+      - legacy
+      - annotated-stats
+    aliases:
+      - 火山图
+      - 差异基因图
+      - 差异表达火山图
+      - volcano plot
+      - Volcano plot
+      - volcano
+      - differential-expression
+      - fold-change
+      - 差异基因
+      - log2FC
+    question: 哪些基因同时有较大倍数变化和较小 P 值？
+    alternatives:
+      - slug: ma-plot
+        when: 要按平均表达量而不是 P 值看倍数变化时
+      - slug: quadrant-fc
+        when: 要比较两组对比的倍数变化方向时
+    panels: 1
+  nmds:
+    domains:
+      - microbiome
+      - statistics-general
+    data_shapes:
+      - embedding
+    chart_family: embedding
+    visual_style:
+      - house
+    aliases:
+      - NMDS
+      - 非度量多维标度
+      - nmds
+      - ordination
+      - bray-curtis
+    question: 距离矩阵不适合线性主坐标、只要看样本远近时用。
+    alternatives: []
+    panels: 1
+  opls-da:
+    domains:
+      - metabolomics-proteomics
+    data_shapes:
+      - embedding
+    chart_family: embedding
+    visual_style:
+      - house
+    aliases:
+      - OPLS-DA
+      - OPLS-DA scores
+      - OPLS-DA 得分图
+      - opls da
+      - opls-da
+      - scores
+      - permutation
+    question: 两组代谢或表型数据要看监督分离是否高于置换空分布时用。
+    alternatives: []
+    panels: 1
+  pca-biplot:
+    domains:
+      - statistics-general
+    data_shapes:
+      - embedding
+    chart_family: embedding
+    visual_style:
+      - house
+    aliases:
+      - PCA
+      - 主成分分析
+      - PCA双标图
+      - PCA score plot
+      - PCA 得分散点
+      - pca biplot
+      - pca
+      - ordination
+      - biplot
+    question: 样本在前两个主成分上怎样分开？
+    alternatives:
+      - slug: pca-population
+        when: 要按群体着色并画椭圆时
+      - slug: umap-tsne
+        when: 线性 PCA 分不开、需要非线性嵌入时
+    panels: 1
+  pcoa:
+    domains:
+      - microbiome
+      - statistics-general
+    data_shapes:
+      - embedding
+    chart_family: embedding
+    visual_style:
+      - house
+    aliases:
+      - PCoA
+      - 主坐标分析
+      - pcoa
+      - ordination
+      - bray-curtis
+    question: 有样本×分类单元的丰度、要用距离看组间分离时用。
+    alternatives: []
+    panels: 1
+  trajectory:
+    domains:
+      - single-cell
+    data_shapes:
+      - embedding
+    chart_family: embedding
+    visual_style:
+      - house
+    aliases:
+      - 拟时序
+      - 轨迹图
+      - pseudotime
+      - 单细胞轨迹
+      - Pseudotime trajectory
+      - 拟时序轨迹
+      - trajectory
+      - single-cell
+    question: 细胞沿拟时序怎样连续过渡？
+    alternatives: []
+    panels: 1
+  umap-tsne:
+    domains:
+      - single-cell
+      - statistics-general
+    data_shapes:
+      - embedding
+    chart_family: embedding
+    visual_style:
+      - house
+    aliases:
+      - UMAP
+      - t-SNE
+      - 降维图
+      - 单细胞降维
+      - 细胞亚群图
+      - UMAP and t-SNE
+      - UMAP / t-SNE
+      - umap tsne
+      - umap
+      - tsne
+      - embedding
+      - single-cell
+    question: 高维样本或细胞在二维嵌入上怎样分群？
+    alternatives:
+      - slug: pca-biplot
+        when: 要看线性主成分和载荷时
+      - slug: trajectory
+        when: 要沿拟时序看连续变化时
+    panels: 1
+  velocity-stream:
+    domains:
+      - single-cell
+    data_shapes:
+      - embedding
+    chart_family: embedding
+    visual_style:
+      - house
+    aliases:
+      - RNA速度
+      - 速度流线
+      - RNA velocity
+      - Velocity streamlines on a cell embedding
+      - 细胞嵌入上的 RNA 速度流线图
+      - velocity stream
+      - single-cell
+      - rna-velocity
+      - trajectory
+      - embedding
+      - house-style
+    question: 细胞嵌入上的 RNA 速度方向是什么？
+    alternatives: []
+    panels: 1
+  beeswarm:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 蜂群图
+      - beeswarm
+      - Beeswarm plot
+      - distribution
+      - significance
+    question: 样本量中等、想看每个点又不想堆成一条线时用。
+    alternatives: []
+    panels: 1
+  density:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 密度图
+      - density plot
+      - Density plot
+      - density
+      - distribution
+    question: 要在同一坐标上比较几组平滑分布，并标出主峰位置时用。
+    alternatives: []
+    panels: 1
+  ecdf:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 经验累积分布
+      - ECDF
+      - Empirical CDF
+      - ecdf
+      - cumulative
+      - distribution
+    question: 要在同一坐标上比较多组累积分布、看整体偏移或尾部差异时用。
+    alternatives: []
+    panels: 1
+  halfeye-interval:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 半眼图
+      - 后验分布
+      - Half-eye plot of posterior distributions with intervals
+      - 后验分布半眼图（66% 与 95% 区间）
+      - halfeye interval
+      - bayesian
+      - posterior
+      - interval
+      - uncertainty
+      - house-style
+    question: 报告贝叶斯模型或 bootstrap 的分组效应时用：每行上半是密度，点为中位数，粗线为 66% 区间，细线为 95% 区间，左侧写效应大于 0 的后验概率，合并估计用橙色区分。
+    alternatives: []
+    panels: 1
+  histogram:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 直方图
+      - histogram
+      - Histogram
+      - distribution
+      - density
+    question: 要看一两个组的取值频数，并对照分布形状时用。
+    alternatives: []
+    panels: 1
+  house-density:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 密度曲线
+      - 分组密度
+      - Density curves with group means (house style)
+      - 分组密度曲线与均值（house 风格）
+      - house density
+      - density
+      - distribution
+      - kruskal-wallis
+      - house-style
+    question: 2–4 组连续数值比较分布形状时用；半透明填充 + 同色轮廓，均值用同色虚线并在线顶写组名和数值，Kruskal–Wallis P 写在角落。
+    alternatives: []
+    panels: 1
+  house-raincloud:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 雨云图
+      - 云雨图
+      - house raincloud
+      - Raincloud plot (house style)
+      - 雨云图（house 风格）
+      - raincloud
+      - violin
+      - boxplot
+      - wilcoxon
+      - house-style
+    question: house 风格下怎样同时展示原始点、箱线和分布？
+    alternatives:
+      - slug: raincloud
+        when: 要用旧版雨云图接口时
+      - slug: raincloud-paired
+        when: 重复测量需要配对连线时
+    panels: 1
+  pvalue-histogram:
+    domains:
+      - ml-evaluation
+      - gwas-genetic-association
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - P值直方图
+      - pvalue histogram
+      - P-value histograms with a Uniform(0,1) reference
+      - P 值直方图（均匀分布参照）
+      - p-value
+      - histogram
+      - uniform-null
+      - pi0
+      - house-style
+    question: P 值是否偏离均匀分布？
+    alternatives: []
+    panels: 1
+  qq-plot:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - QQ图
+      - 正态QQ
+      - Normal QQ plot
+      - 正态 QQ 图
+      - qq plot
+      - qq
+      - normality
+      - diagnostic
+      - distribution
+    question: 检查单变量是否近似正态、或看尾部偏离时用。
+    alternatives: []
+    panels: 1
+  raincloud:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+      - annotated-stats
+    aliases:
+      - 雨云图
+      - 云雨图
+      - raincloud
+      - raincloud plot
+      - Raincloud plot
+      - distribution
+      - boxplot
+    question: 同一张图里怎样同时看原始点、箱线和分布形状？
+    alternatives:
+      - slug: house-raincloud
+        when: 要用 house 风格并标 Wilcoxon P 值时
+      - slug: violin
+        when: 不需要画出每一个原始点时
+      - slug: raincloud-paired
+        when: 前后或配对测量要用连线连起来时
+    panels: 1
+  raincloud-paired:
+    domains:
+      - statistics-general
+    data_shapes:
+      - paired
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+      - annotated-stats
+    aliases:
+      - 配对雨云图
+      - 重复测量雨云图
+      - paired raincloud
+      - 'Paired raincloud: repeated measures with pairing lines'
+      - 重复测量雨云图（配对连线）
+      - raincloud paired
+      - raincloud
+      - paired
+      - repeated-measures
+      - half-violin
+      - house-style
+    question: 配对或重复测量的分布变化怎么画？
+    alternatives:
+      - slug: raincloud
+        when: 各组独立、不需要配对连线时
+      - slug: paired-spaghetti
+        when: 只关心个体前后连线、不看分布形状时
+    panels: 2
+  ridgeline:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 山峦图
+      - 山脊图
+      - 脊线图
+      - joyplot
+      - ridgeline plot
+      - ridge plot
+      - Ridgeline plot
+      - ridgeline
+      - density
+      - distribution
+    question: 多组分布的位置、宽度和重叠怎么比较？
+    alternatives:
+      - slug: violin
+        when: 组数较少、还要同时看箱线摘要时
+      - slug: density
+        when: 只有少数几条密度曲线、不必错开排列时
+      - slug: house-density
+        when: 要直接标出各组均值时
+    panels: 1
+  split-violin:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 分半小提琴
+      - split violin
+      - Split violin
+      - 分半小提琴图
+      - violin
+      - split
+      - distribution
+    question: 每个分组里都有两个条件，要并排比较分布形状和中位数时用。Use when each group has two conditions and the two density shapes should share one axis position.
+    alternatives: []
+    panels: 1
+  violin:
+    domains:
+      - statistics-general
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+    aliases:
+      - 小提琴图
+      - violin plot
+      - Violin plot
+      - violin
+      - distribution
+      - significance
+    question: 要同时看组间位置和分布形状，并标两两比较时用。
+    alternatives:
+      - slug: raincloud
+        when: 还要画出原始点时
+      - slug: split-violin
+        when: 同一类别要左右对照两个条件时
+    panels: 1
+  violin-grid:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 小提琴阵列
+      - violin grid
+      - 'Violin grid: scores by domain and base model'
+      - 按领域 × 基座模型的分数小提琴阵列
+      - violin
+      - small-multiples
+      - scores
+      - llm-evaluation
+      - house-style
+    question: 多个领域和模型的分数分布怎样排成阵列？
+    alternatives: []
+    panels: 4
+  enrichment-bar:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 富集柱状图
+      - GO柱状图
+      - Enrichment bar
+      - enrichment bar
+      - enrichment
+      - bar
+      - gene-ontology
+    question: 少量显著通路要按倍数或 p 值排开比较时用。
+    alternatives:
+      - slug: enrichment-dot
+        when: 还要同时看基因比和显著性时
+    panels: 1
+  enrichment-dot:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 富集气泡图
+      - GO气泡图
+      - KEGG气泡图
+      - Enrichment dot plot
+      - enrichment dot
+      - enrichment
+      - dotplot
+      - gene-ontology
+    question: 哪些通路富集、基因比和显著性如何？
+    alternatives:
+      - slug: enrichment-bar
+        when: 更习惯用柱长表示富集分数时
+    panels: 1
+  enrichment-network:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - network-edges
+    chart_family: flow-network
+    visual_style:
+      - house
+    aliases:
+      - 富集网络
+      - enrichment map
+      - 通路网络
+      - 'Enrichment map: pathway-similarity network with cluster colouring (house style)'
+      - 富集图谱：通路相似度网络与聚类着色（house 风格）
+      - enrichment network
+      - enrichment-map
+      - pathway-enrichment
+      - gene-set
+      - network
+      - jaccard
+      - house-style
+    question: 相似通路怎样连成网络并按聚类着色？
+    alternatives: []
+    panels: 1
+  gsea:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - time-series
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - GSEA
+      - 基因集富集
+      - GSEA running score
+      - GSEA 富集图
+      - gsea
+      - enrichment
+      - rank
+    question: 一个基因集是否集中在排序列表的一端？
+    alternatives: []
+    panels: 1
+  busco-bar:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - composition
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - BUSCO
+      - BUSCO stacked bar
+      - BUSCO 堆积条形
+      - busco bar
+      - busco
+      - assembly-quality
+    question: 比较多份基因组组装的完整度、重复、碎片和缺失比例时用。
+    alternatives: []
+    panels: 1
+  chromosome-ideogram:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 染色体示意图
+      - 核型
+      - Chromosome ideogram
+      - 染色体示意图与密度
+      - chromosome ideogram
+      - ideogram
+      - karyotype
+      - gene-density
+    question: 展示植物染色体相对长度、着丝粒与短臂 NOR，并叠加基因密度时用。
+    alternatives: []
+    panels: 1
+  circos:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: circular
+    visual_style:
+      - legacy
+      - circular
+      - multi-ring
+    aliases:
+      - 圈图
+      - Circos
+      - 基因组圈图
+      - Circos plot
+      - circos
+      - genome
+      - synteny
+    question: 多条基因组轨道怎样画在同一个圈上？
+    alternatives: []
+    panels: 1
+  coordinated-views:
+    domains:
+      - spatial
+      - single-cell
+    data_shapes:
+      - embedding
+      - spatial-coordinates
+      - matrix
+    chart_family: composite
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 协调多视图
+      - 空间与嵌入联动
+      - linked views
+      - 'Coordinated multi-view: embedding, spatial and heatmap with linked clusters (house style)'
+      - 协调多视图：嵌入图、空间图与热图联动着色（house 风格）
+      - coordinated views
+      - coordinated-views
+      - linked-views
+      - single-cell
+      - spatial-transcriptomics
+      - embedding
+      - heatmap
+      - house-style
+    question: 同一套聚类怎样在嵌入图、空间图和热图上联动查看？
+    alternatives: []
+    panels: 3
+  coverage-track:
+    domains:
+      - epigenomics
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 覆盖度轨道
+      - ATAC轨道
+      - Coverage and signal tracks
+      - 覆盖度与信号轨道
+      - coverage track
+      - coverage
+      - atac
+      - cnv
+    question: 在同一 2 Mb 位点上对照测序深度、ATAC、RNA 和拷贝数变化时用。
+    alternatives: []
+    panels: 1
+  damage-curve:
+    domains:
+      - population-genetics
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 古DNA损伤曲线
+      - aDNA damage curve
+      - 古 DNA 损伤曲线
+      - damage curve
+      - ancient-dna
+      - damage
+      - misincorporation
+    question: 检查古 DNA 是否表现为 5' 端 C→T、3' 端 G→A 的末端损伤时用。
+    alternatives: []
+    panels: 1
+  fragment-length:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - distribution
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 片段长度分布
+      - Fragment length distribution
+      - fragment length
+      - ancient-dna
+      - fragment-length
+    question: 比较古 DNA 短片段、核小体保护峰和现代文库插入长度时用。
+    alternatives: []
+    panels: 1
+  gene-structure:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 基因结构
+      - 外显子
+      - Gene structure
+      - 基因结构图
+      - gene structure
+      - gene-structure
+      - exon
+      - isoform
+    question: 比较转录本外显子、UTR、结构域和点突变位置时用。
+    alternatives: []
+    panels: 1
+  genome-dotplot:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 基因组点图
+      - 全基因组比对
+      - Whole-genome alignment dot plot
+      - 两基因组比对点图
+      - genome dotplot
+      - genome-alignment
+      - dotplot
+      - synteny
+      - structural-variation
+      - house-style
+    question: 比较两个组装的整体共线性时用：每段比对画成一条线段，按一致度分三档着色（图例放在框内右下），反向线段是倒位，跑到别的染色体上的线段是易位；染色体长度另存 `lengths.csv`。
+    alternatives: []
+    panels: 1
+  gwas-manhattan:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 曼哈顿图
+      - Manhattan
+      - GWAS曼哈顿
+      - GWAS Manhattan and QQ
+      - GWAS 曼哈顿与 QQ
+      - gwas manhattan
+      - gwas
+      - manhattan
+      - qq-plot
+    question: 全基因组哪些位点越过显著性阈值？
+    alternatives:
+      - slug: house-manhattan
+        when: 要用 chrom12 配色的 house 曼哈顿图时
+      - slug: gwas-regional
+        when: 要放大某一个显著区域时
+    panels: 1
+  gwas-regional:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 区域关联图
+      - LocusZoom
+      - regional association
+      - Regional association plot (house style)
+      - 区域关联图（house 风格）
+      - gwas regional
+      - gwas
+      - regional-association
+      - locus
+      - ld
+      - recombination
+      - gene-track
+      - house-style
+    question: 一个显著峰附近的连锁和重组背景是什么？
+    alternatives:
+      - slug: gwas-manhattan
+        when: 要先看全基因组扫描时
+    panels: 1
+  hic-contact:
+    domains:
+      - epigenomics
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - Hi-C
+      - 接触图
+      - Hi-C contact map
+      - Hi-C 接触图
+      - hic contact
+      - hic
+      - contact-map
+      - chromosome-conformation
+    question: 查看染色体领地、距离衰减，以及植物中着丝粒之间的 Rabl 接触时用。
+    alternatives: []
+    panels: 1
+  house-manhattan:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 曼哈顿图
+      - house manhattan
+      - Manhattan plot with chrom12 colours (house style)
+      - chrom12 配色曼哈顿图（house 风格）
+      - gwas
+      - manhattan
+      - bonferroni
+      - chrom12-palette
+      - house-style
+    question: house 风格曼哈顿图怎样标出全基因组显著位点？
+    alternatives: []
+    panels: 1
+  kmer-spectrum:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - distribution
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - k-mer频谱
+      - k-mer spectrum
+      - k-mer 频谱
+      - kmer spectrum
+      - kmer
+      - heterozygosity
+      - genomescope
+    question: 从 k-mer 频谱看错误峰、杂合 1n 峰和纯合 2n 峰，判断植物基因组杂合度时用。
+    alternatives: []
+    panels: 1
+  ks-ltr-age:
+    domains:
+      - phylogenetics-comparative
+      - genome-assembly-annotation
+    data_shapes:
+      - distribution
+    chart_family: distribution
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - Ks分布
+      - LTR插入时间
+      - Ks distribution and LTR insertion age (house style)
+      - Ks 分布与 LTR 插入时间（house 风格）
+      - ks ltr age
+      - ks
+      - whole-genome-duplication
+      - ltr
+      - retrotransposon
+      - insertion-time
+      - histogram
+      - house-style
+    question: a 面板看旁系/直系同源基因对 Ks 峰（全基因组复制与物种分化），b 面板看完整 LTR 反转录转座子的插入时间分布时用。
+    alternatives: []
+    panels: 2
+  ld-triangle:
+    domains:
+      - population-genetics
+      - gwas-genetic-association
+    data_shapes:
+      - matrix
+      - correlation
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - LD三角
+      - 连锁不平衡热图
+      - LD heatmap
+      - LD triangle heatmap (house style)
+      - 连锁不平衡三角热图（house 风格）
+      - ld triangle
+      - linkage-disequilibrium
+      - ld
+      - r2
+      - haplotype-block
+      - heatmap
+      - house-style
+    question: 一段区域内位点之间的连锁不平衡结构是什么？
+    alternatives: []
+    panels: 1
+  metagene-heatmap:
+    domains:
+      - epigenomics
+    data_shapes:
+      - genomic-coordinates
+    chart_family: composite
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - metagene
+      - TSS热图
+      - Metagene profile with clustered signal heatmap around TSS
+      - TSS 周围信号的 metagene 曲线与分簇热图
+      - metagene heatmap
+      - chip-seq
+      - atac-seq
+      - tss
+      - house-style
+    question: 看一组区域（TSS、峰中心）周围的信号分布时用：上方是各簇平均曲线并直接标簇名与基因数，下方热图每行一个基因，簇内按平均信号从高到低排，色条放在热图框内右下角。
+    alternatives: []
+    panels: 2
+  miami-plot:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 迈阿密图
+      - Miami plot
+      - 镜像曼哈顿
+      - Miami plot of two GWAS traits
+      - 双性状 GWAS 镜像曼哈顿图（Miami 图）
+      - miami plot
+      - gwas
+      - manhattan
+      - miami
+      - pleiotropy
+      - house-style
+    question: 两个性状的全基因组关联怎样上下对照？
+    alternatives: []
+    panels: 1
+  msa:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 多序列比对
+      - MSA
+      - Multiple sequence alignment
+      - msa
+      - alignment
+      - protein
+    question: 短蛋白片段要同时看残基差异和逐位保守性时用。
+    alternatives: []
+    panels: 1
+  mutation-spectrum:
+    domains:
+      - variants-cancer
+    data_shapes:
+      - composition
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 突变频谱
+      - SBS96
+      - Mutation spectrum
+      - mutation spectrum
+      - mutation-spectrum
+      - sbs96
+      - genome
+    question: 按 SBS96 展示 6 类替换乘 16 种三核苷酸上下文的突变计数或比例时用。
+    alternatives: []
+    panels: 1
+  oncoplot:
+    domains:
+      - variants-cancer
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 突变景观图
+      - oncoplot
+      - 瀑布突变图
+      - Oncoplot
+      - mutation
+      - genome
+    question: 展示多样品、多基因的突变类型，并在上方汇总转换与颠换时用。
+    alternatives: []
+    panels: 1
+  pangenome-bubbles:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - network-edges
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 泛基因组气泡
+      - graph pangenome
+      - Linear graph-pangenome bubbles with per-path alleles (house style)
+      - 图泛基因组气泡线性布局与各路径等位（house 风格）
+      - pangenome bubbles
+      - pangenome
+      - pangenome-graph
+      - bubble
+      - structural-variant
+      - haplotype-path
+      - house-style
+    question: 示意线性化的图泛基因组：参考骨架上各气泡（SNV、插入、缺失、多等位分歧区）的位置与长度，并在同一坐标下看每条单倍型路径在各气泡上走哪个等位时用。与 pangenome-saturation-curves（泛基因组大小随基因组数的饱和曲线）不同。
+    alternatives: []
+    panels: 1
+  pangenome-curve:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 泛基因组累积曲线
+      - Pangenome pie and growth
+      - 泛基因组组成与累积曲线
+      - pangenome curve
+      - pangenome
+      - core-genome
+      - heaps-law
+    question: 概括植物泛基因组的 core/shell/cloud 组成，并看 pan 与 core 随基因组数的饱和时用。
+    alternatives: []
+    panels: 1
+  pav-heatmap:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - PAV热图
+      - 基因存在缺失
+      - PAV heatmap
+      - 基因存在缺失热图
+      - pav heatmap
+      - pav
+      - pangenome
+      - heatmap
+    question: 比较多个基因组里基因家族的有无，并按核心、外壳和云基因查看时用。
+    alternatives: []
+    panels: 1
+  protein-lollipop:
+    domains:
+      - variants-cancer
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 蛋白棒棒糖图
+      - 突变棒棒糖
+      - Protein lollipop
+      - 蛋白突变棒棒糖图
+      - protein lollipop
+      - lollipop
+      - protein
+      - mutation
+      - genome
+    question: 把突变位点标在蛋白结构域上、并用高度表示复发次数时用。
+    alternatives: []
+    panels: 1
+  rainfall-plot:
+    domains:
+      - variants-cancer
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 降雨图
+      - kataegis
+      - Rainfall plot of inter-mutation distances
+      - 突变间距降雨图（kataegis 局部高突变）
+      - rainfall plot
+      - rainfall
+      - somatic-mutation
+      - genome-wide
+      - house-style
+    question: 看体细胞突变是否在局部成簇时用：横轴按染色体首尾相接，纵轴是与前一个突变的距离（log10 bp），成簇区掉到底部并标注；6 类替换颜色直接写在框内左上角。
+    alternatives: []
+    panels: 1
+  sashimi-plot:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - Sashimi图
+      - 可变剪接
+      - Sashimi plot of a cassette exon in two conditions
+      - 可变剪接 Sashimi 图（两种条件）
+      - sashimi plot
+      - rna-seq
+      - alternative-splicing
+      - sashimi
+      - junction
+      - house-style
+    question: 展示某个外显子在两种条件下包含与跳过的变化时用：每行一种条件，柱为覆盖度，弧线为剪接 junction 并写读数（包含型弧在上，跳过型弧在下），右上角写 PSI，底部为基因模型。
+    alternatives: []
+    panels: 1
+  sequence-logo:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 序列模体
+      - sequence logo
+      - Sequence logo
+      - 序列模体图
+      - sequence-logo
+      - motif
+      - genome
+    question: 展示一个 DNA 模体各位置的保守性和碱基偏好时用。
+    alternatives: []
+    panels: 1
+  spatial-spot-map:
+    domains:
+      - spatial
+      - single-cell
+    data_shapes:
+      - spatial-coordinates
+    chart_family: embedding
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 空间转录组
+      - 空间点图
+      - spatial spot
+      - 空间组学
+      - Spatial spot map with region clusters and two feature channels (house style)
+      - 空间 spot 图：区域聚类与两个分子通道（house 风格）
+      - spatial spot map
+      - spatial-transcriptomics
+      - spatial-multi-omics
+      - spot-map
+      - tissue
+      - clustering
+      - house-style
+    question: 组织切片上的 spot 怎样按区域和分子通道着色？
+    alternatives: []
+    panels: 3
+  sv-size:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - distribution
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 结构变异大小
+      - SV size distribution
+      - 结构变异大小分布
+      - sv size
+      - structural-variant
+      - indel
+    question: 比较缺失、插入、重复和倒位的长度谱，尤其是植物 LTR 尺度的插入峰时用。
+    alternatives: []
+    panels: 1
+  synteny:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 共线性
+      - synteny
+      - Synteny ribbon and dotplot
+      - 共线性带与点图
+      - ribbon
+      - dotplot
+    question: 比较两个基因组的共线性区块、方向和锚点一致性时用。
+    alternatives: []
+    panels: 1
+  te-composition:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - composition
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 转座子组成
+      - TE composition
+      - te composition
+      - transposable-element
+      - repeat-landscape
+    question: 比较植物基因组的 TE 类别占比，并看 Gypsy/Copia 等的分歧度（年龄）景观时用。
+    alternatives: []
+    panels: 1
+  circular-heatmap:
+    domains:
+      - statistics-general
+    data_shapes:
+      - matrix
+    chart_family: circular
+    visual_style:
+      - legacy
+      - circular
+    aliases:
+      - 环状热图
+      - circular heatmap
+      - Circular heatmap
+      - heatmap
+      - circular
+      - circlize
+    question: 特征较多、又要按模块分成扇区并加一圈汇总轨道时用。
+    alternatives: []
+    panels: 1
+  cnv-heatmap:
+    domains:
+      - single-cell
+      - variants-cancer
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - CNV热图
+      - 单细胞拷贝数
+      - Single-cell copy-number heatmap
+      - 单细胞拷贝数热图（按染色体分块）
+      - cnv heatmap
+      - cnv
+      - single-cell
+      - tumour
+      - copy-number
+      - house-style
+    question: 单细胞拷贝数沿染色体怎样变化？
+    alternatives: []
+    panels: 1
+  confusion-matrix:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 混淆矩阵
+      - confusion matrix
+      - Row-normalised confusion matrix
+      - 行归一化混淆矩阵
+      - confusion-matrix
+      - classification
+      - cell-type-annotation
+      - evaluation
+      - house-style
+    question: 评估分类或细胞类型注释时用：每行按真实类别归一化，对角线加粗写比例，非对角只写大于阈值的混淆，行名后括号是该类样本数，框内右上角写总体准确率与宏平均 F1。
+    alternatives: []
+    panels: 1
+  dot-heatmap:
+    domains:
+      - single-cell
+      - bulk-transcriptomics
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 点状热图
+      - 气泡热图
+      - marker点图
+      - Dot heatmap
+      - dot heatmap
+      - heatmap
+      - dot
+      - composition
+    question: 基因在各群中的表达比例和强度怎样同时看？
+    alternatives: []
+    panels: 1
+  haplotype-blocks:
+    domains:
+      - population-genetics
+    data_shapes:
+      - matrix
+      - genomic-coordinates
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 单倍型块
+      - haplotype blocks
+      - Haplotype block structure (house style)
+      - 单倍型块结构图（house 风格）
+      - haplotype
+      - haplotype-block
+      - phased
+      - heatmap
+      - sweep
+      - house-style
+    question: 展示分相单倍型在若干单倍型块上的结构、各群体内主单倍型的频率差异（例如某块在一个群体中被扫荡成单一单倍型）时用。
+    alternatives: []
+    panels: 1
+  head-to-head-grid:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - 对战胜率热图
+      - head-to-head
+      - 'Head-to-head grid: win-rate heatmaps per metric and corpus'
+      - 多指标 head-to-head 胜率小热图阵列
+      - head to head grid
+      - win-rate
+      - small-multiples
+      - llm-evaluation
+      - house-style
+    question: 'Several judged criteria (metrics) and/or corpora, each with all pairwise method comparisons: one small win-rate matrix per metric so that rankings can be compared across metrics. For a single pairwise matrix use win-rate-matrix.'
+    alternatives: []
+    panels: 1
+  heatmap:
+    domains:
+      - bulk-transcriptomics
+      - statistics-general
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 热图
+      - 聚类热图
+      - 表达热图
+      - Clustered heatmap
+      - heatmap
+      - clustering
+      - expression
+    question: 矩阵里的高低模式和聚类结构是什么？
+    alternatives:
+      - slug: house-heatmap
+        when: 要在格子里写出数值并用发散色时
+    panels: 1
+  house-heatmap:
+    domains:
+      - statistics-general
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 热图
+      - 发散色热图
+      - Annotated diverging heatmap (house style)
+      - 带数值的发散色热图（house 风格）
+      - house heatmap
+      - heatmap
+      - log2-fold-change
+      - diverging
+      - house-style
+    question: 带数值标注的发散色矩阵怎样画？
+    alternatives: []
+    panels: 1
+  module-trait-heatmap:
+    domains:
+      - bulk-transcriptomics
+      - multi-omics
+    data_shapes:
+      - correlation
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - WGCNA
+      - 模块性状热图
+      - Module-trait correlation heatmap
+      - 共表达模块与性状相关热图
+      - module trait heatmap
+      - wgcna
+      - co-expression
+      - module
+      - correlation
+      - house-style
+    question: 共表达网络分析后看哪个模块与哪个性状相关时用：格子颜色为相关系数，格内上行写 r、下行括号写 P，行名后括号是模块基因数，色条放在框右侧中部。
+    alternatives: []
+    panels: 1
+  composite-figure:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: composite
+    visual_style:
+      - house
+    aliases:
+      - 拼图
+      - 多面板
+      - Composite figure
+      - 四面板拼图
+      - composite figure
+      - composite
+      - patchwork
+      - multipanel
+    question: 一张期刊图里要并排放散点、分组柱、时间曲线和小热图，并共用处理组图例时用。Use when a double-column figure should assemble those four panels in one font, palette, and legend.
+    alternatives: []
+    panels: 4
+  house-ensemble-multiples:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: composite
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - Ensemble small multiples with side boxes (house style)
+      - 集合成员小多图与侧边箱线（house 风格）
+      - house ensemble multiples
+      - small-multiples
+      - ensemble
+      - spaghetti
+      - side-boxplot
+      - trend
+      - house-style
+    question: 适用于展示多个组的重复轨迹集合以强调分布与趋势，采用 4x4 183 × 183 mm 多面板及 7/8 pt Arial 字体，排布为 2 列 5 行小多图，使用 pv_palette("geo", 10) 绘制模拟的 80 代性状偏移数据，包含灰色重复细线、彩色均值线、组名与计算斜率，以及展示最后 10 代分布的侧边箱线。
+    alternatives: []
+    panels: 4
+  house-mosaic-aba-kinetics:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - grouped-numeric
+    chart_family: composite
+    visual_style:
+      - house
+    aliases:
+      - ABA拼版
+      - ABA kinetics page, single column (house mosaic, 2x4)
+      - ABA 通路动态单栏拼版：时间曲线、小多图、雨云图、密度曲线（house 风格，2×4）
+      - house mosaic aba kinetics
+      - multi-panel
+      - mosaic
+      - house-style
+      - single-column
+      - raincloud
+      - small-multiples
+    question: 模拟数据，仅作示意，不是生物学结果（Simulated data for illustration; not biological results）。单栏（89 mm 宽、整页高 183 mm）讲一条通路的动态：a 时间曲线（2×1）、b 四基因与水势的小多图（2×2）、c 横向雨云图与 d 密度曲线（各 1×1）。b 的标题写相关最强的基因及 Pearson r（由数据计算），并说明它所在位点也有最强的 GWAS 信号（Fig. 3a），不作因果推断；每个小图标 Pearson r 与 n。
+    alternatives: []
+    panels: 4
+  house-mosaic-gwas:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - grouped-numeric
+    chart_family: composite
+    visual_style:
+      - house
+    aliases:
+      - GWAS拼版
+      - GWAS page with a 4x1 Manhattan (house mosaic, 4x2)
+      - GWAS 拼版：4×1 曼哈顿图、区域图、基因型效应、等位基因频率（house 风格，4×2）
+      - house mosaic gwas
+      - multi-panel
+      - mosaic
+      - house-style
+      - gwas
+      - manhattan
+    question: 模拟数据，仅作示意，不是生物学结果（Simulated data for illustration; not biological results）。DTI = drought tolerance index（耐旱指数）。双栏半页讲一个 GWAS：a 是通栏 4×1 曼哈顿图，b 为头号位点区域图（2×1，按 r² 着色并画基因模型），c 头号 SNP 的基因型效应（箱线 + 原始点），d 各群体等位基因频率（堆叠条）。
+    alternatives: []
+    panels: 4
+  house-mosaic-transcriptome:
+    domains:
+      - bulk-transcriptomics
+    data_shapes:
+      - grouped-numeric
+    chart_family: composite
+    visual_style:
+      - house
+    aliases:
+      - 转录组拼版
+      - Transcriptome overview page (house mosaic, 4x3)
+      - 转录组总览拼版：PCA、DEG 计数、热图、GO 森林图、UpSet、环图（house 风格，4×3）
+      - house mosaic transcriptome
+      - multi-panel
+      - mosaic
+      - house-style
+      - rna-seq
+      - upset
+      - heatmap
+    question: 模拟数据，仅作示意，不是生物学结果（Simulated data for illustration; not biological results）。DEG 定义：|log2FC| >= 1，padj < 0.05，SD vs WW，单一采样时间（不跨时间点取并集），写在图底一行脚注里；b、e、f 都按此计数，e/f 只算上调且去重（unique DEGs）。双栏一整页讲一个转录组结果：左上 PCA 与 DEG 计数是数据总览，中间热图是主结果，右侧 GO 森林图（10 个 GO 正式名称）是统计，底部 3×1 UpSet 看上调 DEG 在组织间的共享，旁边 1×1 环图把去重后的上调 DEG 按共享组织数（1 / 2 / 3+）分成 3 段。七种图型在一页上，面板框上下、左右对齐。
+    alternatives: []
+    panels: 6
+  house-small-multiples:
+    domains:
+      - statistics-general
+    data_shapes:
+      - grouped-numeric
+    chart_family: composite
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - Small multiples with in-panel trends (house style)
+      - 小多图与面板内趋势（house 风格）
+      - house small multiples
+      - small-multiples
+      - facet
+      - trend
+      - time-series
+      - house-style
+    question: 同一指标在多个地区或类别上并排比较时用；共享坐标轴、只在外侧写刻度，每个面板左上写名称和线性趋势 ± s.e.（含显著性星号），显著上升红色、下降蓝色、不显著灰色。
+    alternatives: []
+    panels: 4
+  prs-percentile:
+    domains:
+      - gwas-genetic-association
+      - clinical-survival
+    data_shapes:
+      - grouped-numeric
+    chart_family: composite
+    visual_style:
+      - house
+    aliases:
+      - 多基因评分
+      - PRS
+      - Polygenic score distribution and prevalence by percentile
+      - 多基因评分分布与按百分位的患病率
+      - prs percentile
+      - polygenic-score
+      - risk
+      - gwas
+      - clinical
+      - house-style
+    question: 展示多基因评分的区分能力时用：a 为病例与对照的评分密度并直接标名，b 为按评分百分位分箱的患病率，顶端几个百分位红色高亮，框内写顶端与其余人群的优势比和 95% CI（Woolf 法，双侧）。
+    alternatives: []
+    panels: 2
+  roc-calibration-dca:
+    domains:
+      - statistics-general
+    data_shapes:
+      - model-scores
+    chart_family: composite
+    visual_style:
+      - house
+      - faceted
+    aliases:
+      - ROC校准决策曲线
+      - 三联评估图
+      - ROC, calibration, and decision-curve analysis
+      - ROC、校准曲线与决策曲线分析（三联图）
+      - roc calibration dca
+      - roc
+      - calibration
+      - decision-curve
+      - net-benefit
+      - classifier
+      - house-style
+    question: 区分度、校准和净获益怎样放在同一页？
+    alternatives: []
+    panels: 3
+  specification-curve:
+    domains:
+      - statistics-general
+    data_shapes:
+      - effect-ci
+    chart_family: composite
+    visual_style:
+      - house
+    aliases:
+      - 设定曲线
+      - 多元宇宙分析
+      - Specification curve (multiverse analysis)
+      - 设定曲线（多元宇宙分析）
+      - specification curve
+      - specification-curve
+      - robustness
+      - multiverse
+      - effect-size
+      - house-style
+    question: 展示结论对分析选择是否稳健时用：a 把所有设定的估计值和 95% CI 按大小排序，红线是中位数；b 的点阵标出每个设定用了哪些选择，CI 不含 0 的设定为蓝色。
+    alternatives: []
+    panels: 4
+  mantel-plot:
+    domains:
+      - microbiome
+    data_shapes:
+      - correlation
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+      - annotated-stats
+    aliases:
+      - 曼特尔检验
+      - Mantel检验
+      - Mantel test
+      - mantel test
+      - Mantel 相关
+      - Mantel test plot
+      - Mantel 检验图
+      - mantel plot
+      - mantel
+      - environment
+      - correlation
+    question: 环境因子之间的相关，以及它们与群落距离的 Mantel 关系怎么一起看？
+    alternatives:
+      - slug: correlation-matrix
+        when: 只看变量两两相关、不做 Mantel 检验时
+      - slug: rda-biplot
+        when: 要把群落和环境一起做约束排序时
+    panels: 1
+  rarefaction:
+    domains:
+      - microbiome
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - 稀释曲线
+      - rarefaction
+      - Rarefaction curve
+      - richness
+      - microbiome
+    question: 比较各组物种丰富度是否随测序深度趋于饱和时用。
+    alternatives: []
+    panels: 1
+  rda-biplot:
+    domains:
+      - microbiome
+    data_shapes:
+      - embedding
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - RDA
+      - 冗余分析
+      - RDA biplot
+      - RDA 双序图
+      - rda biplot
+      - rda
+      - biplot
+      - ordination
+      - environment
+    question: 样方群落要同时看生境分组和几个环境因子的方向时用。Use when sites should be ordinated with environmental arrows on the same RDA axes.
+    alternatives: []
+    panels: 1
+  stamp-diffbar:
+    domains:
+      - microbiome
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - STAMP差异条
+      - STAMP difference bar
+      - STAMP 差异条形
+      - stamp diffbar
+      - stamp
+      - microbiome
+      - difference
+    question: 展示两组微生物类群平均比例差及置信区间时用。
+    alternatives: []
+    panels: 1
+  taxa-tree-bar:
+    domains:
+      - microbiome
+    data_shapes:
+      - composition
+    chart_family: tree
+    visual_style:
+      - house
+    aliases:
+      - 物种组成树
+      - Taxa bar with tree
+      - 带树的物种组成柱
+      - taxa tree bar
+      - microbiome
+      - composition
+      - dendrogram
+    question: 按样品聚类树的顺序展示类群相对丰度时用。
+    alternatives: []
+    panels: 1
+  chord:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+      - network-edges
+    chart_family: circular
+    visual_style:
+      - legacy
+      - circular
+    aliases:
+      - 弦图
+      - 和弦图
+      - chord diagram
+      - Chord diagram
+      - chord
+      - flow
+      - network
+    question: 类别之间的流量或关联强度怎么画成环形弦？
+    alternatives:
+      - slug: alluvial
+        when: 要按阶段从左到右看分流时
+    panels: 1
+  network:
+    domains:
+      - statistics-general
+    data_shapes:
+      - network-edges
+    chart_family: flow-network
+    visual_style:
+      - house
+    aliases:
+      - 相关网络
+      - 网络图
+      - Correlation network
+      - 相关性网络
+      - network
+      - correlation
+      - community
+    question: 看特征之间的相关边、边权和社区结构时用。
+    alternatives: []
+    panels: 1
+  gene-family-cafe:
+    domains:
+      - phylogenetics-comparative
+    data_shapes:
+      - tree
+    chart_family: tree
+    visual_style:
+      - house
+    aliases:
+      - CAFE
+      - 基因家族扩张收缩
+      - Gene family expansion and contraction on a species tree (house style)
+      - 物种树上的基因家族扩张/收缩（house 风格）
+      - gene family cafe
+      - gene-family
+      - expansion
+      - contraction
+      - species-tree
+      - birth-death
+      - house-style
+    question: 在定年物种树每条枝上标出基因家族扩张/收缩数目，并在右侧用发散柱给出各物种显著快速变化的家族数时用。
+    alternatives: []
+    panels: 1
+  phylo-tree:
+    domains:
+      - phylogenetics-comparative
+    data_shapes:
+      - tree
+    chart_family: tree
+    visual_style:
+      - house
+    aliases:
+      - 系统树
+      - 进化树
+      - phylogeny
+      - Annotated phylogeny
+      - 分组着色系统树
+      - phylo tree
+      - ggtree
+      - population
+    question: 按群体给分支上色，并在内部节点标出支持率时用。
+    alternatives: []
+    panels: 1
+  tree-heatmap:
+    domains:
+      - phylogenetics-comparative
+    data_shapes:
+      - tree
+    chart_family: tree
+    visual_style:
+      - house
+    aliases:
+      - 树加热图
+      - Tree with heatmap
+      - 树加热图或条形注释
+      - tree heatmap
+      - phylogeny
+      - heatmap
+      - annotation
+    question: 把系统树和叶节点性状矩阵或单个性状条形对齐展示时用。
+    alternatives: []
+    panels: 1
+  admixture-bar:
+    domains:
+      - population-genetics
+    data_shapes:
+      - composition
+    chart_family: composition
+    visual_style:
+      - house
+    aliases:
+      - ADMIXTURE
+      - 祖先成分
+      - ADMIXTURE stacked bar
+      - ADMIXTURE 堆积条
+      - admixture bar
+      - admixture
+      - ancestry
+      - population-genetics
+    question: 展示个体祖先成分，并沿群体比较 K = 2 到 6 的结构。
+    alternatives: []
+    panels: 1
+  admixture-cv:
+    domains:
+      - population-genetics
+    data_shapes:
+      - two-continuous
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - ADMIXTURE交叉验证
+      - ADMIXTURE CV error
+      - ADMIXTURE 交叉验证折线
+      - admixture cv
+      - admixture
+      - cross-validation
+      - population-genetics
+    question: 选 ADMIXTURE 的 K 时，看交叉验证误差在哪一档最低。
+    alternatives: []
+    panels: 1
+  allele-trajectory:
+    domains:
+      - population-genetics
+    data_shapes:
+      - time-series
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 等位频率轨迹
+      - Allele frequency trajectories from time-series ancient DNA
+      - 古 DNA 时间序列的等位频率轨迹
+      - allele trajectory
+      - ancient-dna
+      - selection
+      - allele-frequency
+      - time-series
+      - house-style
+    question: 用不同时期样本看某个等位频率是否在受选择上升时用：点大小为样本量，竖线为 Wilson 95% CI，似然比显著的位点画出 logistic 拟合曲线，左上角同色写各位点的选择系数。
+    alternatives: []
+    panels: 1
+  fst-heatmap:
+    domains:
+      - population-genetics
+    data_shapes:
+      - matrix
+      - correlation
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - Fst热图
+      - Pairwise Fst heatmap
+      - 成对 Fst 热图
+      - fst heatmap
+      - fst
+      - heatmap
+      - population-genetics
+    question: 十二个群体的成对分化要按地理或驯化顺序排开、而不是按聚类字母序时用。
+    alternatives: []
+    panels: 1
+  fstats-point:
+    domains:
+      - population-genetics
+    data_shapes:
+      - effect-ci
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - f3
+      - f4
+      - D统计
+      - f-statistic point range
+      - f3 / f4 / D 点距图
+      - fstats point
+      - d-statistic
+      - population-genetics
+    question: 一组 D 或 f4 检验要同时看估计、置信区间和是否跨过 0 时用。
+    alternatives: []
+    panels: 1
+  haplotype-matrix:
+    domains:
+      - population-genetics
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 单倍型矩阵
+      - haplotype matrix
+      - Haplotype x site allele matrix sorted by core-haplotype tract length (house style)
+      - 单倍型 × 位点等位矩阵（按与核心单倍型一致的片段长度排序，house 风格）
+      - haplotype
+      - selective-sweep
+      - core-haplotype
+      - phased
+      - allele-matrix
+      - house-style
+    question: 看一个焦点位点周围的分相单倍型：携带衍生等位的单倍型是否共享一条长核心单倍型（选择性清除的信号），以及各群体中核心单倍型被重组打断的程度时用。与按块划分的 haplotype-blocks 不同，这里是逐位点矩阵，并按与核心单倍型一致的片段长度排序。
+    alternatives: []
+    panels: 1
+  house-pca-geo:
+    domains:
+      - population-genetics
+    data_shapes:
+      - embedding
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 地理PCA
+      - Geo-grouped PCA scatter (house style)
+      - 按地理分组的 PCA 散点（house 风格）
+      - house pca geo
+      - pca
+      - population-structure
+      - geo-palette
+      - direct-labels
+      - house-style
+    question: 'Use this layout for a 2x2 grid measuring 89 x 89 mm. Base panel sizes increase by 2 pt, ticks use 9 pt, and axis titles use 10 pt. The dataset contains 120 individuals across 6 regions with 20 individuals each. The 6 regions are Iberia, W Europe, Balkans, Caucasus, Central Asia, and East Asia. Order the regions from west to east using geo colors 1 through 6. The data comprises 300 unlinked SNPs, which is equivalent to LD-pruned data. The plot.R script calculates the PCA directly. Variance explained is 16.42% for PC1 and 5.71% for PC2, written as 16.4% and 5.7% in the axis titles. Use direct labeling with group color text and no color blocks. Labels are placed within 2 mm of the nearest point of their own group without overlapping points. Do not use a legend. Axis limits equal the data range plus or minus 6%. Each label must be closer to its own group centroid in mm than to any other group. Place labels on the side facing away from the nearest other group. Place the footnote inside the figure, below the plot box. The in-plot footnote uses 7 pt text across two lines. The footnote reads: "n = 20 per region; 300 unlinked SNPs (equivalent to LD-pruned)" and "Simulated data for illustration; not biological results". Do not use coord_fixed because fixing the 3:1 variance ratio flattens the 2x2 canvas.'
+    alternatives: []
+    panels: 1
+  isolation-by-distance:
+    domains:
+      - population-genetics
+    data_shapes:
+      - two-continuous
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 距离隔离
+      - IBD
+      - Isolation by distance
+      - 距离隔离散点
+      - isolation by distance
+      - isolation-by-distance
+      - fst
+      - population-genetics
+    question: 检验分化是否随地理距离增加，并看不同区域斜率是否不一样。
+    alternatives: []
+    panels: 1
+  joint-sfs:
+    domains:
+      - population-genetics
+    data_shapes:
+      - matrix
+    chart_family: matrix-heatmap
+    visual_style:
+      - house
+    aliases:
+      - 联合频谱
+      - joint SFS
+      - 二维位点频谱
+      - Joint site frequency spectrum (house style)
+      - 二维联合位点频率谱（house 风格）
+      - joint sfs
+      - sfs
+      - joint-sfs
+      - 2d-sfs
+      - demography
+      - fst
+      - heatmap
+      - house-style
+    question: 两个群体的等位基因频率怎样联合分布？
+    alternatives:
+      - slug: sfs
+        when: 只看一个群体的位点频谱时
+    panels: 1
+  ld-decay:
+    domains:
+      - population-genetics
+    data_shapes:
+      - two-continuous
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - LD衰减
+      - 连锁不平衡衰减
+      - LD decay
+      - LD 衰减曲线
+      - ld decay
+      - linkage-disequilibrium
+      - ld-decay
+      - population-genetics
+    question: 连锁不平衡怎样随物理距离下降？
+    alternatives: []
+    panels: 1
+  pca-population:
+    domains:
+      - population-genetics
+    data_shapes:
+      - grouped-numeric
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 群体PCA
+      - population PCA
+      - Population PCA
+      - 群体 PCA（着色与椭圆）
+      - pca population
+      - pca
+      - population-structure
+      - population-genetics
+    question: 群体结构在 PCA 上怎样分开？
+    alternatives: []
+    panels: 1
+  psmc-ne:
+    domains:
+      - population-genetics
+    data_shapes:
+      - time-series
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - PSMC
+      - 有效群体大小
+      - Effective population size
+      - 有效群体大小（PSMC / SMC++）
+      - psmc ne
+      - psmc
+      - smcpp
+      - effective-population-size
+      - population-genetics
+    question: 看驯化瓶颈和野生种、栽培种在哪个时间尺度上 Ne 分开或重新汇合。
+    alternatives: []
+    panels: 1
+  roh-ibd:
+    domains:
+      - population-genetics
+    data_shapes:
+      - distribution
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - ROH
+      - IBD长度
+      - ROH and IBD lengths
+      - ROH / IBD 长度分布
+      - roh ibd
+      - roh
+      - ibd
+      - population-genetics
+    question: 比较群体的纯合片段和同源 IBD 片段是短而多，还是出现很长的尾巴。
+    alternatives: []
+    panels: 1
+  sampling-map:
+    domains:
+      - population-genetics
+    data_shapes:
+      - spatial-coordinates
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 采样地图
+      - Geographic sampling map
+      - 采样点地图
+      - sampling map
+      - map
+      - sampling
+      - population-genetics
+    question: 采样点要按群体着色、按样本量缩放，并看出群体的地理范围时用。
+    alternatives: []
+    panels: 1
+  selection-scan:
+    domains:
+      - population-genetics
+    data_shapes:
+      - genomic-coordinates
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 选择扫描
+      - XP-CLR
+      - iHS
+      - Selection scan
+      - 选择扫描（XP-CLR / iHS）
+      - selection scan
+      - xp-clr
+      - ihs
+      - selection
+      - population-genetics
+    question: 沿基因组找选择信号，XP-CLR 看群体间扫描，|iHS| 看单倍型纯合延伸。
+    alternatives: []
+    panels: 1
+  sfs:
+    domains:
+      - population-genetics
+    data_shapes:
+      - distribution
+    chart_family: comparison
+    visual_style:
+      - house
+    aliases:
+      - 位点频谱
+      - SFS
+      - Site frequency spectrum
+      - sfs
+      - allele-frequency
+      - population-genetics
+    question: 比较野生种、农家种和栽培种的稀有等位基因是过多还是被瓶颈削平。
+    alternatives: []
+    panels: 1
+  treemix:
+    domains:
+      - population-genetics
+    data_shapes:
+      - grouped-numeric
+    chart_family: tree
+    visual_style:
+      - house
+    aliases:
+      - TreeMix
+      - 迁移树
+      - TreeMix migration tree
+      - TreeMix 迁移树
+      - treemix
+      - migration
+      - population
+    question: 在最大似然群体树上画出迁移边，并用颜色表示迁移权重时用。
+    alternatives: []
+    panels: 1
+  window-scan:
+    domains:
+      - population-genetics
+    data_shapes:
+      - grouped-numeric
+    chart_family: genome-track
+    visual_style:
+      - house
+    aliases:
+      - 多样性滑窗
+      - Diversity window scan
+      - 多样性滑窗曼哈顿
+      - window scan
+      - fst
+      - nucleotide-diversity
+      - tajima
+      - population-genetics
+    question: 沿染色体看分化高峰、多样性低谷和 Tajima's D 偏负是否落在同一段。
+    alternatives: []
+    panels: 1
+  action-space-agent:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Agent with an action space mined from the literature
+      - 从文献挖掘动作空间的通用科研 agent
+      - action space agent
+      - llm
+      - agent
+      - ai4science
+      - biomedicine
+      - tool-use
+    question: 画"先离线构建工具与数据库、再在线检索-计划-写码-执行"的科研 agent 时用：左区从文献挖出工具、数据库和软件，右区按查询检索资源，计划、写代码、在沙箱执行，观察后更新计划直到给出答案。
+    alternatives: []
+    panels: 1
+  adna-processing:
+    domains:
+      - population-genetics
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Ancient DNA processing
+      - 古 DNA 处理步骤
+      - adna processing
+      - ancient-dna
+      - steps
+      - authenticity
+    question: 按顺序交代古 DNA 从取样到真实性检验的主线步骤。
+    alternatives: []
+    panels: 1
+  adna-swimlane:
+    domains:
+      - population-genetics
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Ancient DNA workflow by role
+      - 古 DNA 分工泳道
+      - adna swimlane
+      - ancient-dna
+      - swimlane
+      - roles
+    question: 野外、实验和计算分成三条泳道。
+    alternatives: []
+    panels: 1
+  agent-brain-perception-action:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - 'LLM agent framework: perception, brain and action'
+      - 大模型 agent 概念框架：感知、大脑、行动
+      - agent brain perception action
+      - llm
+      - agent
+      - framework
+      - survey
+    question: 综述或引言里给出 agent 总体框架时用：三区分别列感知输入、LLM 大脑的五个能力、行动输出，底部绿色回路表示与环境的观察和作用。
+    alternatives: []
+    panels: 1
+  agent-computer-interface:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - LM agent working through an agent-computer interface
+      - 语言模型 agent 通过专用接口操作计算机
+      - agent computer interface
+      - llm
+      - agent
+      - software-engineering
+      - tool-use
+      - interface
+    question: 说明为 agent 设计的命令接口如何改善表现时用：左区是模型与压缩后的历史，中区是搜索、查看、编辑、提交四类命令和精简的反馈，右区是终端与任务；红线为观察结果回到历史。
+    alternatives: []
+    panels: 1
+  assembly-compare:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Assembly strategy comparison
+      - 组装策略对比
+      - assembly compare
+      - assembly
+      - comparison
+      - methods
+    question: 比较 HiFi、纳米孔、混合和短读长四条组装路线。
+    alternatives: []
+    panels: 1
+  assembly-iteration:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Genome assembly iteration
+      - 基因组组装迭代
+      - assembly iteration
+      - assembly
+      - iteration
+      - busco
+    question: 组装、抛光、评估、修订构成循环，通过后再发布。
+    alternatives: []
+    panels: 1
+  case-control-arms:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Case-control sequencing design
+      - 病例对照测序设计
+      - case control arms
+      - case-control
+      - design
+      - arms
+    question: 病例和对照两条臂平行取样测序，再联合分析。
+    alternatives: []
+    panels: 1
+  co-scientist-tournament:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Multi-agent hypothesis generation with tournament ranking
+      - 多 agent 科学假设生成与锦标赛排名
+      - co scientist tournament
+      - llm
+      - agent
+      - ai4science
+      - multi-agent
+      - hypothesis-generation
+    question: 画 AI 辅助科研的多 agent 系统时用：左区是科学家给出目标与反馈、拿到排名后的假设；右区由监督者分派任务，六个专门 agent 组成生成-评审-排名-进化闭环，共享记忆保存状态，右下小条形图示意 Elo 排名。
+    alternatives: []
+    panels: 1
+  code-as-action:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - JSON tool calls versus executable code actions
+      - JSON 工具调用与可执行代码动作对比
+      - code as action
+      - llm
+      - agent
+      - tool-use
+      - code-execution
+      - comparison
+    question: 说明 agent 用代码当动作的好处时用：左区每轮只能发一个 JSON 工具调用，三轮才拿齐结果；右区一段代码在解释器里循环调用工具，观察结果（输出或报错）绿色回传给 agent。
+    alternatives: []
+    panels: 1
+  design-validate-funnel:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Design-filter-test funnel with counts per stage
+      - 生成式设计的筛选漏斗（各阶段数量）
+      - design validate funnel
+      - ai4science
+      - protein-design
+      - generative-model
+      - funnel
+    question: 报告"大量生成、计算筛选、少量实验验证"的设计流程时用：左列是各阶段的方法与阈值，右列条宽按对数刻度表示数量并写出数字，最右写保留比例。
+    alternatives: []
+    panels: 1
+  encoder-processor-decoder:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Encoder-processor-decoder graph network for forecasting
+      - 编码-处理-解码图神经网络预报流程
+      - encoder processor decoder
+      - ai4science
+      - weather
+      - graph-neural-network
+      - architecture
+    question: 介绍网格到网格的图神经网络预报模型时用：左边是 t 时刻的经纬网格，编码器映射到多尺度网格，处理器做多层消息传递，解码器映回网格得到 t + 6 h，橙色虚线表示自回归滚动预报。
+    alternatives: []
+    panels: 1
+  genomic-fm-eval:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - 'Genomic language model: pretraining, probing and fine-tuning'
+      - 基因组语言模型：预训练与探针、微调两种评估
+      - genomic fm eval
+      - ai4science
+      - genomics
+      - foundation-model
+      - language-model
+      - evaluation
+    question: 介绍 DNA 语言模型的训练与评估设计时用：左区多物种基因组切成 k-mer token 做掩码预训练，右区比较冻结嵌入加探针与参数高效微调两条路线，在同一组下游任务上打分。
+    alternatives: []
+    panels: 1
+  graph-rag-pipeline:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Graph-based retrieval-augmented generation pipeline
+      - 图索引检索增强生成（GraphRAG）流程
+      - graph rag pipeline
+      - llm
+      - rag
+      - knowledge-graph
+      - pipeline
+    question: 同时画"建索引"和"回答问题"两段流程时用：上行是文档到知识图谱再到社区，下行是问题经社区摘要 map-reduce 得到全局回答，紫色折线连接两行；底部一行写对比结果。
+    alternatives: []
+    panels: 1
+  grpo-vs-ppo:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - PPO versus GRPO for reinforcement learning of language models
+      - PPO 与 GRPO 强化学习流程对比
+      - grpo vs ppo
+      - llm
+      - reinforcement-learning
+      - grpo
+      - ppo
+      - comparison
+    question: 说明两种策略优化方法差在哪里时用：上行 PPO 用奖励模型和价值模型经 GAE 算优势，下行 GRPO 对同一提示采样一组输出、组内归一化奖励得到优势，不需要价值模型；橙色是训练中的模型，蓝色是冻结模型。
+    alternatives: []
+    panels: 1
+  gwas-io:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - GWAS analysis flow
+      - GWAS 输入模型输出
+      - gwas io
+      - gwas
+      - inputs
+      - outputs
+    question: 表型、基因型和协变量进入模型，右侧是结果。
+    alternatives: []
+    panels: 1
+  lora-adapter:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Low-rank adapter beside a frozen weight (LoRA)
+      - 冻结权重旁加低秩适配器（LoRA）
+      - lora adapter
+      - llm
+      - fine-tuning
+      - lora
+      - parameter-efficient
+    question: 解释参数高效微调时用：左边蓝色是冻结的预训练权重，右边橙色是可训练的低秩矩阵 A 与 B，两路输出相加；底部一行写可训练参数占比。
+    alternatives: []
+    panels: 1
+  mixture-of-agents-layers:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Layered mixture-of-agents
+      - 分层多 agent 混合（Mixture-of-Agents）
+      - mixture of agents layers
+      - llm
+      - agent
+      - ensemble
+      - multi-agent
+    question: 画"多层多个模型、每层读上一层全部回答、最后由聚合者综合"的集成结构时用：三层三色，层间全连接细线，最后一层箭头汇入聚合者。
+    alternatives: []
+    panels: 1
+  moe-routing:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Sparse mixture-of-experts layer with top-2 routing
+      - 稀疏混合专家层的 top-2 路由
+      - moe routing
+      - llm
+      - mixture-of-experts
+      - routing
+      - architecture
+    question: 解释稀疏混合专家层时用：路由器对 4 个专家给出概率（小条形图），只激活概率最高的两个（橙色实线框），输出为两者按重新归一化的权重相加；其余专家为灰色虚线框。
+    alternatives: []
+    panels: 1
+  multiomics-hub:
+    domains:
+      - multi-omics
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Multi-omics integration
+      - 多组学整合中心
+      - multiomics hub
+      - multi-omics
+      - hub
+      - integration
+    question: 基因组、转录组、表观和表型汇入一个联合模型。
+    alternatives: []
+    panels: 1
+  multiomics-parallel:
+    domains:
+      - multi-omics
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Multi-omics from one cohort
+      - 同一队列的多组学并行
+      - multiomics parallel
+      - multi-omics
+      - parallel
+      - integration
+    question: 同一批样本分出多条测定，再汇到整合。
+    alternatives: []
+    panels: 1
+  multistage-training-pipeline:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Multi-stage training pipeline of a reasoning language model
+      - 推理大模型的多阶段训练流程
+      - multistage training pipeline
+      - llm
+      - training-pipeline
+      - reinforcement-learning
+      - sft
+      - reasoning
+    question: 介绍 SFT 与强化学习交替的多阶段训练时用：上区四个阶段从左到右，蓝色为监督微调、橙色为强化学习，灰线表示用上一阶段检查点采样数据；下区虚线框是纯强化学习变体与蒸馏两个旁支。
+    alternatives: []
+    panels: 1
+  pangenome-phases:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Pangenome construction
+      - 泛基因组构建阶段
+      - pangenome phases
+      - pangenome
+      - phases
+      - graph
+    question: 把泛基因组工作分成采集、组装、图和下游四段。
+    alternatives: []
+    panels: 1
+  platform-layers:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Analysis platform layers
+      - 分析平台分层
+      - platform layers
+      - architecture
+      - layers
+      - platform
+    question: 从数据、处理、模型到报告，自下而上四层。
+    alternatives: []
+    panels: 1
+  popgen-three-aims:
+    domains:
+      - population-genetics
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Population-genetic study design
+      - 群体遗传三目标
+      - popgen three aims
+      - population-genetics
+      - aims
+      - parallel
+    question: 一个问题拆成结构、历史和选择三条线，再汇合。
+    alternatives: []
+    panels: 1
+  prior-fitted-network:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Prior-fitted network for tabular prediction
+      - 先验拟合网络：合成数据预训练、一次前向预测表格
+      - prior fitted network
+      - ai4science
+      - tabular
+      - foundation-model
+      - in-context-learning
+    question: 说明表格基础模型的两阶段时用：左区从先验抽取大量合成表格训练 Transformer 预测留出标签，右区把真实训练行和测试行一起输入同一个模型，一次前向得到预测，不做梯度更新。
+    alternatives: []
+    panels: 1
+  project-phases:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Technical route for a genomics project
+      - 基因组课题技术路线
+      - project phases
+      - project
+      - phases
+      - roadmap
+    question: 课题按设计、产生数据、分析和写作四段往下走。
+    alternatives: []
+    panels: 1
+  rank-value-encoding:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Rank-value encoding of single-cell transcriptomes
+      - 单细胞转录组的秩值编码与 Transformer
+      - rank value encoding
+      - ai4science
+      - single-cell
+      - foundation-model
+      - transformer
+      - tokenisation
+    question: 解释"把一个细胞写成按相对表达排序的基因序列"再送入 Transformer 时用：左区三列依次是原始计数、除以全库中位数后的值、排序后的基因 token，右区是预训练模型与微调、虚拟删除两类下游用法。
+    alternatives: []
+    panels: 1
+  reasoning-topologies:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - LLM reasoning topologies (IO, chain of thought, self-consistency, tree of thoughts)
+      - 大模型推理拓扑对比（直接作答、思维链、自洽投票、思维树）
+      - reasoning topologies
+      - llm
+      - reasoning
+      - agent
+      - comparison
+    question: 方法论文或综述里并排比较几种提示/推理方式时用：四栏各画一种结构，从单次调用、单链步骤、多链投票到带打分和剪枝的树搜索，每栏底部一句话说明调用方式。
+    alternatives: []
+    panels: 1
+  rlhf-three-steps:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Three-step RLHF pipeline (SFT, reward model, PPO)
+      - 三步 RLHF 流程（监督微调、奖励模型、PPO）
+      - rlhf three steps
+      - llm
+      - rlhf
+      - alignment
+      - training-pipeline
+    question: 介绍指令微调与人类反馈强化学习时用：三栏各四张卡片自上而下，栏间彩色折线表示上一步的产物（SFT 策略、奖励模型）被下一步使用。
+    alternatives: []
+    panels: 1
+  rnaseq-stages:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - RNA-seq analysis route
+      - RNA-seq 分析路线
+      - rnaseq stages
+      - rna-seq
+      - stages
+      - deliverable
+    question: 每个分析阶段对应一项工作和一项交付。
+    alternatives: []
+    panels: 1
+  sample-routing:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Sample routing by material
+      - 按材料分流样本
+      - sample routing
+      - routing
+      - decision
+      - materials
+    question: 新鲜组织、馆藏标本和沉积物走不同前处理。
+    alternatives: []
+    panels: 1
+  sampling-timeline:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Field sampling timeline
+      - 野外采样时间线
+      - sampling timeline
+      - timeline
+      - sampling
+      - field
+    question: 按年份排采样和分析里程碑。
+    alternatives: []
+    panels: 1
+  selection-evidence:
+    domains:
+      - population-genetics
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Convergent evidence for selection
+      - 选择信号的多重证据
+      - selection evidence
+      - selection
+      - evidence
+      - convergence
+    question: 多种选择或关联证据汇到候选位点，再做功能验证。
+    alternatives: []
+    panels: 1
+  selective-sweep-concept:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Selective sweep concept
+      - 选择性清除概念
+      - selective sweep concept
+      - population-genetics
+      - selection
+      - concept
+    question: 演示有利突变在群体中频率上升时，如何带动周围单倍型（同一条染色体上一起遗传的变异组合）趋同并造成局部核苷酸多样性（π，序列间差异程度）出现低谷。
+    alternatives: []
+    panels: 1
+  self-rag:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Retrieval on demand with self-critique tokens
+      - 按需检索与自我批判的检索增强生成（Self-RAG）
+      - self rag
+      - llm
+      - rag
+      - retrieval
+      - self-critique
+    question: 说明模型先判断要不要检索、再对每个候选段落打相关性、支持度和有用性标记并择优时用：上支为检索后并行生成三个候选，下支为不检索直接生成，橙色卡片写各自的批判标记，绿色卡片择优后进入下一段。
+    alternatives: []
+    panels: 1
+  sequencing-qc-gate:
+    domains:
+      - statistics-general
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Sequencing quality gate
+      - 测序质控分支
+      - sequencing qc gate
+      - qc
+      - decision
+      - rework
+    question: 质控通过才继续，不通过回到建库。
+    alternatives: []
+    panels: 1
+  single-cell-foundation:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Single-cell foundation model from token embedding to downstream tasks
+      - 单细胞基础模型：输入嵌入、预训练与下游任务
+      - single cell foundation
+      - ai4science
+      - single-cell
+      - foundation-model
+      - transformer
+    question: 介绍单细胞基础模型的整体框架时用：左区每个基因的三种 token 相加成输入，中区 Transformer 预训练并输出细胞嵌入，右区列出注释、批次整合、扰动预测、基因网络等下游任务。
+    alternatives: []
+    panels: 1
+  skill-library-agent:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Lifelong agent with curriculum, iterative prompting and a skill library
+      - 自动课程、迭代提示与技能库的终身学习 agent
+      - skill library agent
+      - llm
+      - agent
+      - skill-library
+      - lifelong-learning
+      - code-generation
+    question: 画"提出任务-写代码-执行-反馈-自检-存技能"的 agent 闭环时用：左区课程模块按状态提出下一任务，中区多轮迭代提示（红线为未通过时修改），右区技能库在通过后存入新程序，并在写代码前检索相关技能（绿色虚线）。
+    alternatives: []
+    panels: 1
+  sop-role-pipeline:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Role-based multi-agent pipeline with a shared message pool
+      - 按标准流程分工的多角色 agent 流水线与共享消息池
+      - sop role pipeline
+      - llm
+      - multi-agent
+      - software-engineering
+      - workflow
+    question: 画多个角色 agent 按标准作业流程依次交付文档时用：上行五个角色从左到右传递产物，下方共享消息池表示发布与订阅，红色回线表示测试不通过时返工。
+    alternatives: []
+    panels: 1
+  transformer-block:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Encoder-decoder transformer block
+      - 编码器-解码器 Transformer 结构
+      - transformer block
+      - llm
+      - transformer
+      - attention
+      - architecture
+    question: 介绍 Transformer 结构时用：自下而上，左栏编码器、右栏解码器，橙色为自注意力，紫色为交叉注意力（紫线表示编码器输出提供键和值），蓝色为前馈层，灰线为残差连接。
+    alternatives: []
+    panels: 1
+  variant-filter-cascade:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Variant filtering cascade
+      - 变异过滤漏斗
+      - variant filter cascade
+      - variants
+      - filter
+      - cascade
+    question: 变异集逐级变窄，直到高置信集合。
+    alternatives: []
+    panels: 1
+  variant-modules:
+    domains:
+      - gwas-genetic-association
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Variant discovery modules
+      - 变异检出模块
+      - variant modules
+      - variants
+      - modules
+      - tree
+    question: 比对读段分到 SNV、indel、SV 和 CNV，再合并。
+    alternatives: []
+    panels: 1
+  virtual-lab-meetings:
+    domains:
+      - ml-evaluation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Virtual lab of LLM agents with team and individual meetings
+      - 大模型 agent 虚拟实验室：团队会议与个人会议
+      - virtual lab meetings
+      - llm
+      - agent
+      - ai4science
+      - multi-agent
+      - human-in-the-loop
+    question: 画"人给议程、PI agent 主持多位专家 agent 开会、批评者把关"的科研协作流程时用：左区是人的议程、审阅与产出，中区团队会议多轮讨论，右区单个专家与批评者反复修改。
+    alternatives: []
+    panels: 1
+  wgs-pipeline:
+    domains:
+      - genome-assembly-annotation
+    data_shapes:
+      - flow
+    chart_family: composite
+    visual_style:
+      - legacy
+    aliases:
+      - Whole-genome sequencing pipeline
+      - 全基因组测序流程
+      - wgs pipeline
+      - wgs
+      - pipeline
+      - sequencing
+    question: 从采样到变异检出的一条直线流程。
+    alternatives: []
+    panels: 1
