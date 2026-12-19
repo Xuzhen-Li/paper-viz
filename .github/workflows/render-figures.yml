@@ -373,7 +373,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
-          python -m pip install matplotlib numpy pandas
+          python -m pip install matplotlib numpy pandas scipy
           echo "PYTHON=$(command -v python)" >> "$GITHUB_ENV"
 
       - name: Render and check figures

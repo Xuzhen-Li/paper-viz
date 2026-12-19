@@ -21,7 +21,7 @@ for i in range(n):
     if i not in missing:
         rows.append({"subject": sid, "condition": "Condition 2", "value": f"{base[i] + change[i]:.2f}"})
 
-with Path(__file__).with_name("data.csv").open("x", newline="") as fh:
+with Path(__file__).with_name("data.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["subject", "condition", "value"])
     w.writeheader()
     w.writerows(rows)

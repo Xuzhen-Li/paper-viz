@@ -11,7 +11,7 @@ methods = ["Method A", "Method B", "Method C", "Method D", "Method E", "Method F
 # Mean offsets: C and D best, A weakest
 offset = np.array([-0.22, -0.05, 0.28, 0.22, 0.06, -0.10])
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["dataset", "method", "score"])
     for i in range(n_data):

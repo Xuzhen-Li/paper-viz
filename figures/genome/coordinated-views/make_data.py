@@ -1,6 +1,6 @@
 """Simulated cells for a coordinated multi-view figure: each cell has a cluster, a 2-D
 embedding position, a spatial position and expression of 10 generic genes. Fixed seed.
-Writes data.csv once (open 'x')."""
+Writes data.csv (open 'w')."""
 import numpy as np
 import pandas as pd
 
@@ -28,6 +28,6 @@ d = pd.DataFrame({"cell": [f"C{i + 1:04d}" for i in range(n)], "cluster": [f"Clu
                   "x_um": xy[:, 0].round(1), "y_um": xy[:, 1].round(1)})
 for j, g in enumerate(genes):
     d[g] = expr[:, j].round(2)
-with open("data.csv", "x", encoding="utf-8", newline="") as fh:
+with open("data.csv", "w", encoding="utf-8", newline="") as fh:
     d.to_csv(fh, index=False)
 print(len(d), d.cluster.value_counts().sort_index().to_dict())

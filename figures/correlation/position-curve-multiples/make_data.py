@@ -1,4 +1,4 @@
-"""Simulated data for position-curve-multiples (C04). Fixed seed; writes data.csv once (open 'x').
+"""Simulated data for position-curve-multiples (C04). Fixed seed; writes data.csv (open 'w').
 Idea only (multi-document QA with 10, 20 and 30 total documents, answer document moved through the
 context): accuracy is high when the answer document is first or last and lower in the middle. Curve
 shapes and all numbers are invented; three unnamed models. One row per model x context length x
@@ -31,6 +31,6 @@ for m, (mid, prim, rec, slope) in MODELS.items():
                              n_correct=int(rng.binomial(N_Q, p))))
 
 df = pd.DataFrame(rows)
-with open(Path(__file__).with_name("data.csv"), "x") as fh:
+with open(Path(__file__).with_name("data.csv"), "w") as fh:
     df.to_csv(fh, index=False)
 print("rows", len(df), "questions", int(df.n_questions.sum()))

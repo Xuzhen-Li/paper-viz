@@ -27,7 +27,7 @@ for split, n in N.items():
         row.update({f"logit_{k}": round(float(z[i, k]), 3) for k in range(K)})
         rows.append(row)
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)

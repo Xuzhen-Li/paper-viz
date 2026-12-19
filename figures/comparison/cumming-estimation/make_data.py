@@ -16,7 +16,7 @@ for g, (n, mu, sd) in specs.items():
     for i, v in enumerate(rng.normal(mu, sd, n)):
         rows.append({"subject": f"{g[-1] if g != 'Control' else 'K'}{i + 1:02d}", "group": g, "value": f"{v:.3f}"})
 
-with Path(__file__).with_name("data.csv").open("x", newline="") as fh:
+with Path(__file__).with_name("data.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["subject", "group", "value"])
     w.writeheader()
     w.writerows(rows)

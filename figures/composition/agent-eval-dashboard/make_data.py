@@ -39,7 +39,7 @@ for name, p, c_in, c_out, c_tool in agents:
             "cost_retry_tool_usd": round(c_tool * noise[2], 4),
         })
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)

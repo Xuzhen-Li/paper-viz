@@ -19,7 +19,6 @@ packages:
 lang: drawio
 data_columns: {}
 canvas_mm: [183, 89]
-cells: "183 x 89 mm canvas (width 183 mm)"
 counterpart: "evolutionary-llm-search-loop (S21, matplotlib 2x1 version; layout compared only, no files copied)"
 references:
   - url: "https://www.nature.com/articles/s41586-023-06924-6"

@@ -1,6 +1,6 @@
 """Simulated spatial spot map: spots on a hexagonal grid (100 um spacing) inside a tissue-like
 outline, five generic regions (four wavy layers and small islands) and two feature channels.
-Fixed seed. Writes data.csv once (open 'x')."""
+Fixed seed. Writes data.csv (open 'w')."""
 import numpy as np
 import pandas as pd
 
@@ -36,6 +36,6 @@ d = pd.DataFrame({
     "x_um": np.round(x, 1), "y_um": np.round(y, 1), "region": region,
     "feature_a": np.round(fa, 3), "feature_b": np.round(fb, 3),
 })
-with open("data.csv", "x", encoding="utf-8", newline="") as fh:
+with open("data.csv", "w", encoding="utf-8", newline="") as fh:
     d.to_csv(fh, index=False)
 print(len(d), d.region.value_counts().sort_index().to_dict())

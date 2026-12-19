@@ -1,7 +1,7 @@
 """Simulated pairwise-judge evaluation for six placeholder models on 400 placeholder prompts.
 Each model answers every prompt twice: alone, and after it is shown the answers of the other
 models as extra context. A judge compares each answer with a fixed reference answer: win = 1,
-tie = 0.5, loss = 0. Names are placeholders. Writes data.csv once (refuses to overwrite).
+tie = 0.5, loss = 0. Names are placeholders. Writes data.csv (refuses to overwrite).
 Run: python3 make_data.py"""
 import csv
 
@@ -16,7 +16,7 @@ gain = rng.uniform(0.25, 0.75, len(models))          # logit gain with other mod
 prompt_eff = rng.normal(0.0, 0.8, n_prompts)
 p_tie = 0.08
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["model", "condition", "prompt", "outcome"])
     for i, m in enumerate(models):

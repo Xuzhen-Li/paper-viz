@@ -21,7 +21,7 @@ for t in range(n_tasks):
     for k in sorted(kw):
         rows.append({"task": f"Task {t + 1:03d}", "keyword": keywords[k], "has_property": y})
 
-with Path(__file__).with_name("data.csv").open("x", newline="") as fh:
+with Path(__file__).with_name("data.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["task", "keyword", "has_property"])
     w.writeheader()
     w.writerows(rows)

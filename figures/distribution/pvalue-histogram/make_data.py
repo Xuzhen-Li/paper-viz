@@ -15,7 +15,7 @@ p_mix[is_alt] = rng.beta(0.12, 5.0, int(is_alt.sum()))
 p_mix[~is_alt] = rng.uniform(0.0, 1.0, int((~is_alt).sum()))
 p_mix = np.clip(p_mix, 1e-12, 1.0)
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["set", "p_value"])
     for p in p_null:

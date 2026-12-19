@@ -25,7 +25,7 @@ for di, d in enumerate(domains):
         for i, v in enumerate(s):
             rows.append({"domain": d, "model": m, "paper": f"{d[-1]}{mi + 1}-{i + 1:03d}", "score": f"{v:.1f}"})
 
-with Path(__file__).with_name("data.csv").open("x", newline="") as fh:
+with Path(__file__).with_name("data.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["domain", "model", "paper", "score"])
     w.writeheader()
     w.writerows(rows)

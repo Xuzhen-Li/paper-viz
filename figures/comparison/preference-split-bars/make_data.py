@@ -2,7 +2,7 @@
 For every (rater, task) the rater (i) states which system's answer they prefer (A, B or tie)
 and (ii) scores both answers on three generic dimensions on a 1-10 integer scale.
 record = "preference" rows carry the choice in `system` and leave dimension/score empty;
-record = "score" rows carry one score. Names are placeholders. Writes data.csv once
+record = "score" rows carry one score. Names are placeholders. Writes data.csv
 (refuses to overwrite). Run: python3 make_data.py"""
 import csv
 
@@ -17,7 +17,7 @@ dim_gap = {"Correctness": 1.6, "Reasoning": 0.9, "Completion": 2.2}   # A minus 
 task_eff = rng.normal(0.0, 0.8, n_tasks)          # task-specific advantage of A (scale points)
 rater_eff = rng.normal(0.0, 0.6, n_raters)        # rater leniency
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["record", "rater", "task", "system", "dimension", "score"])
     for i in range(n_raters):

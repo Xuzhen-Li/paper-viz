@@ -3,7 +3,7 @@ checkpoint (every 400 steps) the policy draws 16 answers per problem; an answer 
 correct one or one of four wrong candidates. For each problem we store how many of the 16
 answers were correct and whether the most frequent answer (majority vote; ties broken at
 random) was correct. A fixed reference model is scored the same way once (step left empty).
-Names are placeholders. Writes data.csv once (refuses to overwrite). Run: python3 make_data.py"""
+Names are placeholders. Writes data.csv (refuses to overwrite). Run: python3 make_data.py"""
 import csv
 
 import numpy as np
@@ -28,7 +28,7 @@ def score(logit):
     return out
 
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["model", "step", "problem", "n_samples", "n_correct", "majority_correct"])
     for t in steps:

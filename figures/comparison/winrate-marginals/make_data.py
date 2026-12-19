@@ -31,7 +31,7 @@ for b in range(N_BATTLES):
         winner = "model_a" if rng.random() < p else "model_b"
     rows.append({"battle": b + 1, "model_a": i, "model_b": j, "winner": winner})
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)

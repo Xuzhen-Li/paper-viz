@@ -35,7 +35,7 @@ for name, sep in models.items():
         })
 
 out = Path(__file__).with_name("data.csv")
-with out.open("x", newline="") as fh:
+with out.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["model", "item", "label", "score"])
     w.writeheader()
     w.writerows(rows)

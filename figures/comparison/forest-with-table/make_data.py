@@ -29,7 +29,7 @@ for name, n0, n1, m0, m1, sd in studies:
         rows.append({"study": name, "group": "Treatment", "value": f"{v:.3f}"})
 
 out = Path(__file__).with_name("data.csv")
-with out.open("x", newline="") as fh:
+with out.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["study", "group", "value"])
     w.writeheader()
     w.writerows(rows)
