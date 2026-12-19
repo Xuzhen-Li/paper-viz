@@ -264,6 +264,48 @@ def load_meta(path: Path) -> dict:
     return data
 
 
+def _parse_flow_list(value: str):
+    """Parse a one-line YAML flow list such as [a, 'b'] or [2, 1]."""
+    text = value.strip()
+    if not (text.startswith("[") and text.endswith("]")):
+        return None
+    inner = text[1:-1].strip()
+    if not inner:
+        return []
+    items: list[str] = []
+    buf: list[str] = []
+    quote = None
+    for ch in inner:
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+            continue
+        if ch in "\"'":
+            quote = ch
+            buf.append(ch)
+            continue
+        if ch == ",":
+            items.append(_unquote("".join(buf).strip()))
+            buf = []
+            continue
+        buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        items.append(_unquote(tail))
+    return items
+
+
+def _parse_fallback_value(value: str):
+    text = value.strip()
+    if text in ("", "{}"):
+        return {}
+    flow = _parse_flow_list(text)
+    if flow is not None:
+        return flow
+    return _unquote(text)
+
+
 def _parse_fallback(text: str) -> dict:
     data: dict = {}
     current = None
@@ -280,18 +322,13 @@ def _parse_fallback(text: str) -> dict:
             key, _, value = raw.strip().partition(":")
             if not isinstance(data.get(current), dict):
                 data[current] = {}
-            data[current][key.strip()] = _unquote(value)
+            data[current][key.strip()] = _parse_fallback_value(value)
             continue
         key, _, value = raw.partition(":")
         key = key.strip()
         value = value.strip()
         current = key
-        if value in ("", "{}"):
-            data[key] = {}
-        elif value == "[]":
-            data[key] = []
-        else:
-            data[key] = _unquote(value)
+        data[key] = _parse_fallback_value(value)
     return data
 
 
