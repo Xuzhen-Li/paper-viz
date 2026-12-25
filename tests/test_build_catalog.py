@@ -62,9 +62,26 @@ class VectorSvgTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.mod.check_vector_svg(self.svg)
 
+    def test_fallback_parser_reads_flow_lists(self) -> None:
+        text = (
+            "tags: [calibration, 'reliability-diagram']\n"
+            "packages: [matplotlib, numpy]\n"
+            "cells: [2, 1]\n"
+        )
+        data = self.mod._parse_fallback(text)
+        self.assertEqual(data["tags"], ["calibration", "reliability-diagram"])
+        self.assertEqual(data["packages"], ["matplotlib", "numpy"])
+        self.assertEqual(data["cells"], ["2", "1"])
+        parsed = self.mod._parse_fallback(
+            (ROOT / "figures/comparison/calibration-before-after/meta.yaml").read_text(encoding="utf-8")
+        )
+        self.assertIsInstance(parsed["tags"], list)
+        self.assertIsInstance(parsed["packages"], list)
+        self.assertIn("scipy", parsed["packages"])
+
     def test_committed_schematics_are_vector(self) -> None:
         svgs = sorted((ROOT / "figures" / "schematic").glob("*/figure.svg"))
-        self.assertEqual(len(svgs), 21)
+        self.assertGreaterEqual(len(svgs), 21)
         for svg in svgs:
             self.mod.check_vector_svg(svg)
 

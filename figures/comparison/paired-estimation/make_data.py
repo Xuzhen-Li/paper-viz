@@ -19,7 +19,7 @@ for i, (b, a) in enumerate(zip(before, after), start=1):
     rows.append({"subject": f"S{i:02d}", "condition": "After", "value": f"{a:.3f}"})
 
 out = Path(__file__).with_name("data.csv")
-with out.open("x", newline="") as fh:
+with out.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["subject", "condition", "value"])
     w.writeheader()
     w.writerows(rows)

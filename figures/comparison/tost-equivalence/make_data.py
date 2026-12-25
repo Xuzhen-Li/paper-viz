@@ -10,7 +10,7 @@ n_a, n_b = 42, 45
 a = rng.normal(0.00, 0.95, n_a)
 b = rng.normal(0.12, 0.95, n_b)
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["group", "score"])
     for v in a:

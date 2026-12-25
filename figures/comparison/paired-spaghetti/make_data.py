@@ -19,7 +19,7 @@ for g, (n, shift) in specs.items():
         rows.append({"subject": sid, "group": g, "condition": "Before", "value": f"{base[i]:.3f}"})
         rows.append({"subject": sid, "group": g, "condition": "After", "value": f"{base[i] + change[i]:.3f}"})
 
-with Path(__file__).with_name("data.csv").open("x", newline="") as fh:
+with Path(__file__).with_name("data.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["subject", "group", "condition", "value"])
     w.writeheader()
     w.writerows(rows)

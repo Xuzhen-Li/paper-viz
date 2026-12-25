@@ -29,7 +29,7 @@ for corpus, nq in corpora.items():
                 rows.append({"corpus": corpus, "metric": metric, "question": f"Q{q + 1:03d}",
                              "method_a": methods[i], "method_b": methods[j], "outcome": out})
 
-with Path(__file__).with_name("data.csv").open("x", newline="") as fh:
+with Path(__file__).with_name("data.csv").open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=list(rows[0]))
     w.writeheader()
     w.writerows(rows)

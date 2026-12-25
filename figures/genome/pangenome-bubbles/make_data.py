@@ -1,6 +1,6 @@
 """Simulated linear graph-pangenome: a 100 kb reference backbone with 10 bubbles (SNV,
 insertion, deletion, multi-allelic divergent site) and the allele each of 8 paths takes
-through every bubble (Path 1 = reference). Fixed seed. Writes data.csv once (open 'x')."""
+through every bubble (Path 1 = reference). Fixed seed. Writes data.csv (open 'w')."""
 import numpy as np
 import pandas as pd
 
@@ -36,6 +36,6 @@ for k in range(1, n_paths + 1):
             a = int(rng.choice(3, p=[0.4, 0.35, 0.25]))
         rows.append(("path", bid, "", "", a, "", f"Path {k}"))
 d = pd.DataFrame(rows, columns=["record", "bubble", "type", "pos_kb", "allele", "length_bp", "path"])
-with open("data.csv", "x", encoding="utf-8", newline="") as fh:
+with open("data.csv", "w", encoding="utf-8", newline="") as fh:
     d.to_csv(fh, index=False)
 print(len(d), dict(zip([f"B{i + 1}" for i in range(len(types))], types)))

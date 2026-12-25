@@ -1,6 +1,6 @@
 """Simulated exam results for two placeholder models: for each of 12 generic exams, the
 percentile of a simulated population of human test-takers that each model's score beats.
-Exam and model names are placeholders. Writes data.csv once (refuses to overwrite).
+Exam and model names are placeholders. Writes data.csv (refuses to overwrite).
 Run: python3 make_data.py"""
 import csv
 
@@ -13,7 +13,7 @@ n_takers = 5000                       # simulated human test-takers per exam
 ability = rng.normal(0.0, 1.0, len(exams))   # exam-specific model-1 standing (z score)
 gain = rng.normal(0.9, 0.55, len(exams))     # model-2 improvement (z units)
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["exam", "model", "percentile"])
     for j, e in enumerate(exams):

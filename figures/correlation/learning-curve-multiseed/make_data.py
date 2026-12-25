@@ -13,7 +13,7 @@ methods = {
     "Method B": (0.130, 0.95, 0.38, 0.022),
 }
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["method", "seed", "n_train", "val_error"])
     for name, (floor, scale, exp, sd) in methods.items():

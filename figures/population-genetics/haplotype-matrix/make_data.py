@@ -1,7 +1,7 @@
 """Simulated phased haplotypes around a focal site for a sweep-style haplotype matrix.
 Pop 1: most haplotypes carry the derived focal allele on a shared core haplotype, broken up by
 recombination at random distances from the focal site; Pop 2: background haplotypes with a
-few short core tracts. Fixed seed. Writes data.csv once (open 'x')."""
+few short core tracts. Fixed seed. Writes data.csv (open 'w')."""
 import numpy as np
 import pandas as pd
 
@@ -43,6 +43,6 @@ for pop, p_carrier, mean_kb in [("Pop 1", 0.85, 70.0), ("Pop 2", 0.15, 20.0)]:
         hap = f"{pop.replace(' ', '')}_Hap{i + 1:02d}"
         rows += [(hap, pop, f"Site {s + 1}", int(pos[s]), int(h[s])) for s in range(n_sites)]
 d = pd.DataFrame(rows, columns=["hap", "pop", "site", "pos", "allele"])
-with open("data.csv", "x", encoding="utf-8", newline="") as fh:
+with open("data.csv", "w", encoding="utf-8", newline="") as fh:
     d.to_csv(fh, index=False)
 print(len(d), d.hap.nunique(), "focal", f"Site {focal + 1}", pos[focal])

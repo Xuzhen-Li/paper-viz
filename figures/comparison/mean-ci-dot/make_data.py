@@ -22,7 +22,7 @@ for name, mu, sd, n in conditions:
         rows.append({"condition": name, "value": f"{v:.3f}"})
 
 out = Path(__file__).with_name("data.csv")
-with out.open("x", newline="") as fh:
+with out.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["condition", "value"])
     w.writeheader()
     w.writerows(rows)

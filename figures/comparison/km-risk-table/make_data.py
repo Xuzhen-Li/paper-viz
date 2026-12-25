@@ -28,7 +28,7 @@ for g, rate in groups.items():
         rows.append({"subject": f"{''.join(w[0] for w in g.split())}{i:03d}", "group": g, "time": f"{t:.3f}", "event": int(e)})
 
 out = Path(__file__).with_name("data.csv")
-with out.open("x", newline="") as fh:
+with out.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["subject", "group", "time", "event"])
     w.writeheader()
     w.writerows(rows)

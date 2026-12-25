@@ -13,7 +13,7 @@ sigma = 0.90
 n_j = rng.integers(8, 36, size=n_groups)
 u = rng.normal(0.0, tau, n_groups)
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["group", "y"])
     for j in range(n_groups):

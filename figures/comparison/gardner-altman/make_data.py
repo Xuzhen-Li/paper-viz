@@ -15,7 +15,7 @@ for v in rng.normal(12.4, 2.2, 30):
     rows.append({"group": "Treatment", "value": f"{v:.3f}"})
 
 out = Path(__file__).with_name("data.csv")
-with out.open("x", newline="") as fh:
+with out.open("w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=["group", "value"])
     w.writeheader()
     w.writerows(rows)

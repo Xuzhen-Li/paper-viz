@@ -15,7 +15,7 @@ tau = {
 }
 unit_fe = rng.normal(0.0, 0.70, n_units)
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["unit_id", "time", "y"])
     for i in range(n_units):

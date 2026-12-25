@@ -21,7 +21,7 @@ logit_b = 1.15 * logit_true + 0.35 + rng.normal(0.0, 1.05, N)
 p_b = np.clip(1.0 / (1.0 + np.exp(-logit_b)), 1e-4, 1 - 1e-4)
 
 out = "data.csv"
-with open(out, "x", newline="") as fh:
+with open(out, "w", newline="") as fh:
     w = csv.writer(fh)
     w.writerow(["case_id", "outcome", "model", "predicted_risk"])
     for i in range(N):

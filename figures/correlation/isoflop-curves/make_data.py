@@ -13,5 +13,5 @@ for C in [6e18, 3e19, 1e20, 6e20, 3e21]:
         D = C / (6 * N)
         L = E + A / N ** a + B / D ** b + rng.normal(0, 0.008)
         rows.append({"compute_flops": f"{C:.3g}", "params": f"{N:.4g}", "tokens": f"{D:.4g}", "loss": f"{L:.4f}"})
-with open("data.csv", "x", newline="") as f:
+with open("data.csv", "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)

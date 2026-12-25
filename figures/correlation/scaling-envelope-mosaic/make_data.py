@@ -1,4 +1,4 @@
-"""Simulated data for scaling-envelope-mosaic (C03). Fixed seed; writes data.csv once (open 'x').
+"""Simulated data for scaling-envelope-mosaic (C03). Fixed seed; writes data.csv (open 'w').
 Chinchilla-style idea only: a parametric loss L(N, D) = E + A / N**alpha + B / D**beta with made-up
 constants (not the published fit), C = 6 N D FLOPs. No published values are used.
   kind = 'run'     : training curves; 10 model sizes x 4 cosine cycle lengths, loss logged along each run
@@ -49,6 +49,6 @@ for c in budgets:
                          budget_flops=c, loss=round(float(y), 5)))
 
 df = pd.DataFrame(rows)
-with open(Path(__file__).with_name("data.csv"), "x") as fh:
+with open(Path(__file__).with_name("data.csv"), "w") as fh:
     df.to_csv(fh, index=False)
 print("rows", len(df), "runs", df[df.kind == "run"].run_id.nunique(), "budgets", df[df.kind == "isoflop"].run_id.nunique())

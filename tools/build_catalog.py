@@ -57,6 +57,40 @@ CATEGORIES = {
 }
 # draw.io templates: catalogued with the figures, shown in their own gallery section.
 SCHEMATIC_CATEGORY = "schematic"
+TAXONOMY_PATH = ROOT / "catalog" / "taxonomy.yaml"
+TAXONOMY_FIELDS = (
+    "domains",
+    "data_shapes",
+    "chart_family",
+    "visual_style",
+    "aliases",
+    "question",
+    "alternatives",
+    "panels",
+)
+# Issue #58 still decides which leftover schematic folders stay. Do not index them yet.
+SKIP_UNINDEXED_SCHEMATICS = frozenset(
+    {
+        "active-learning-discovery",
+        "agentic-science-framework",
+        "ai-scientist-loop",
+        "deep-research-stages",
+        "dpo-vs-rlhf",
+        "event-stream-runtime",
+        "genomic-language-model",
+        "hierarchical-memory",
+        "hypothesis-experiment-loop",
+        "literature-agent-tools",
+        "multi-agent-topologies",
+        "neuro-symbolic-loop",
+        "pairformer-diffusion",
+        "planner-state-machine",
+        "program-search-loop",
+        "react-trace-compare",
+        "tool-call-filter",
+        "tree-of-thoughts",
+    }
+)
 START = "<!-- CATALOG:START -->"
 END = "<!-- CATALOG:END -->"
 CATEGORY_ZH = {
@@ -230,6 +264,48 @@ def load_meta(path: Path) -> dict:
     return data
 
 
+def _parse_flow_list(value: str):
+    """Parse a one-line YAML flow list such as [a, 'b'] or [2, 1]."""
+    text = value.strip()
+    if not (text.startswith("[") and text.endswith("]")):
+        return None
+    inner = text[1:-1].strip()
+    if not inner:
+        return []
+    items: list[str] = []
+    buf: list[str] = []
+    quote = None
+    for ch in inner:
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+            continue
+        if ch in "\"'":
+            quote = ch
+            buf.append(ch)
+            continue
+        if ch == ",":
+            items.append(_unquote("".join(buf).strip()))
+            buf = []
+            continue
+        buf.append(ch)
+    tail = "".join(buf).strip()
+    if tail:
+        items.append(_unquote(tail))
+    return items
+
+
+def _parse_fallback_value(value: str):
+    text = value.strip()
+    if text in ("", "{}"):
+        return {}
+    flow = _parse_flow_list(text)
+    if flow is not None:
+        return flow
+    return _unquote(text)
+
+
 def _parse_fallback(text: str) -> dict:
     data: dict = {}
     current = None
@@ -246,18 +322,13 @@ def _parse_fallback(text: str) -> dict:
             key, _, value = raw.strip().partition(":")
             if not isinstance(data.get(current), dict):
                 data[current] = {}
-            data[current][key.strip()] = _unquote(value)
+            data[current][key.strip()] = _parse_fallback_value(value)
             continue
         key, _, value = raw.partition(":")
         key = key.strip()
         value = value.strip()
         current = key
-        if value in ("", "{}"):
-            data[key] = {}
-        elif value == "[]":
-            data[key] = []
-        else:
-            data[key] = _unquote(value)
+        data[key] = _parse_fallback_value(value)
     return data
 
 
@@ -555,11 +626,306 @@ def parse_canvas(code: str) -> dict | None:
     return {"width_mm": width, "height_mm": height, "label": label}
 
 
+def _indent_of(line: str) -> int:
+    return len(line) - len(line.lstrip(" "))
+
+
+def _parse_yaml_scalar(value: str):
+    text = value.strip()
+    if text in ("", "~", "null", "Null", "NULL"):
+        return None
+    if text in ("[]",):
+        return []
+    if text in ("{}",):
+        return {}
+    if text in ("true", "True", "TRUE"):
+        return True
+    if text in ("false", "False", "FALSE"):
+        return False
+    if re.fullmatch(r"-?\d+", text):
+        return int(text)
+    return _unquote(text)
+
+
+def parse_indented_yaml(text: str):
+    """Parse the indented mapping/list subset used by catalog/taxonomy.yaml."""
+    lines = []
+    for raw in text.splitlines():
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        lines.append(raw.rstrip())
+    if not lines:
+        return {}
+
+    def parse_block(index: int, indent: int):
+        if index >= len(lines):
+            return None, index
+        current = lines[index]
+        current_indent = _indent_of(current)
+        if current_indent < indent:
+            return None, index
+        stripped = current.lstrip(" ")
+        if stripped.startswith("- "):
+            items = []
+            while index < len(lines):
+                line = lines[index]
+                line_indent = _indent_of(line)
+                if line_indent < indent:
+                    break
+                body = line.lstrip(" ")
+                if line_indent != indent or not body.startswith("- "):
+                    break
+                rest = body[2:]
+                index += 1
+                quoted = rest[:1] in "\"'"
+                mapping_item = (not quoted) and (
+                    (rest.endswith(":") and ": " not in rest)
+                    or (
+                        ": " in rest
+                        and bool(re.fullmatch(r"[A-Za-z_][A-Za-z0-9_-]*", rest.split(":", 1)[0].strip()))
+                    )
+                )
+                if rest == "" or (mapping_item and rest.endswith(":") and ": " not in rest):
+                    key = rest[:-1].strip() if rest.endswith(":") else ""
+                    if key:
+                        child, index = parse_block(index, indent + 2)
+                        items.append({key: child if child is not None else {}})
+                    else:
+                        child, index = parse_block(index, indent + 2)
+                        items.append({} if child is None else child)
+                    continue
+                if mapping_item:
+                    key, _, value = rest.partition(":")
+                    item = {key.strip(): _parse_yaml_scalar(value) if value.strip() else None}
+                    if index < len(lines) and _indent_of(lines[index]) > indent:
+                        nested, index = parse_block(index, indent + 2)
+                        if isinstance(nested, dict):
+                            if item[key.strip()] is None:
+                                item[key.strip()] = nested
+                            else:
+                                item.update(nested)
+                        elif nested is not None:
+                            item[key.strip()] = nested
+                    items.append(item)
+                    continue
+                items.append(_parse_yaml_scalar(rest))
+            return items, index
+        mapping = {}
+        while index < len(lines):
+            line = lines[index]
+            line_indent = _indent_of(line)
+            if line_indent < indent:
+                break
+            if line_indent > indent:
+                raise ValueError(f"unexpected indent: {line}")
+            body = line.lstrip(" ")
+            if body.startswith("- "):
+                break
+            key, _, value = body.partition(":")
+            key = key.strip()
+            index += 1
+            if value.strip():
+                mapping[key] = _parse_yaml_scalar(value)
+                continue
+            if index < len(lines) and _indent_of(lines[index]) > indent:
+                child, index = parse_block(index, _indent_of(lines[index]))
+                mapping[key] = [] if child is None else child
+            else:
+                mapping[key] = {}
+        return mapping, index
+
+    data, _ = parse_block(0, _indent_of(lines[0]))
+    return data
+
+
+def load_taxonomy(path: Path = TAXONOMY_PATH) -> dict:
+    if not path.exists():
+        raise SystemExit(f"missing {path}")
+    text = path.read_text(encoding="utf-8")
+    try:
+        import yaml  # type: ignore
+    except ImportError:
+        yaml = None
+    data = yaml.safe_load(text) if yaml is not None else parse_indented_yaml(text)
+    if not isinstance(data, dict) or not isinstance(data.get("figures"), dict):
+        raise SystemExit(f"{path}: expected vocab and figures mappings")
+    return data
+
+
+def _as_str_list(value) -> list[str]:
+    if value is None:
+        return []
+    if isinstance(value, str):
+        text = value.strip()
+        return [text] if text else []
+    if isinstance(value, (list, tuple)):
+        return [str(item).strip() for item in value if str(item).strip()]
+    return [str(value).strip()]
+
+
+def _as_alternatives(value) -> list[dict]:
+    rows = []
+    for item in value or []:
+        if isinstance(item, dict):
+            slug = str(item.get("slug") or "").strip()
+            when = str(item.get("when") or "").strip()
+            if slug:
+                rows.append({"slug": slug, "when": when})
+        elif str(item).strip():
+            rows.append({"slug": str(item).strip(), "when": ""})
+    return rows
+
+
+def apply_taxonomy(figures: list[dict], taxonomy: dict | None = None) -> dict:
+    taxonomy = taxonomy if taxonomy is not None else load_taxonomy()
+    mapping = taxonomy.get("figures") or {}
+    vocab = taxonomy.get("vocab") or {}
+    allowed = {
+        "domains": {item["id"] for item in vocab.get("domains") or [] if isinstance(item, dict) and item.get("id")},
+        "data_shapes": {item["id"] for item in vocab.get("data_shapes") or [] if isinstance(item, dict) and item.get("id")},
+        "chart_families": {item["id"] for item in vocab.get("chart_families") or [] if isinstance(item, dict) and item.get("id")},
+        "visual_styles": {item["id"] for item in vocab.get("visual_styles") or [] if isinstance(item, dict) and item.get("id")},
+    }
+    by_slug = {row["slug"]: row for row in figures}
+    missing = [row["slug"] for row in figures if row["slug"] not in mapping]
+    if missing:
+        raise SystemExit("taxonomy.yaml missing slugs: " + ", ".join(missing[:12]))
+    extra = sorted(set(mapping) - set(by_slug) - SKIP_UNINDEXED_SCHEMATICS)
+    if extra:
+        raise SystemExit("taxonomy.yaml has unknown slugs: " + ", ".join(extra[:12]))
+    for row in figures:
+        entry = mapping[row["slug"]] or {}
+        domains = _as_str_list(entry.get("domains"))
+        shapes = _as_str_list(entry.get("data_shapes"))
+        family = str(entry.get("chart_family") or "").strip()
+        styles = _as_str_list(entry.get("visual_style"))
+        aliases = _as_str_list(entry.get("aliases"))
+        question = str(entry.get("question") or "").strip()
+        alternatives = _as_alternatives(entry.get("alternatives"))
+        try:
+            panels = int(entry.get("panels") or 1)
+        except (TypeError, ValueError) as exc:
+            raise SystemExit(f"{row['slug']}: panels must be an integer") from exc
+        if allowed["domains"] and any(item not in allowed["domains"] for item in domains):
+            raise SystemExit(f"{row['slug']}: unknown domain in {domains}")
+        if allowed["data_shapes"] and any(item not in allowed["data_shapes"] for item in shapes):
+            raise SystemExit(f"{row['slug']}: unknown data_shape in {shapes}")
+        if allowed["chart_families"] and family not in allowed["chart_families"]:
+            raise SystemExit(f"{row['slug']}: unknown chart_family {family}")
+        if allowed["visual_styles"] and any(item not in allowed["visual_styles"] for item in styles):
+            raise SystemExit(f"{row['slug']}: unknown visual_style in {styles}")
+        if not domains or not shapes or not family or not question:
+            raise SystemExit(f"{row['slug']}: taxonomy needs domains, data_shapes, chart_family, and question")
+        for alt in alternatives:
+            if alt["slug"] not in by_slug:
+                raise SystemExit(f"{row['slug']}: alternative {alt['slug']} is not in the catalog")
+        row["domains"] = domains
+        row["data_shapes"] = shapes
+        row["chart_family"] = family
+        row["visual_style"] = styles
+        row["aliases"] = aliases
+        row["question"] = question
+        row["alternatives"] = alternatives
+        row["panels"] = panels
+        row["indexed"] = True
+    return taxonomy
+
+
+def cells_tuple(value) -> tuple[int, int] | None:
+    if value is None or value == "":
+        return None
+    if isinstance(value, (list, tuple)) and len(value) == 2:
+        try:
+            w, h = int(value[0]), int(value[1])
+        except (TypeError, ValueError):
+            return None
+        if 1 <= w <= HOUSE_MAX_CELLS and 1 <= h <= HOUSE_MAX_CELLS:
+            return w, h
+        return None
+    return _parse_cells(str(value), "")
+
+
+def canvas_from_cells(cells: tuple[int, int]) -> dict:
+    width, height = (str(house_cells_canvas_mm(n)) for n in cells)
+    return {
+        "width_mm": width,
+        "height_mm": height,
+        "label": f"{width} × {height} mm ({cells[0]}×{cells[1]} cells)",
+        "cells": f"{cells[0]}x{cells[1]}",
+    }
+
+
+def parse_python_cells(code: str, meta: dict) -> tuple[int, int] | None:
+    got = cells_tuple(meta.get("cells"))
+    if got:
+        return got
+    patterns = (
+        r"""(?:^|\n)\s*(?:cells|CELLS)\s*=\s*['\"]\s*(\d+)\s*[xX×]\s*(\d+)\s*['\"]""",
+        r"""(?:^|\n)\s*(?:cells|CELLS)\s*=\s*[\(\[]\s*(\d+)\s*,\s*(\d+)\s*[\)\]]""",
+        r"""(?:house_figure|save_house)\([^)]*cells\s*=\s*['\"]\s*(\d+)\s*[xX×]\s*(\d+)\s*['\"]""",
+        r"""(?:house_figure|save_house)\([^)]*cells\s*=\s*[\(\[]\s*(\d+)\s*,\s*(\d+)\s*[\)\]]""",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, code)
+        if match:
+            w, h = int(match.group(1)), int(match.group(2))
+            if 1 <= w <= HOUSE_MAX_CELLS and 1 <= h <= HOUSE_MAX_CELLS:
+                return w, h
+    return None
+
+
+def resolve_canvas(fig_dir: Path, meta: dict, code_text: str, rel_code: str) -> tuple[list[dict], dict | None]:
+    parameters, canvas = _script_meta(code_text, rel_code)
+    cells = None
+    if canvas and canvas.get("cells"):
+        return parameters, canvas
+    cells = cells_tuple(meta.get("cells"))
+    if cells is None and rel_code.endswith(".py"):
+        cells = parse_python_cells(code_text, meta)
+    if cells is None and canvas:
+        return parameters, canvas
+    if cells is None:
+        return parameters, canvas
+    filled = canvas_from_cells(cells)
+    if canvas:
+        filled["width_mm"] = canvas.get("width_mm") or filled["width_mm"]
+        filled["height_mm"] = canvas.get("height_mm") or filled["height_mm"]
+    return parameters, filled
+
+
+def check_index_coverage(figures: list[dict]) -> None:
+    indexed = {row["slug"] for row in figures}
+    omitted_data: list[str] = []
+    omitted_schematic: list[str] = []
+    for path in sorted(FIGURES.glob("*/*/meta.yaml")):
+        slug = path.parent.name
+        if slug in indexed:
+            continue
+        meta = load_meta(path)
+        if meta["category"] == SCHEMATIC_CATEGORY or meta["lang"] == "drawio":
+            omitted_schematic.append(slug)
+        else:
+            omitted_data.append(f"{path.parent.relative_to(ROOT)} ({slug})")
+    if omitted_data:
+        raise SystemExit(
+            "data-plot directories with meta.yaml omitted from catalog.json: " + ", ".join(omitted_data)
+        )
+    if omitted_schematic:
+        print(
+            "warn: schematic directories omitted from catalog.json: " + ", ".join(omitted_schematic),
+            file=sys.stderr,
+        )
+
+
 def search_text(row: dict) -> str:
     columns: list[str] = []
     for key, value in row["data_columns"].items():
         columns.append(str(key))
         columns.append(str(value))
+    alt_bits = []
+    for item in row.get("alternatives") or []:
+        alt_bits.append(str(item.get("slug") or ""))
+        alt_bits.append(str(item.get("when") or ""))
     parts = [
         row["title"],
         row["title_zh"],
@@ -572,7 +938,14 @@ def search_text(row: dict) -> str:
         row["task_en"],
         row["when_to_use"],
         row["customize"],
+        row.get("question") or "",
         " ".join(str(tag) for tag in row["tags"]),
+        " ".join(str(alias) for alias in row.get("aliases") or []),
+        " ".join(str(item) for item in row.get("domains") or []),
+        " ".join(str(item) for item in row.get("data_shapes") or []),
+        str(row.get("chart_family") or ""),
+        " ".join(str(item) for item in row.get("visual_style") or []),
+        " ".join(alt_bits),
         " ".join(columns),
     ]
     return "\n".join(parts).lower()
@@ -635,6 +1008,8 @@ def build() -> list[dict]:
     for path in metas:
         meta = load_meta(path)
         slug = str(meta["slug"])
+        if slug in SKIP_UNINDEXED_SCHEMATICS:
+            continue
         if slug in seen:
             raise SystemExit(f"duplicate slug {slug}")
         seen.add(slug)
@@ -670,7 +1045,7 @@ def build() -> list[dict]:
         py = fig_dir / "plot.py"
         task_id = task_of(str(meta["category"]))
         task_zh, task_en = TASK_LABELS[task_id]
-        parameters, canvas = _script_meta(code_text, rel_code)
+        parameters, canvas = resolve_canvas(fig_dir, meta, code_text, rel_code)
         variant_of = _opt_str(meta, "variant_of")
         if variant_of == slug:
             raise SystemExit(f"{slug}: variant_of cannot point at itself")
@@ -746,9 +1121,12 @@ def build() -> list[dict]:
     missing_groups = [slug for slug in VARIANT_ORDER if slug not in children]
     if missing_groups:
         raise SystemExit(f"missing variant groups: {', '.join(missing_groups)}")
+    taxonomy = apply_taxonomy(figures)
     for row in figures:
         row["search_text"] = search_text(row)
     figures.sort(key=lambda row: (row["category"], row["slug"]))
+    check_index_coverage(figures)
+    build.taxonomy = taxonomy  # type: ignore[attr-defined]
     return figures
 
 
@@ -872,6 +1250,30 @@ def assert_catalog(figures: list[dict]) -> None:
     missing = {"volcano", "ma-plot"} - hits
     if missing:
         raise SystemExit(f"search 差异基因 missing {sorted(missing)}")
+    alias_hits = {row["slug"] for row in figures if "山峦图" in row["search_text"]}
+    if "ridgeline" not in alias_hits:
+        raise SystemExit("search 山峦图 missing ridgeline")
+    if "raincloud" not in {row["slug"] for row in figures if "雨云图" in row["search_text"]}:
+        raise SystemExit("search 雨云图 missing raincloud")
+    if "mantel-plot" not in {row["slug"] for row in figures if "曼特尔检验" in row["search_text"]}:
+        raise SystemExit("search 曼特尔检验 missing mantel-plot")
+    if "alluvial" not in {row["slug"] for row in figures if "桑基图" in row["search_text"]}:
+        raise SystemExit("search 桑基图 missing alluvial")
+    for slug in (
+        "forest-with-table",
+        "km-risk-table",
+        "raincloud-paired",
+        "spatial-spot-map",
+        "ld-triangle",
+        "gwas-regional",
+        "enrichment-network",
+        "joint-sfs",
+    ):
+        if slug not in {row["slug"] for row in figures}:
+            raise SystemExit(f"unindexed data plot still missing: {slug}")
+    for slug in SKIP_UNINDEXED_SCHEMATICS:
+        if slug in {row["slug"] for row in figures}:
+            raise SystemExit(f"schematic {slug} should stay unindexed until issue #58")
     mains = [row for row in figures if not row["variant_of"]]
     children = [row for row in figures if row["variant_of"]]
     if len(mains) + len(children) != len(figures):
@@ -919,7 +1321,8 @@ def render_llms(figures: list[dict]) -> str:
         "with plotting code and synthetic sample data. An AI agent finds a figure "
         "with tools/find_figure.py or catalog.json, copies that folder, replaces "
         "data.csv without renaming the declared columns, edits the parameters at "
-        "the top of plot.R, and renders with Rscript. There are also 20 draw.io schematics with editable SVG in their own section."
+        "the top of plot.R, and renders with Rscript. There are also "
+        f"{sum(1 for row in figures if is_schematic(row))} draw.io schematics with editable SVG in their own section."
     )
     lines = [
         "# paper-viz",
@@ -954,10 +1357,12 @@ def main() -> None:
     figures = build()
     assert_catalog(figures)
     tasks = [{"id": task_id, "zh": zh, "en": en} for task_id, zh, en in TASKS]
+    taxonomy = getattr(build, "taxonomy", None) or load_taxonomy()
     payload = {
         "raw_base": RAW + "/",
         "github_base": GITHUB + "/",
         "tasks": tasks,
+        "taxonomy": taxonomy.get("vocab") or {},
         "figures": figures,
     }
     raw = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"

@@ -2,7 +2,7 @@
 that depends on some covariates (confounding). The propensity score is then
 re-estimated by logistic regression on all covariates (Newton-Raphson, numpy only)
 and turned into stabilized inverse-probability weights. Fixed seed; placeholder
-covariate names. Run: python3 make_data.py  (writes data.csv; fails if it exists)"""
+covariate names. Run: python3 make_data.py  (writes data.csv; overwrites data.csv if it already exists)"""
 import csv
 import numpy as np
 
@@ -33,7 +33,7 @@ ps = 1.0 / (1.0 + np.exp(-Z @ b))
 pbar = treated.mean()
 w = np.where(treated == 1, pbar / ps, (1.0 - pbar) / (1.0 - ps))   # stabilized ATE weights
 
-with open("data.csv", "x", newline="") as fh:
+with open("data.csv", "w", newline="") as fh:
     wr = csv.writer(fh)
     wr.writerow(["unit_id", "treated", "weight"] + cont_names + bin_names)
     for i in range(N):
