@@ -1,0 +1,26 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: UMAP with cluster hulls and labels
+title_zh: 带聚类轮廓与标签的 UMAP
+slug: umap-cluster-outline
+category: dimension-reduction
+tags:
+  - umap
+  - cluster
+  - hull
+  - single-cell
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  cell: 细胞编号（字符串）
+  cluster: 细胞群名称（字符串）
+  umap1: UMAP 第一维坐标（数值）
+  umap2: UMAP 第二维坐标（数值）
+when_to_use: 展示细胞群在 UMAP 上的范围和名称时用：点按群着色，每个群外包一层同色凸包，群名用同色直接写在图内，不另附图例。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`cluster_order`、`cluster_cols`、`hull_pad`（轮廓外扩）、`label_nudge`（标签相对质心的偏移）、`point_size`。本图为单个 2×2 面板（89 × 89 mm），导出时字号自动 +2 pt。
+lang: Python
+style: house
+cells: 2x2
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.
