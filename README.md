@@ -1,23 +1,17 @@
 # paper-viz
 
+English | [中文](README.zh.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-[![九张 house style 示例：分组散点与回归、带置信带的折线图、带原始点与 P 值的柱图、雨云图、分组密度曲线与均值、效应量森林图、带数值的发散色热图、直标环图、小多图与面板内趋势。Nine house-style examples: scatter, line, bar, raincloud, density, forest, heatmap, donut, small multiples](docs/house-style/hero.png)](https://xuzhen-li.github.io/paper-viz/house-style/)
+[![Nine house-style examples: scatter, line, bar, raincloud, density, forest, heatmap, donut, small multiples](docs/house-style/hero.png)](https://xuzhen-li.github.io/paper-viz/house-style/)
 
-<sub>新图风格示例，全库见画廊 / House-style examples for new figures; see the gallery for all figures</sub>
+<sub>House-style examples for new figures; see the gallery for all figures</sub>
 
-- [画廊 / Gallery](https://xuzhen-li.github.io/paper-viz/)
-- [快速开始 / Quick start](#快速开始--quick-start)
-- [House style 规范 / House style](https://xuzhen-li.github.io/paper-viz/house-style/)
-- [给 agent 用 / For agents](AGENTS.md)
-
-R 优先的科研绘图模板库。每种图是一个文件夹，含 `plot.R`、`data.csv`（模拟数据或公开数据）和 `meta.yaml`。
-
-1. 在画廊找到图；
-2. 复制文件夹，按列名换上自己的数据；
-3. 运行 `Rscript plot.R`，得到矢量 PDF 和 600 dpi PNG。
-
-agent 可以通过 catalog.json 和 llms.txt 查找模板。新图默认 house style；上图九张示例都由本仓库代码用模拟数据画成。
+- [Gallery](https://xuzhen-li.github.io/paper-viz/)
+- [Quick start](#quick-start)
+- [House style](https://xuzhen-li.github.io/paper-viz/house-style/)
+- [For agents](AGENTS.md)
 
 An R-first library of paper-figure templates. Each figure is one folder with `plot.R`, `data.csv` (simulated or open data) and `meta.yaml`.
 
@@ -27,15 +21,7 @@ An R-first library of paper-figure templates. Each figure is one folder with `pl
 
 Agents can look up templates through catalog.json and llms.txt. New figures default to the house style; the nine examples above were drawn from simulated data by code in this repository.
 
-## 画廊 / Gallery
-
-- 筛选：顶栏按任务筛选；一张卡片是一个主图，近重复图（`meta.yaml` 的 `variant_of`）是卡片里的切换。
-- 搜索：匹配中英文标题、标签、`when_to_use`、`customize` 和列名，例如「差异基因」会找到火山图和 MA 图。
-- 弹窗：打开卡片看大图、用途、列说明、CSV 表头和前 5 行、脚本顶部参数和画布毫米。
-- 下载：可复制 `plot.R`，或下载原始的 `plot.R`、`data.csv`、`make_data.R`。
-- 深链：地址栏 `#slug` 直接打开该图，例如 <https://xuzhen-li.github.io/paper-viz/#volcano>。
-
-<!-- English -->
+## Gallery
 
 - Filter: filter by task in the top bar. One card is one main figure; near-duplicates (`variant_of` in `meta.yaml`) are toggles on that card.
 - Search: matches titles in both languages, tags, `when_to_use`, `customize` and column names.
@@ -43,10 +29,10 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 - Download: copy `plot.R`, or download the raw `plot.R`, `data.csv` and `make_data.R`.
 - Deep link: `#slug` opens that figure directly, for example <https://xuzhen-li.github.io/paper-viz/#volcano>.
 
-## 分类 / Categories
+## Categories
 
 <details>
-<summary>分类表与缩略图 · Categories and thumbnails</summary>
+<summary>Categories and thumbnails</summary>
 
 <!-- CATALOG:START -->
 
@@ -184,13 +170,9 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 
 </details>
 
-## 快速开始 / Quick start
-
-只要一张图：在画廊卡片里下载 `plot.R` 和 `data.csv`（另需 `styles/r/` 里的主题文件，并改 `plot.R` 顶部的 `source()` 路径）。
+## Quick start
 
 Need just one figure? Download `plot.R` and `data.csv` from its gallery card (you also need the theme files in `styles/r/`; fix the `source()` path at the top of `plot.R`).
-
-复制一个图文件夹，按该目录 `meta.yaml` 的 `data_columns` 替换 `data.csv`，再出图。
 
 Copy a figure folder, replace `data.csv` using `data_columns` in `meta.yaml`, then plot.
 
@@ -199,13 +181,13 @@ git clone https://github.com/Xuzhen-Li/paper-viz.git
 cd paper-viz
 cp -R figures/differential-expression/volcano ./volcano
 cd volcano
-# 按 data_columns 编辑 data.csv
+# edit data.csv to match data_columns in meta.yaml
 Rscript plot.R
 ```
 
-新图用 house style（`theme_house()` / `pv_save_house()`，见 [House style](#house-style)），旧图保留 `theme_viz()` / `pv_save()`；两者都写出 PDF、600 dpi PNG 和 1200 px 宽的 `preview.png`。`layout` 拼图同样是 R 图：一份 `plot.R` 读 `data.csv`，用 `patchwork` 等拼成多面板。
+New figures use the house style (`theme_house()` / `pv_save_house()`, see [House style](#house-style)); older figures keep `theme_viz()` / `pv_save()`. Both write a PDF, a 600 dpi PNG and a 1200 px wide `preview.png`. `layout` composites are R figures too: one `plot.R` reads `data.csv` and combines panels with `patchwork` or similar.
 
-CRAN：
+CRAN:
 
 ```r
 install.packages(c(
@@ -215,38 +197,34 @@ install.packages(c(
 ))
 ```
 
-Bioconductor：
+Bioconductor:
 
 ```r
 if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
 BiocManager::install(c("ComplexHeatmap", "ggplotify", "ggtree"))
 ```
 
-图库里的图都用 R 出图。可选的 Python 部分需要 `matplotlib`：Python 镜像主题 `styles/python/house.py`，以及 `line-basic`、`volcano` 两个文件夹里附带的 `plot.py` 变体（变体脚本另需 `numpy`）。不要把本机绝对路径写进仓库。
+All figures in the gallery are drawn with R. The optional Python parts need `matplotlib`: the Python mirror theme `styles/python/house.py`, and the `plot.py` variants included in the `line-basic` and `volcano` folders (the variant scripts also need `numpy`). Do not commit absolute local paths to the repository.
 
 ## House style
-
-新图默认用 house style（紧凑、字多、留白少）：新图用 `theme_house()` / `pv_save_house()`，旧图保留 `theme_viz()`；规范页见 <https://xuzhen-li.github.io/paper-viz/house-style/>，完整规则以 [styles/style-contract.md](styles/style-contract.md) 为准，九张参考图在 `figures/*/house-*/`。
 
 New figures default to the house style (compact, text-dense, little white space): use `theme_house()` / `pv_save_house()` for new figures, while existing figures keep `theme_viz()`. The style page is <https://xuzhen-li.github.io/paper-viz/house-style/>; the full rules are in [styles/style-contract.md](styles/style-contract.md). The nine reference figures live in `figures/*/house-*/`.
 
 ```r
 # figures/<category>/<slug>/plot.R
-source("../../../styles/r/theme_house.R")   # 会顺带加载 theme_viz.R
+source("../../../styles/r/theme_house.R")   # also loads theme_viz.R
 library(ggplot2)
 df <- data.frame(x = rep(1:10, 3),
                  y = c(1:10, 0.8 * (1:10) + 1, 0.5 * (1:10) + 2),
-                 group = rep(c("a", "b", "c"), each = 10))   # 真实数据用 utils::read.csv("data.csv")
+                 group = rep(c("a", "b", "c"), each = 10))   # for real data use utils::read.csv("data.csv")
 p <- ggplot(df, aes(x, y, colour = group)) +
   geom_line(linewidth = pv_house_lw("main")) +
   scale_colour_manual(values = unname(pv_palette("house", 3))) +
-  theme_house()                               # 7/8 pt；非用图例不可时 theme_house(legend = "inside")
-pv_save_house(p, "figure", cells = "2x1")    # 89 × 43 mm；只有单个 2×2 面板自动 +2 pt；会覆盖同目录的 preview.png
+  theme_house()                               # 7/8 pt; use theme_house(legend = "inside") only if a legend is unavoidable
+pv_save_house(p, "figure", cells = "2x1")    # 89 x 43 mm; a single 2x2 panel gets +2 pt automatically; overwrites preview.png in the same folder
 ```
 
-## 给 agent 用 / For agents
-
-用法在 [AGENTS.md](AGENTS.md)。用下面的命令检索，或读 [catalog.json](catalog.json)（`tools/build_catalog.py` 生成，不要手改）。给大模型的纯文本索引是 [docs/llms.txt](docs/llms.txt)。技能说明仍见 [skills/paper-viz-gallery/SKILL.md](skills/paper-viz-gallery/SKILL.md)。
+## For agents
 
 How an AI agent should use this library is in [AGENTS.md](AGENTS.md). Search with the commands below, or read [catalog.json](catalog.json) (generated by `tools/build_catalog.py`; do not edit it by hand). The plain-text index is [docs/llms.txt](docs/llms.txt). The skill note is [skills/paper-viz-gallery/SKILL.md](skills/paper-viz-gallery/SKILL.md).
 
@@ -258,31 +236,31 @@ python3 tools/find_figure.py --column pvalue
 python3 tools/find_figure.py --slug volcano --json
 ```
 
-## 目录 / Layout
+## Layout
 
-| 路径 | 内容 |
+| Path | Contents |
 |------|------|
-| `figures/<category>/<slug>/` | `make_data.R`、`data.csv`、`plot.R`、`preview.png`、`meta.yaml` |
-| `figures/schematic/<slug>/` | `template.drawio`、`figure.svg`、`preview.png`、`meta.yaml` |
-| `styles/` | 主题与导出：新图用 house style（`theme_house()`），旧图保留 `theme_viz()`，见 [styles/style-contract.md](styles/style-contract.md) |
-| `catalog.json` | 全库索引 |
-| `AGENTS.md` | AI agent 怎么检索、换数据、出图 |
-| `docs/llms.txt` | 给大模型的一行一条主图索引 |
-| `docs/` | GitHub Pages 画廊（`main` 分支 `/docs`） |
-| `extras/web/` | 静态嵌图与 Plotly 草稿 |
-| `skills/paper-viz-gallery/` | agent 取图说明 |
-| `tools/` | 目录生成与质量门 |
+| `figures/<category>/<slug>/` | `make_data.R`, `data.csv`, `plot.R`, `preview.png`, `meta.yaml` |
+| `figures/schematic/<slug>/` | `template.drawio`, `figure.svg`, `preview.png`, `meta.yaml` |
+| `styles/` | Themes and export: new figures use the house style (`theme_house()`), older figures keep `theme_viz()`, see [styles/style-contract.md](styles/style-contract.md) |
+| `catalog.json` | Index of the whole library |
+| `AGENTS.md` | How an AI agent finds a figure, swaps data and plots |
+| `docs/llms.txt` | One line per main figure, for language models |
+| `docs/` | GitHub Pages gallery (`main` branch, `/docs`) |
+| `extras/web/` | Static embeds and Plotly drafts |
+| `skills/paper-viz-gallery/` | Notes on how an agent picks figures |
+| `tools/` | Catalogue builder and quality checks |
 
-## 贡献 / Contributing
+## Contributing
 
-1. 新建 `figures/<category>/<slug>/`。`category` 只能是：`distribution`、`comparison`、`correlation`、`composition`、`heatmap`、`dimension-reduction`、`differential-expression`、`enrichment`、`population-genetics`、`genome`、`phylogeny`、`network`、`microbiome-ecology`、`clinical`、`layout`、`schematic`。
-2. `make_data.R` 固定随机种子，写出小于 200KB 的 `data.csv`。`plot.R` 只读数据；新图用 house style（`theme_house()` / `pv_save_house()`，见 [House style](#house-style)），旧图保留 `theme_viz()` / `pv_save()`。`layout` 也走这一套，多面板写在同一份 `plot.R` 里。
-3. `meta.yaml` 必填：`title`、`title_zh`、`slug`、`category`、`tags`（英文）、`packages`、`data_columns`、`when_to_use`、`customize`、`lang`（`R`、`Python` 或 `drawio`）。`title_zh`、`when_to_use`、`customize` 不能为空。
-4. 质量门：`bash tools/check_figure.sh figures/<category>/<slug>` 必须通过，然后 `python3 tools/build_catalog.py`。
+1. Create `figures/<category>/<slug>/`. `category` must be one of: `distribution`, `comparison`, `correlation`, `composition`, `heatmap`, `dimension-reduction`, `differential-expression`, `enrichment`, `population-genetics`, `genome`, `phylogeny`, `network`, `microbiome-ecology`, `clinical`, `layout`, `schematic`.
+2. `make_data.R` sets a fixed random seed and writes a `data.csv` smaller than 200KB. `plot.R` only reads data; new figures use the house style (`theme_house()` / `pv_save_house()`, see [House style](#house-style)), older figures keep `theme_viz()` / `pv_save()`. `layout` follows the same pattern, with all panels in one `plot.R`.
+3. Required `meta.yaml` fields: `title`, `title_zh`, `slug`, `category`, `tags` (English), `packages`, `data_columns`, `when_to_use`, `customize`, `lang` (`R`, `Python` or `drawio`). `title_zh`, `when_to_use` and `customize` must not be empty.
+4. Quality gate: `bash tools/check_figure.sh figures/<category>/<slug>` must pass, then run `python3 tools/build_catalog.py`.
 
-每个模板文件夹包含template.drawio和figure.svg以及preview.png，这里没有数据文件或绘图脚本。tools/build_catalog.py会拒绝任何包含嵌入图片或HTML标签的figure.svg文件。现有的draw.io模板保持原样，而新的示意图由生成SVG的Python脚本制作。
+Each schematic template folder contains template.drawio, figure.svg and preview.png; there is no data file or plotting script here. tools/build_catalog.py rejects any figure.svg that contains embedded images or HTML tags. Existing draw.io templates are kept as they are, and new schematics are made by Python scripts that generate SVG.
 
-同一图型只留一版。变体写进 `plot.R` 顶部参数，并记在 `customize`。
+Keep only one version of each figure type. Put variants in the parameters at the top of `plot.R` and record them in `customize`.
 
 ## License
 
