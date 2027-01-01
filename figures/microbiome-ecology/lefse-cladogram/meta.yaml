@@ -1,0 +1,26 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Taxonomic cladogram of group-enriched taxa (house style)'
+title_zh: '差异物种分类分支图（house 风格）'
+slug: 'lefse-cladogram'
+category: 'microbiome-ecology'
+tags:
+  - 'cladogram'
+  - 'taxonomy'
+  - 'differential'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  taxon: '分类单元'
+  parent: '上级分类'
+  rank: '分类等级'
+  enriched: '富集组别'
+when_to_use: '按分类层级展示在不同组中富集的类群时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://mp.weixin.qq.com/s/psGD9-AxgcCfclGhOKR1mQ'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

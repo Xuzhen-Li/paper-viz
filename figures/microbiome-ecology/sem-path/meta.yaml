@@ -1,0 +1,26 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Structural equation model path diagram (house style)'
+title_zh: '结构方程模型路径图（house 风格）'
+slug: 'sem-path'
+category: 'microbiome-ecology'
+tags:
+  - 'sem'
+  - 'path'
+  - 'ecology'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  from: '起点'
+  to: '终点'
+  estimate: '标准化系数'
+  pvalue: 'P 值'
+when_to_use: '用有向箭头和标准化系数展示变量之间的直接路径时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x2'
+source: 'https://www.jianshu.com/p/6148367061de'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

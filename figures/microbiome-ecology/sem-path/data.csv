@@ -1,0 +1,8 @@
+from,to,estimate,pvalue
+Soil pH,Diversity,0.42,0.004
+Soil pH,Biomass,0.18,0.12
+Moisture,Diversity,-0.31,0.021
+Moisture,Biomass,0.36,0.008
+Diversity,Function,0.47,0.001
+Biomass,Function,0.29,0.015
+Soil pH,Function,0.11,0.28

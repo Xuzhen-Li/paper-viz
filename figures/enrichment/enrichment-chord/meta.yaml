@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Enrichment chord diagram of genes and terms (house style)'
+title_zh: '基因与富集条目的弦图（house 风格）'
+slug: 'enrichment-chord'
+category: 'enrichment'
+tags:
+  - 'chord'
+  - 'enrichment'
+  - 'gene'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  gene: '基因'
+  term: '富集条目'
+  log2fc: 'log2 fold change'
+when_to_use: '把差异基因与所属富集条目用弦连接，并用颜色区分基因变化方向时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://www.r2omics.cn/docs/gallery/omicsChart/enrichChord/index.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

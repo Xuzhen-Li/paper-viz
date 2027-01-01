@@ -1,0 +1,26 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Time-course trend lines aligned with cluster heatmaps (house style)'
+title_zh: '时序表达趋势与聚类热图（house 风格）'
+slug: 'trend-heatmap'
+category: 'differential-expression'
+tags:
+  - 'trend'
+  - 'heatmap'
+  - 'time-course'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  gene: '基因'
+  cluster: '趋势簇'
+  time: '时间'
+  expression: '表达量'
+when_to_use: '每个趋势簇的折线与对应基因热图左右对齐时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x2'
+source: 'https://www.r2omics.cn/docs/gallery/omicsChart/mufzzHeatmap/mufzzHeatmap.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

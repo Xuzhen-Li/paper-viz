@@ -5029,6 +5029,74 @@
       "search_text": "ma plot\nma 图\nma-plot\n\ndifferential-expression\n差异表达\nde\n差异表达\ndifferential expression\n要同时看平均表达和倍数变化、并标出显著基因时用。\nset `lfc_cut` (default 1) and `p_cut` (default 0.01) in `plot.r` to define significant genes, and toggle `show_labels` (default `true`) with `n_label` (default 5) to draw `geom_text` labels at fixed coordinates with straight leader lines and no `ggrepel`; supply `gene`, `base_mean`, `log2fc`, and `pvalue` columns in `data.csv`.\nma-plot differential-expression fold-change 差异基因\ngene 基因编号（字符串） base_mean 平均表达量（数值，正数） log2fc log2 倍数变化（数值） pvalue 原始 p 值（数值，0 到 1）"
     },
     {
+      "title": "Multi-group differential volcano strip plot (house style)",
+      "title_zh": "多组差异火山图（house 风格）",
+      "slug": "multi-group-volcano",
+      "category": "differential-expression",
+      "tags": [
+        "volcano",
+        "differential",
+        "multi-group",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "comparison": "比较组",
+        "gene": "基因",
+        "log2fc": "log2 fold change",
+        "pvalue": "P 值"
+      },
+      "when_to_use": "多个比较组并排，纵轴为 log2 fold change，按显著上调和下调着色时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "de",
+      "task_zh": "差异表达",
+      "task_en": "Differential expression",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/differential-expression/multi-group-volcano/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/differential-expression/multi-group-volcano/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/multi-group-volcano/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/differential-expression/multi-group-volcano/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/differential-expression/multi-group-volcano/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/multi-group-volcano/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/differential-expression/multi-group-volcano/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/differential-expression/multi-group-volcano/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/multi-group-volcano/make_data.py"
+        }
+      ],
+      "dir": "figures/differential-expression/multi-group-volcano",
+      "preview": "figures/differential-expression/multi-group-volcano/preview.png",
+      "docs_preview": "previews/multi-group-volcano.png",
+      "code": "figures/differential-expression/multi-group-volcano/plot.py",
+      "data": "figures/differential-expression/multi-group-volcano/data.csv",
+      "data_files": [
+        "figures/differential-expression/multi-group-volcano/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/multi-group-volcano/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/multi-group-volcano/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/differential-expression/multi-group-volcano",
+      "code_text": "\"\"\"Multi-group differential volcano-style strip plot (house style). Simulated data.\nEach x cluster is one comparison; y is log2 fold change.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x1\"\nfc_cut = 1.0\np_cut = 0.05\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nup_col, down_col, ns_col = pal[3], pal[0], \"#C8C8C8\"\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\ncomps = list(dict.fromkeys(d.comparison))\nrng = np.random.default_rng(7)\n\nfig, ax = house.house_figure(cells=cells)\nfor i, c in enumerate(comps):\n    sub = d[d.comparison == c]\n    x = i + rng.uniform(-0.28, 0.28, size=len(sub))\n    sig_up = (sub.log2fc >= fc_cut) & (sub.pvalue < p_cut)\n    sig_dn = (sub.log2fc <= -fc_cut) & (sub.pvalue < p_cut)\n    ns = ~(sig_up | sig_dn)\n    ax.scatter(x[ns.to_numpy()], sub.log2fc[ns], s=8, color=ns_col, linewidths=0, zorder=2)\n    ax.scatter(x[sig_up.to_numpy()], sub.log2fc[sig_up], s=10, color=up_col, linewidths=0, zorder=3)\n    ax.scatter(x[sig_dn.to_numpy()], sub.log2fc[sig_dn], s=10, color=down_col, linewidths=0, zorder=3)\n    ax.plot([i - 0.36, i + 0.36], [0, 0], color=\"#444444\", lw=0.6, zorder=1)\n\nax.axhline(fc_cut, color=\"#888888\", lw=0.5, ls=(0, (3, 2)))\nax.axhline(-fc_cut, color=\"#888888\", lw=0.5, ls=(0, (3, 2)))\nax.set_xticks(range(len(comps)))\nax.set_xticklabels(comps)\nax.set_ylabel(\"log2 fold change\")\nax.set_xlim(-0.6, len(comps) - 0.4)\nax.text(len(comps) - 0.45, fc_cut + 0.15, \"Up\", color=up_col, ha=\"right\", va=\"bottom\", fontsize=7)\nax.text(len(comps) - 0.45, -fc_cut - 0.15, \"Down\", color=down_col, ha=\"right\", va=\"top\", fontsize=7)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "multi-group differential volcano strip plot (house style)\n多组差异火山图（house 风格）\nmulti-group-volcano\n\ndifferential-expression\n差异表达\nde\n差异表达\ndifferential expression\n多个比较组并排，纵轴为 log2 fold change，按显著上调和下调着色时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nvolcano differential multi-group house-style\ncomparison 比较组 gene 基因 log2fc log2 fold change pvalue p 值"
+    },
+    {
       "title": "Four-way plot of fold changes in two contrasts",
       "title_zh": "两组对比倍数变化的四象限图",
       "slug": "quadrant-fc",
@@ -5095,6 +5163,74 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/differential-expression/quadrant-fc",
       "code_text": "\"\"\"Four-way (quadrant) plot of log2 fold changes in two contrasts with counts per quadrant; house style, 2x2.\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\n\nHERE = Path(__file__).resolve().parent\nsys.path.insert(0, str(HERE.parents[2] / \"styles\" / \"python\"))\nimport house  # noqa: E402\n\nhouse.apply_house_style()\nPAL = house.pv_palette(\"house\")\nGREY = house.pv_palette(\"house_grey\")\nLW = house.LW_PT\n\n# ---- parameters\ncut = 1.0                     # |log2FC| threshold in both contrasts\nx_label, y_label = r\"log$_2$ FC, drought vs control\", r\"log$_2$ FC, heat vs control\"\n# ----\n\ndf = pd.read_csv(HERE / \"data.csv\")\na, b = df.lfc_a.values, df.lfc_b.values\nq = {\"up-up\": (a > cut) & (b > cut), \"down-down\": (a < -cut) & (b < -cut), \"up-down\": (a > cut) & (b < -cut), \"down-up\": (a < -cut) & (b > cut)}\ncols = {\"up-up\": PAL[3], \"down-down\": PAL[0], \"up-down\": PAL[1], \"down-up\": PAL[4]}\nrest = ~np.any(np.vstack(list(q.values())), axis=0)\nr = np.corrcoef(a, b)[0, 1]\nfig, ax = house.house_figure(cells=\"2x2\")\nax.scatter(a[rest], b[rest], s=3, color=GREY[\"light\"], linewidths=0, rasterized=True)\nfor k, m in q.items():\n    ax.scatter(a[m], b[m], s=5, color=cols[k], linewidths=0)\nfor v in (-cut, cut):\n    ax.axvline(v, color=GREY[\"ref\"], lw=LW[\"ref\"], ls=(0, (2, 1.5))); ax.axhline(v, color=GREY[\"ref\"], lw=LW[\"ref\"], ls=(0, (2, 1.5)))\nlim = np.ceil(np.abs(np.r_[a, b]).max())\nax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim)\npos = {\"up-up\": (0.97, 0.97, \"right\", \"top\"), \"down-down\": (0.03, 0.03, \"left\", \"bottom\"), \"up-down\": (0.97, 0.03, \"right\", \"bottom\"), \"down-up\": (0.03, 0.97, \"left\", \"top\")}\nfor k, (x, y, ha, va) in pos.items():\n    ax.text(x, y, f\"{k}\\nn = {q[k].sum()}\", transform=ax.transAxes, ha=ha, va=va, color=cols[k], fontsize=7)\nax.text(0.5, 0.97, f\"Pearson r = {r:.2f}; simulated data\", transform=ax.transAxes, ha=\"center\", va=\"top\", fontsize=6.5, color=GREY[\"mid\"])\nax.set_xlabel(x_label); ax.set_ylabel(y_label)\nhouse.save_house(fig, HERE / \"figure\")\n",
       "search_text": "four-way plot of fold changes in two contrasts\n两组对比倍数变化的四象限图\nquadrant-fc\n\ndifferential-expression\n差异表达\nde\n差异表达\ndifferential expression\n比较两种处理（或两个物种、两个时间点）的差异表达是否一致时用：两轴各为一个对比的 log2fc，虚线为阈值，四个象限的基因分别着色并在角上写数量，框内写相关系数。\n改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`cut`（两轴共用的 |log2fc| 阈值）、轴标题、象限颜色 `cols`。\nfold-change four-way-plot rna-seq quadrant house-style\ngene 基因 id lfc_a 对比 1 的 log2 倍数变化 lfc_b 对比 2 的 log2 倍数变化"
+    },
+    {
+      "title": "Time-course trend lines aligned with cluster heatmaps (house style)",
+      "title_zh": "时序表达趋势与聚类热图（house 风格）",
+      "slug": "trend-heatmap",
+      "category": "differential-expression",
+      "tags": [
+        "trend",
+        "heatmap",
+        "time-course",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "gene": "基因",
+        "cluster": "趋势簇",
+        "time": "时间",
+        "expression": "表达量"
+      },
+      "when_to_use": "每个趋势簇的折线与对应基因热图左右对齐时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "de",
+      "task_zh": "差异表达",
+      "task_en": "Differential expression",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/differential-expression/trend-heatmap/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/differential-expression/trend-heatmap/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/trend-heatmap/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/differential-expression/trend-heatmap/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/differential-expression/trend-heatmap/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/trend-heatmap/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/differential-expression/trend-heatmap/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/differential-expression/trend-heatmap/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/trend-heatmap/make_data.py"
+        }
+      ],
+      "dir": "figures/differential-expression/trend-heatmap",
+      "preview": "figures/differential-expression/trend-heatmap/preview.png",
+      "docs_preview": "previews/trend-heatmap.png",
+      "code": "figures/differential-expression/trend-heatmap/plot.py",
+      "data": "figures/differential-expression/trend-heatmap/data.csv",
+      "data_files": [
+        "figures/differential-expression/trend-heatmap/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/trend-heatmap/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/differential-expression/trend-heatmap/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/differential-expression/trend-heatmap",
+      "code_text": "\"\"\"Time-course trend lines aligned with a clustered expression heatmap (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nclusters = list(dict.fromkeys(d.cluster))\ntimes = sorted(d.time.unique())\ncol = {c: pal[i] for i, c in enumerate(clusters)}\n\nfig, axes = house.house_figure(cells=cells, nrows=len(clusters), ncols=2,\n                               gridspec_kw={\"width_ratios\": [1.15, 1], \"hspace\": 0.18, \"wspace\": 0.08})\n\nfor i, cl in enumerate(clusters):\n    ax = axes[i, 0]\n    hx = axes[i, 1]\n    sub = d[d.cluster == cl]\n    genes = list(dict.fromkeys(sub.gene))\n    for g in genes:\n        gg = sub[sub.gene == g].sort_values(\"time\")\n        ax.plot(gg.time, gg.expression, color=col[cl], lw=0.6, alpha=0.35)\n    mean = sub.groupby(\"time\").expression.mean().reindex(times)\n    ax.plot(times, mean, color=col[cl], lw=1.6)\n    ax.set_ylabel(cl, color=col[cl], fontsize=7)\n    ax.set_xticks(times)\n    if i < len(clusters) - 1:\n        ax.set_xticklabels([])\n    else:\n        ax.set_xlabel(\"Time\")\n    mat = sub.pivot(index=\"gene\", columns=\"time\", values=\"expression\").loc[genes, times]\n    hx.imshow(mat.to_numpy(), aspect=\"auto\", cmap=house.house_cmap(\"house_div\"), vmin=-1.8, vmax=1.8)\n    hx.set_yticks([])\n    hx.set_xticks(range(len(times)))\n    if i < len(clusters) - 1:\n        hx.set_xticklabels([])\n    else:\n        hx.set_xticklabels([str(t) for t in times])\n        hx.set_xlabel(\"Time\")\n    for sp in hx.spines.values():\n        sp.set_visible(False)\n    hx.tick_params(length=0)\n\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "time-course trend lines aligned with cluster heatmaps (house style)\n时序表达趋势与聚类热图（house 风格）\ntrend-heatmap\n\ndifferential-expression\n差异表达\nde\n差异表达\ndifferential expression\n每个趋势簇的折线与对应基因热图左右对齐时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ntrend heatmap time-course house-style\ngene 基因 cluster 趋势簇 time 时间 expression 表达量"
     },
     {
       "title": "Volcano plot",
@@ -6904,6 +7040,142 @@
       "search_text": "enrichment bar\n富集柱状图\nenrichment-bar\nbar\nenrichment\n富集\nenrichment\n富集\nenrichment\n少量显著通路要按倍数或 p 值排开比较时用。\nedit `horizontal` (default `true`), `facet_ontology` (default `true`), and `bar_stat` (default \"nlp\") in `plot.r` to control layout and axis statistics; supply `term`, `ontology`, `fold`, `p`, and `count` columns in `data.csv`.\nenrichment bar gene-ontology\nterm 通路或 go 条目名（字符串） ontology 本体，bp / mf / cc（字符串） fold 富集倍数（数值） p 富集 p 值（数值，0 到 1） count 命中基因数（整数）"
     },
     {
+      "title": "Enrichment chord diagram of genes and terms (house style)",
+      "title_zh": "基因与富集条目的弦图（house 风格）",
+      "slug": "enrichment-chord",
+      "category": "enrichment",
+      "tags": [
+        "chord",
+        "enrichment",
+        "gene",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "gene": "基因",
+        "term": "富集条目",
+        "log2fc": "log2 fold change"
+      },
+      "when_to_use": "把差异基因与所属富集条目用弦连接，并用颜色区分基因变化方向时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "enrichment",
+      "task_zh": "富集",
+      "task_en": "Enrichment",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/enrichment/enrichment-chord/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/enrichment-chord/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-chord/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/enrichment/enrichment-chord/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/enrichment-chord/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-chord/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/enrichment/enrichment-chord/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/enrichment-chord/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-chord/make_data.py"
+        }
+      ],
+      "dir": "figures/enrichment/enrichment-chord",
+      "preview": "figures/enrichment/enrichment-chord/preview.png",
+      "docs_preview": "previews/enrichment-chord.png",
+      "code": "figures/enrichment/enrichment-chord/plot.py",
+      "data": "figures/enrichment/enrichment-chord/data.csv",
+      "data_files": [
+        "figures/enrichment/enrichment-chord/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-chord/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-chord/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/enrichment/enrichment-chord",
+      "code_text": "\"\"\"Enrichment chord diagram linking genes to terms (house style). Simulated data.\nGenes occupy the left arc and terms the right arc. Gene colour encodes log2 fold change.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import PathPatch\nfrom matplotlib.path import Path as MPath\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\ncmap = house.house_cmap(\"house_div\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\ngenes = list(dict.fromkeys(d.gene))\nterms = list(dict.fromkeys(d.term))\ngene_fc = d.groupby(\"gene\").log2fc.first().to_dict()\nterm_col = {t: pal[i % 6] for i, t in enumerate(terms)}\ngene_deg = d.groupby(\"gene\").size().to_dict()\nterm_deg = d.groupby(\"term\").size().to_dict()\n\ndef spans_on_arc(names, weights, start_deg, end_deg, gap_deg=2.2):\n    start = np.deg2rad(start_deg)\n    end = np.deg2rad(end_deg)\n    direction = 1 if end > start else -1\n    total_gap = np.deg2rad(gap_deg) * max(len(names) - 1, 0)\n    usable = abs(end - start) - total_gap\n    wsum = sum(weights[n] for n in names) or 1\n    spans = {}\n    a = start\n    for name in names:\n        w = usable * weights[name] / wsum\n        b = a + direction * w\n        spans[name] = (a, b) if direction > 0 else (b, a)\n        a = b + direction * np.deg2rad(gap_deg)\n    return spans\n\n# left arc from 110 deg to 250 deg; right arc from 70 deg to -70 deg\ngene_span = spans_on_arc(genes, gene_deg, 112, 248)\nterm_span = spans_on_arc(terms, term_deg, 68, -68)\n\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\n\ndef arc(span, radius, color, lw=8):\n    ts = np.linspace(span[0], span[1], 40)\n    ax.plot(radius * np.cos(ts), radius * np.sin(ts), color=color, lw=lw, solid_capstyle=\"butt\", zorder=3)\n\nfc_vals = np.array([gene_fc[g] for g in genes], dtype=float)\nvmax = max(1.0, float(np.max(np.abs(fc_vals))))\nfor g in genes:\n    arc(gene_span[g], 1.0, cmap((gene_fc[g] + vmax) / (2 * vmax)), lw=8)\nfor t in terms:\n    arc(term_span[t], 1.0, term_col[t], lw=8)\n\ndef pt(a, rad):\n    return np.array([rad * np.cos(a), rad * np.sin(a)])\n\ngene_cursor = {g: min(gene_span[g]) for g in genes}\nterm_cursor = {t: min(term_span[t]) for t in terms}\n\nfor r in d.sort_values([\"term\", \"gene\"]).itertuples(index=False):\n    gw = abs(gene_span[r.gene][1] - gene_span[r.gene][0]) / gene_deg[r.gene]\n    tw = abs(term_span[r.term][1] - term_span[r.term][0]) / term_deg[r.term]\n    g0 = gene_cursor[r.gene]\n    g1 = g0 + gw\n    t0 = term_cursor[r.term]\n    t1 = t0 + tw\n    gene_cursor[r.gene] = g1\n    term_cursor[r.term] = t1\n    p0, p1 = pt(g0, 0.94), pt(g1, 0.94)\n    q1, q0 = pt(t0, 0.94), pt(t1, 0.94)\n    c_left = pt((g0 + g1) / 2, 0.18)\n    c_right = pt((t0 + t1) / 2, 0.18)\n    verts = [p0, c_left, c_right, q0, q1, c_right, c_left, p1, p0]\n    codes = [\n        MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4,\n        MPath.LINETO,\n        MPath.CURVE4, MPath.CURVE4, MPath.CURVE4,\n        MPath.CLOSEPOLY,\n    ]\n    ax.add_patch(PathPatch(MPath(verts, codes), facecolor=term_col[r.term], edgecolor=\"none\", alpha=0.32, zorder=1))\n\ndef label(span, text, color, radius=1.16):\n    a = (span[0] + span[1]) / 2\n    x, y = radius * np.cos(a), radius * np.sin(a)\n    deg = np.rad2deg(a) % 360\n    left_side = 90 < deg < 270\n    rot = deg + 180 if left_side else deg\n    ha = \"right\" if left_side else \"left\"\n    ax.text(x, y, text, rotation=rot, rotation_mode=\"anchor\", ha=ha, va=\"center\", fontsize=6.2, color=color)\n\nfor g in genes:\n    label(gene_span[g], g, \"#333333\")\nfor t in terms:\n    label(term_span[t], t, term_col[t])\n\nax.set_xlim(-1.7, 1.7)\nax.set_ylim(-1.45, 1.45)\nax.set_axis_off()\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "enrichment chord diagram of genes and terms (house style)\n基因与富集条目的弦图（house 风格）\nenrichment-chord\n\nenrichment\n富集\nenrichment\n富集\nenrichment\n把差异基因与所属富集条目用弦连接，并用颜色区分基因变化方向时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nchord enrichment gene house-style\ngene 基因 term 富集条目 log2fc log2 fold change"
+    },
+    {
+      "title": "Circular enrichment plot with category and direction rings (house style)",
+      "title_zh": "多层富集圈图（house 风格）",
+      "slug": "enrichment-circle",
+      "category": "enrichment",
+      "tags": [
+        "circular",
+        "enrichment",
+        "ontology",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "term": "条目",
+        "ontology": "分类",
+        "background": "背景基因数",
+        "up": "上调数",
+        "down": "下调数"
+      },
+      "when_to_use": "把通路分类、背景基因数和上下调比例放在同心环上时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "enrichment",
+      "task_zh": "富集",
+      "task_en": "Enrichment",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/enrichment/enrichment-circle/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/enrichment-circle/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-circle/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/enrichment/enrichment-circle/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/enrichment-circle/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-circle/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/enrichment/enrichment-circle/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/enrichment-circle/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-circle/make_data.py"
+        }
+      ],
+      "dir": "figures/enrichment/enrichment-circle",
+      "preview": "figures/enrichment/enrichment-circle/preview.png",
+      "docs_preview": "previews/enrichment-circle.png",
+      "code": "figures/enrichment/enrichment-circle/plot.py",
+      "data": "figures/enrichment/enrichment-circle/data.csv",
+      "data_files": [
+        "figures/enrichment/enrichment-circle/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-circle/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/enrichment-circle/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/enrichment/enrichment-circle",
+      "code_text": "\"\"\"Circular enrichment plot with category, significance and up/down rings (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import Patch, Wedge\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nonto_col = {\"BP\": pal[0], \"MF\": pal[1], \"CC\": pal[2]}\nup_col, down_col = pal[3], pal[0]\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nn = len(d)\ngap = 2.0\nwidth = (360 - gap * n) / n\n\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\n\nfor i, r in enumerate(d.itertuples(index=False)):\n    a0 = 90 - i * (width + gap)\n    a1 = a0 - width\n    ax.add_patch(Wedge((0, 0), 1.00, a1, a0, width=0.16, facecolor=onto_col[r.ontology], edgecolor=\"white\", lw=0.4))\n    frac = r.background / d.background.max()\n    ax.add_patch(Wedge((0, 0), 0.82, a1, a0, width=0.16 * frac + 0.02, facecolor=\"#D0D0D0\", edgecolor=\"white\", lw=0.3))\n    total = r.up + r.down\n    up_frac = r.up / total if total else 0\n    ax.add_patch(Wedge((0, 0), 0.62, a1, a0, width=0.14, facecolor=down_col, edgecolor=\"white\", lw=0.3, alpha=0.35))\n    amid = a0 - width * up_frac\n    ax.add_patch(Wedge((0, 0), 0.62, amid, a0, width=0.14, facecolor=up_col, edgecolor=\"none\"))\n    amid_lab = (a0 + a1) / 2\n    ang = np.deg2rad(amid_lab)\n    x, y = 1.08 * np.cos(ang), 1.08 * np.sin(ang)\n    deg = amid_lab % 360\n    left = 90 < deg < 270\n    rot = deg + 180 if left else deg\n    ha = \"right\" if left else \"left\"\n    ax.text(x, y, r.term, rotation=rot, rotation_mode=\"anchor\", ha=ha, va=\"center\", fontsize=6.5)\n\nax.text(0, 0.06, \"Outer: ontology\", ha=\"center\", va=\"center\", fontsize=5.5, color=\"#333333\")\nax.text(0, -0.08, \"Middle: background\", ha=\"center\", va=\"center\", fontsize=5.5, color=\"#555555\")\nax.text(0, -0.22, \"Inner: up / down\", ha=\"center\", va=\"center\", fontsize=5.5, color=\"#555555\")\n\nhandles = [\n    Patch(facecolor=onto_col[\"BP\"], label=\"BP\"),\n    Patch(facecolor=onto_col[\"MF\"], label=\"MF\"),\n    Patch(facecolor=onto_col[\"CC\"], label=\"CC\"),\n    Patch(facecolor=up_col, label=\"Up\"),\n    Patch(facecolor=down_col, alpha=0.35, label=\"Down\"),\n]\nax.legend(handles=handles, loc=\"lower center\", bbox_to_anchor=(0.5, -0.02), ncol=5,\n          frameon=False, fontsize=5.5, handlelength=0.9, columnspacing=0.7)\nax.set_xlim(-1.55, 1.55)\nax.set_ylim(-1.85, 1.50)\nax.set_axis_off()\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "circular enrichment plot with category and direction rings (house style)\n多层富集圈图（house 风格）\nenrichment-circle\n\nenrichment\n富集\nenrichment\n富集\nenrichment\n把通路分类、背景基因数和上下调比例放在同心环上时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ncircular enrichment ontology house-style\nterm 条目 ontology 分类 background 背景基因数 up 上调数 down 下调数"
+    },
+    {
       "title": "Enrichment dot plot",
       "title_zh": "富集气泡图",
       "slug": "enrichment-dot",
@@ -7090,6 +7362,75 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/enrichment/gsea",
       "code_text": "# GSEA running-score curves with an optional ranked-list bar (house style). Each set is named in\n# its colour at its peak score, with the peak ES written beside it. Panels joined with patchwork.\n# Reads data.csv only. Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\nlibrary(patchwork)\n\nsets_keep <- c(\"Interferon response\", \"Oxidative phosphorylation\")\nshow_ranked_bar <- TRUE\nfootnote <- \"Simulated data for illustration; not biological results\"\n\ndf <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\ndf <- df[df$set %in% sets_keep, , drop = FALSE]\ndf$set <- factor(df$set, levels = sets_keep)\nhp <- pv_palette(\"house\"); grey <- pv_palette(\"house_grey\")\npal <- stats::setNames(unname(hp[c(\"blue\", \"red\", \"green\", \"purple\", \"magenta\", \"brown\")][seq_along(sets_keep)]),\n                       sets_keep)\n\n# peak (largest |ES|) per set, labelled in the set colour\npeaks <- do.call(rbind, lapply(split(df, df$set), function(d) d[which.max(abs(d$es)), , drop = FALSE]))\npeaks$lab <- sprintf(\"%s\\nES %.2f\", peaks$set, peaks$es)\npeaks$vj <- ifelse(peaks$es >= 0, -0.25, 1.25)\npeaks$hj <- ifelse(peaks$rank > max(df$rank) / 2, 1, 0)\n\ncurve <- ggplot(df, aes(rank, es, colour = set)) +\n  geom_hline(yintercept = 0, linewidth = pv_house_lw(\"ref\"), colour = grey[[\"ref\"]]) +\n  geom_line(linewidth = pv_house_lw(\"main\")) +\n  geom_text(data = peaks, aes(label = lab, vjust = vj, hjust = hj), size = pv_pt2size(7),\n            lineheight = 0.9, family = house_family(), show.legend = FALSE) +\n  scale_colour_manual(values = pal, guide = \"none\") +\n  scale_y_continuous(expand = expansion(mult = 0.3)) +\n  labs(x = NULL, y = \"Enrichment score\") +\n  theme_house() +\n  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())\n\nhits <- df[df$hit == 1, , drop = FALSE]\nhits$y <- as.numeric(hits$set)\nrug <- ggplot(hits, aes(colour = set)) +\n  geom_segment(aes(x = rank, xend = rank, y = y - 0.32, yend = y + 0.32), linewidth = 0.25) +\n  scale_colour_manual(values = pal, guide = \"none\") +\n  scale_y_continuous(breaks = NULL, limits = c(0.4, length(sets_keep) + 0.6)) +\n  labs(x = NULL, y = \"Hits\") +\n  theme_house() +\n  theme(axis.text.x = element_blank(), axis.ticks.x = element_blank())\n\nmet <- df[df$set == sets_keep[[1]], , drop = FALSE]\nlim <- max(abs(met$metric))\nbar <- ggplot(met, aes(rank, metric, fill = metric)) +\n  geom_col(width = 1, colour = NA) +\n  scale_fill_gradientn(colours = pv_palette(\"house_div\"), limits = c(-lim, lim), guide = \"none\") +\n  labs(x = \"Rank in ordered gene list\", y = \"Rank metric\") +\n  theme_house()\n\nif (isTRUE(show_ranked_bar) && length(sets_keep) > 1) {\n  p <- curve / rug / bar + plot_layout(heights = c(1.4, 0.35, 0.55))\n} else if (isTRUE(show_ranked_bar)) {\n  p <- curve / bar + plot_layout(heights = c(1.4, 0.5))\n} else {\n  p <- curve\n}\np <- p + plot_annotation(\n  caption = footnote,\n  theme = theme(text = element_text(family = house_family()),\n                plot.caption = element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]], lineheight = 0.9,\n                                            margin = margin(t = 0.8, unit = \"mm\")),\n                plot.caption.position = \"plot\"))\n\npv_save_house(p, \"figure\", cells = \"2x2\")\nmessage(\"wrote preview.png\")\n",
       "search_text": "gsea running score\ngsea 富集图\ngsea\n\nenrichment\n富集\nenrichment\n富集\nenrichment\n要看一个基因集在排序列表的哪一头富集时用。\nmodify `sets_keep` (default c(\"interferon response\", \"oxidative phosphorylation\")) to select sets and toggle `show_ranked_bar` (default `true`) in `plot.r`; fill `set`, `rank`, `es`, `hit`, and `metric` columns in `data.csv`.\ngsea enrichment rank\nset 基因集名称（字符串） rank 排序名次，1 为最高（整数） es 走到该名次的 running enrichment score（数值） hit 该名次是否命中基因集，1 或 0（整数） metric 排序统计量，两套基因集相同（数值）"
+    },
+    {
+      "title": "Gene-pathway Sankey beside enrichment bubbles (house style)",
+      "title_zh": "基因—通路桑基图加富集气泡（house 风格）",
+      "slug": "sankey-bubble",
+      "category": "enrichment",
+      "tags": [
+        "sankey",
+        "bubble",
+        "enrichment",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "gene": "基因",
+        "term": "通路",
+        "ratio": "基因比例",
+        "pvalue": "P 值",
+        "count": "基因数"
+      },
+      "when_to_use": "左侧显示基因归属通路，右侧用气泡显示基因比例和显著性时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "enrichment",
+      "task_zh": "富集",
+      "task_en": "Enrichment",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/enrichment/sankey-bubble/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/sankey-bubble/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/sankey-bubble/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/enrichment/sankey-bubble/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/sankey-bubble/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/sankey-bubble/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/enrichment/sankey-bubble/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/enrichment/sankey-bubble/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/sankey-bubble/make_data.py"
+        }
+      ],
+      "dir": "figures/enrichment/sankey-bubble",
+      "preview": "figures/enrichment/sankey-bubble/preview.png",
+      "docs_preview": "previews/sankey-bubble.png",
+      "code": "figures/enrichment/sankey-bubble/plot.py",
+      "data": "figures/enrichment/sankey-bubble/data.csv",
+      "data_files": [
+        "figures/enrichment/sankey-bubble/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/sankey-bubble/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/enrichment/sankey-bubble/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/enrichment/sankey-bubble",
+      "code_text": "\"\"\"Gene-pathway Sankey beside an enrichment bubble plot (house style). Simulated data.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import PathPatch, Rectangle\nfrom matplotlib.path import Path as MPath\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nterms = list(dict.fromkeys(d.term))\ngenes = list(dict.fromkeys(d.gene))\nterm_col = {t: pal[i % 6] for i, t in enumerate(terms)}\nsummary = d.drop_duplicates(\"term\").set_index(\"term\").loc[terms]\n\nfig, axes = house.house_figure(cells=cells, nrows=1, ncols=2, gridspec_kw={\"width_ratios\": [1.35, 1]})\nax, bx = axes\n\n\ndef stack(names, weights, gap=0.18):\n    total = sum(weights[n] for n in names) + gap * (len(names) - 1)\n    y = total\n    spans = {}\n    for n in names:\n        h = weights[n]\n        spans[n] = (y - h, y)\n        y = y - h - gap\n    return spans, total\n\ngene_w = d.groupby(\"gene\").size().to_dict()\nterm_w = d.groupby(\"term\").size().to_dict()\ngene_span, gtotal = stack(genes, gene_w)\nterm_span, ttotal = stack(terms, term_w)\ntop = max(gtotal, ttotal)\n\ngene_cursor = {g: gene_span[g][1] for g in genes}\nterm_cursor = {t: term_span[t][1] for t in terms}\n\nfor g in genes:\n    y0, y1 = gene_span[g]\n    ax.add_patch(Rectangle((0.0, y0), 0.08, y1 - y0, facecolor=\"#D9D9D9\", edgecolor=\"none\"))\n    ax.text(-0.03, (y0 + y1) / 2, g, ha=\"right\", va=\"center\", fontsize=6)\nfor t in terms:\n    y0, y1 = term_span[t]\n    ax.add_patch(Rectangle((1.0, y0), 0.08, y1 - y0, facecolor=term_col[t], edgecolor=\"none\"))\n    ax.text(1.12, (y0 + y1) / 2, t, ha=\"left\", va=\"center\", fontsize=6.5, color=term_col[t])\n\nfor r in d.itertuples(index=False):\n    g1 = gene_cursor[r.gene]\n    g0 = g1 - 1\n    gene_cursor[r.gene] = g0\n    t1 = term_cursor[r.term]\n    t0 = t1 - 1\n    term_cursor[r.term] = t0\n    verts = [\n        (0.08, g1), (0.45, g1), (0.63, t1), (1.00, t1),\n        (1.00, t0), (0.63, t0), (0.45, g0), (0.08, g0),\n        (0.08, g1),\n    ]\n    codes = [\n        MPath.MOVETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4,\n        MPath.LINETO, MPath.CURVE4, MPath.CURVE4, MPath.CURVE4,\n        MPath.CLOSEPOLY,\n    ]\n    ax.add_patch(PathPatch(MPath(verts, codes), facecolor=term_col[r.term], edgecolor=\"none\", alpha=0.35))\n\nax.set_xlim(-0.28, 1.55)\nax.set_ylim(-0.3, top + 0.3)\nax.set_axis_off()\n\nys = np.arange(len(terms))[::-1]\nsizes = 40 + 28 * summary[\"count\"].to_numpy()\nbx.scatter(summary[\"ratio\"], ys, s=sizes, c=-np.log10(summary[\"pvalue\"]),\n           cmap=house.house_cmap(\"house_warm\"), edgecolors=\"#333333\", linewidths=0.3, zorder=3)\nbx.set_yticks(ys)\nbx.set_yticklabels(terms)\nbx.set_xlabel(\"Gene ratio\")\nbx.set_xlim(0, float(summary[\"ratio\"].max()) * 1.55)\nbx.set_ylim(-0.7, len(terms) - 0.3)\n# Count sits clear of the bubble, to its right.\nfor y, term in zip(ys, terms):\n    bx.annotate(\n        str(int(summary.loc[term, \"count\"])),\n        xy=(float(summary.loc[term, \"ratio\"]), y),\n        xytext=(14, 0),\n        textcoords=\"offset points\",\n        va=\"center\",\n        ha=\"left\",\n        fontsize=6,\n        color=\"#333333\",\n    )\nbx.text(0.98, 0.02, \"Number: gene count\", transform=bx.transAxes, ha=\"right\", va=\"bottom\", fontsize=6, color=\"#555555\")\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "gene-pathway sankey beside enrichment bubbles (house style)\n基因—通路桑基图加富集气泡（house 风格）\nsankey-bubble\n\nenrichment\n富集\nenrichment\n富集\nenrichment\n左侧显示基因归属通路，右侧用气泡显示基因比例和显著性时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nsankey bubble enrichment house-style\ngene 基因 term 通路 ratio 基因比例 pvalue p 值 count 基因数"
     },
     {
       "title": "BUSCO stacked bar",
@@ -10487,6 +10828,74 @@
       "search_text": "specification curve (multiverse analysis)\n设定曲线（多元宇宙分析）\nspecification-curve\n\nlayout\n拼图\nlayout\n拼图\nlayout\n展示结论对分析选择是否稳健时用：a 把所有设定的估计值和 95% ci 按大小排序，红线是中位数；b 的点阵标出每个设定用了哪些选择，ci 不含 0 的设定为蓝色。\n改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`choice_cols`（选择维度及其顺序）；选择多时把 cells 升到 4x2。\nspecification-curve robustness multiverse effect-size house-style\noutcome 结局变量选择 covariates 协变量选择 sample 样本选择 model 模型选择 estimate 效应估计（数值） se 标准误（数值）"
     },
     {
+      "title": "Taxonomic cladogram of group-enriched taxa (house style)",
+      "title_zh": "差异物种分类分支图（house 风格）",
+      "slug": "lefse-cladogram",
+      "category": "microbiome-ecology",
+      "tags": [
+        "cladogram",
+        "taxonomy",
+        "differential",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "taxon": "分类单元",
+        "parent": "上级分类",
+        "rank": "分类等级",
+        "enriched": "富集组别"
+      },
+      "when_to_use": "按分类层级展示在不同组中富集的类群时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "microbiome",
+      "task_zh": "微生物/生态",
+      "task_en": "Microbiome & ecology",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/microbiome-ecology/lefse-cladogram/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/lefse-cladogram/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/lefse-cladogram/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/microbiome-ecology/lefse-cladogram/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/lefse-cladogram/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/lefse-cladogram/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/microbiome-ecology/lefse-cladogram/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/lefse-cladogram/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/lefse-cladogram/make_data.py"
+        }
+      ],
+      "dir": "figures/microbiome-ecology/lefse-cladogram",
+      "preview": "figures/microbiome-ecology/lefse-cladogram/preview.png",
+      "docs_preview": "previews/lefse-cladogram.png",
+      "code": "figures/microbiome-ecology/lefse-cladogram/plot.py",
+      "data": "figures/microbiome-ecology/lefse-cladogram/data.csv",
+      "data_files": [
+        "figures/microbiome-ecology/lefse-cladogram/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/lefse-cladogram/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/lefse-cladogram/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/microbiome-ecology/lefse-cladogram",
+      "code_text": "\"\"\"LEfSe-style taxonomic cladogram coloured by enriched group (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import Patch\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\ngroup_col = {\"A\": pal[0], \"B\": pal[3], \"\": \"#BDBDBD\"}\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"), keep_default_na=False)\nchildren = {t: d.loc[d.parent == t, \"taxon\"].tolist() for t in d.taxon}\nroot = d.loc[d.parent == \"\", \"taxon\"].iloc[0]\ninfo = d.set_index(\"taxon\")\n\nleaves = []\n\ndef collect(n):\n    if not children[n]:\n        leaves.append(n)\n        return\n    for c in children[n]:\n        collect(c)\n\ncollect(root)\n# angles: leave a gap at the top for the legend\ngap = np.deg2rad(50)\nspan = 2 * np.pi - gap\nangles = {}\nfor i, leaf in enumerate(leaves):\n    angles[leaf] = np.pi / 2 + gap / 2 + (i + 0.5) * span / len(leaves)\n\nradius = {\"kingdom\": 0.0, \"phylum\": 0.28, \"class\": 0.52, \"order\": 0.76, \"genus\": 1.00}\n\ndef set_angle(n):\n    if n in angles:\n        return angles[n]\n    vals = [set_angle(c) for c in children[n]]\n    angles[n] = float(np.mean(vals))\n    return angles[n]\n\nset_angle(root)\n\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\n\ndef xy(n):\n    r = radius[info.loc[n, \"rank\"]]\n    a = angles[n]\n    return r * np.cos(a), r * np.sin(a)\n\nfor n in d.taxon:\n    if n == root:\n        continue\n    p = info.loc[n, \"parent\"]\n    x0, y0 = xy(p)\n    x1, y1 = xy(n)\n    # radial then arc-like: draw parent radius to child angle, then radial out\n    rp = radius[info.loc[p, \"rank\"]]\n    rc = radius[info.loc[n, \"rank\"]]\n    ap, ac = angles[p], angles[n]\n    # arc at parent radius from parent angle to child angle\n    if abs(ac - ap) > 1e-6:\n        ts = np.linspace(ap, ac, 24)\n        ax.plot(rp * np.cos(ts), rp * np.sin(ts), color=\"#888888\", lw=0.6, zorder=1)\n    ax.plot([rp * np.cos(ac), rc * np.cos(ac)], [rp * np.sin(ac), rc * np.sin(ac)],\n            color=\"#888888\", lw=0.6, zorder=1)\n\nfor n in d.taxon:\n    x, y = xy(n)\n    g = info.loc[n, \"enriched\"]\n    size = 28 if g else 12\n    ax.scatter([x], [y], s=size, color=group_col[g], edgecolors=\"#333333\", linewidths=0.3, zorder=3)\n    if info.loc[n, \"rank\"] == \"genus\":\n        a = angles[n]\n        deg = np.rad2deg(a) % 360\n        left = 90 < deg < 270\n        rot = deg + 180 if left else deg\n        ha = \"right\" if left else \"left\"\n        ax.text(1.08 * np.cos(a), 1.08 * np.sin(a), n, rotation=rot, rotation_mode=\"anchor\",\n                ha=ha, va=\"center\", fontsize=6)\n\nax.scatter([0], [0], s=16, color=\"#BDBDBD\", edgecolors=\"#333333\", linewidths=0.3, zorder=3)\nhandles = [\n    Patch(facecolor=group_col[\"A\"], edgecolor=\"#333333\", label=\"Enriched in A\"),\n    Patch(facecolor=group_col[\"B\"], edgecolor=\"#333333\", label=\"Enriched in B\"),\n    Patch(facecolor=group_col[\"\"], edgecolor=\"#333333\", label=\"Not differential\"),\n]\nax.legend(handles=handles, loc=\"upper center\", bbox_to_anchor=(0.5, 1.02), frameon=False,\n          fontsize=6, ncol=1, handlelength=0.9)\nax.set_xlim(-1.55, 1.55)\nax.set_ylim(-1.45, 1.70)\nax.set_axis_off()\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "taxonomic cladogram of group-enriched taxa (house style)\n差异物种分类分支图（house 风格）\nlefse-cladogram\n\nmicrobiome-ecology\n微生物与生态\nmicrobiome\n微生物/生态\nmicrobiome & ecology\n按分类层级展示在不同组中富集的类群时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ncladogram taxonomy differential house-style\ntaxon 分类单元 parent 上级分类 rank 分类等级 enriched 富集组别"
+    },
+    {
       "title": "Mantel test plot",
       "title_zh": "Mantel 检验图",
       "slug": "mantel-plot",
@@ -10574,6 +10983,140 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/microbiome-ecology/mantel-plot",
       "code_text": "# Environment correlation triangle with Mantel links to omics distances (house style).\n# Heatmap and links on house_div; omics names written at the link ends.\n# Reads data.csv only. Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\n\n# 可调参数 -----------------------------------------------------------------\np_cut <- 0.05\nshow_env_heatmap <- TRUE\nshow_links <- TRUE\nlink_p_only <- TRUE\n\ndf <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\nenv <- df[is.na(df$mantel_r), , drop = FALSE]\nman <- df[!is.na(df$mantel_r), , drop = FALSE]\n\nenv_names <- unique(c(env$var_a, env$var_b))\n# keep first-seen order from the file\nenv_names <- unique(c(env$var_a, env$var_b))\nomics <- unique(man$var_a)\n\n# mirror the triangle\nswap <- env[env$var_a != env$var_b, ]\nswap <- data.frame(var_a = swap$var_b, var_b = swap$var_a, r = swap$r, p = swap$p, mantel_r = NA_real_, stringsAsFactors = FALSE)\nenv_full <- rbind(env, swap)\nenv_full$x <- match(env_full$var_b, env_names)\nenv_full$y <- match(env_full$var_a, env_names)\n# lower triangle including diagonal (y >= x in a flipped axis)\ntri <- env_full[env_full$y >= env_full$x, , drop = FALSE]\n\nif (isTRUE(link_p_only)) man <- man[man$p < p_cut, , drop = FALSE]\n# Significant Mantel r values are all positive, so a [-1, 1] scale piled every\n# link on the orange end. Keep the stronger links and stretch those colours\n# across the diverging palette so neighbouring curves can be told apart.\nif (nrow(man)) man <- man[abs(man$mantel_r) >= 0.30, , drop = FALSE]\nman$x <- length(env_names) + 0.35\nman$xend <- length(env_names) + 2.4\nman$y <- match(man$var_b, env_names)\nom_y <- seq(1, length(env_names), length.out = length(omics))\nnames(om_y) <- omics\nman$yend <- om_y[man$var_a]\nman$sig <- ifelse(man$p < 0.01, \"p < 0.01\", \"p < 0.05\")\n\ncols_div <- pv_palette(\"house_div\")\ngrey <- pv_palette(\"house_grey\")\nfootnote <- \"Simulated data for illustration; not biological results\"\nmantel_lim <- if (nrow(man)) range(man$mantel_r) else c(-1, 1)\nmantel_breaks <- if (nrow(man)) signif(c(mantel_lim[1], mean(mantel_lim), mantel_lim[2]), 2) else c(-1, 0, 1)\n\np <- ggplot2::ggplot()\nif (isTRUE(show_env_heatmap)) {\n  p <- p + ggplot2::geom_tile(\n    data = tri,\n    ggplot2::aes(x, y, fill = r),\n    colour = \"white\", linewidth = 0.15\n  )\n}\nif (isTRUE(show_links) && nrow(man)) {\n  p <- p + ggplot2::geom_curve(\n    data = man,\n    ggplot2::aes(x = x, y = y, xend = xend, yend = yend, colour = mantel_r, linewidth = abs(mantel_r), linetype = sig),\n    curvature = 0.12\n  )\n}\nom_df <- data.frame(name = omics, x = length(env_names) + 2.55, y = om_y[omics], stringsAsFactors = FALSE)\np <- p +\n  ggplot2::geom_point(data = om_df, ggplot2::aes(x, y), shape = HOUSE_POINT$shape, size = HOUSE_POINT$size,\n                      stroke = HOUSE_POINT$stroke, colour = HOUSE_POINT$colour, fill = grey[[\"dark\"]]) +\n  ggplot2::geom_text(\n    data = om_df, ggplot2::aes(x + 0.45, y, label = name),\n    hjust = 0, size = pv_pt2size(7), colour = \"#1A1A1A\", family = house_family()\n  ) +\n  ggplot2::scale_fill_gradientn(\n    colours = cols_div, limits = c(-1, 1), name = \"Pearson r\", na.value = grey[[\"light\"]],\n    breaks = c(-1, 0, 1)\n  ) +\n  ggplot2::scale_colour_gradientn(\n    colours = cols_div, limits = mantel_lim, name = \"Mantel r\",\n    breaks = mantel_breaks\n  ) +\n  ggplot2::scale_linewidth(range = c(0.3, 1.0), guide = \"none\") +\n  ggplot2::scale_linetype_manual(values = c(\"p < 0.01\" = \"solid\", \"p < 0.05\" = \"dashed\"), name = NULL) +\n  ggplot2::scale_x_continuous(\n    breaks = seq_along(env_names), labels = env_names,\n    expand = ggplot2::expansion(add = c(0.55, 4.6))\n  ) +\n  ggplot2::scale_y_continuous(breaks = seq_along(env_names), labels = env_names, expand = ggplot2::expansion(add = 0.45)) +\n  ggplot2::labs(x = NULL, y = NULL, caption = footnote) +\n  ggplot2::guides(\n    fill = ggplot2::guide_colourbar(\n      title.position = \"top\", title.hjust = 0.5,\n      barwidth = ggplot2::unit(20, \"mm\"), barheight = ggplot2::unit(2, \"mm\"),\n      order = 1\n    ),\n    colour = ggplot2::guide_colourbar(\n      title.position = \"top\", title.hjust = 0.5,\n      barwidth = ggplot2::unit(20, \"mm\"), barheight = ggplot2::unit(2, \"mm\"),\n      order = 2\n    ),\n    linetype = ggplot2::guide_legend(order = 3, nrow = 2)\n  ) +\n  theme_house() +\n  ggplot2::theme(\n    axis.text.x = ggplot2::element_text(angle = 90, hjust = 1, vjust = 0.5, size = 7),\n    axis.text.y = ggplot2::element_text(size = 7),\n    plot.margin = ggplot2::margin(1, 1, 1, 1, \"mm\"),\n    legend.margin = ggplot2::margin(0, 0, 0, 0),\n    plot.caption = ggplot2::element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]], lineheight = 0.9,\n                                         margin = ggplot2::margin(t = 0.8, unit = \"mm\")),\n    plot.caption.position = \"plot\",\n    legend.position = \"bottom\",\n    legend.box = \"horizontal\",\n    legend.box.spacing = ggplot2::unit(2, \"mm\"),\n    legend.spacing.x = ggplot2::unit(4, \"mm\"),\n    panel.border = ggplot2::element_blank(),\n    axis.line = ggplot2::element_blank(),\n    axis.ticks = ggplot2::element_blank()\n  ) +\n  ggplot2::coord_fixed(clip = \"off\")\n\npv_save_house(p, \"figure\", cells = \"2x2\", bump = 0)\nmessage(\"wrote preview.png\")\n",
       "search_text": "mantel test plot\nmantel 检验图\nmantel-plot\n\nmicrobiome-ecology\n微生物与生态\nmicrobiome\n微生物/生态\nmicrobiome & ecology\n同时看环境因子之间的相关，以及它们与组学距离的 mantel 关系时用。\ntoggle `show_env_heatmap` (default `true`) and `show_links` (default `true`) in `plot.r`, setting `p_cut` (default 0.05) and `link_p_only` (default `true`) to filter lines alongside a hard-coded absolute `mantel_r` threshold of 0.30; provide `var_a`, `var_b`, `r`, `p`, and `mantel_r` columns in `data.csv`.\nmantel environment correlation\nvar_a 环境变量或组学距离名（字符串） var_b 配对的环境变量（字符串） r 环境变量之间的 pearson 相关；mantel 行留空（数值） p 相关或 mantel 的 p 值（数值） mantel_r mantel r；环境相关行留空（数值）"
+    },
+    {
+      "title": "Neutral community model fit (house style)",
+      "title_zh": "群落中性模型拟合图（house 风格）",
+      "slug": "neutral-model",
+      "category": "microbiome-ecology",
+      "tags": [
+        "neutral-model",
+        "occurrence",
+        "abundance",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "taxon": "物种",
+        "mean_abundance": "平均相对丰度",
+        "occurrence": "出现频率"
+      },
+      "when_to_use": "比较物种出现频率与平均相对丰度，并标出高于、低于或符合拟合带的物种时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "microbiome",
+      "task_zh": "微生物/生态",
+      "task_en": "Microbiome & ecology",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/microbiome-ecology/neutral-model/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/neutral-model/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/neutral-model/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/microbiome-ecology/neutral-model/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/neutral-model/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/neutral-model/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/microbiome-ecology/neutral-model/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/neutral-model/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/neutral-model/make_data.py"
+        }
+      ],
+      "dir": "figures/microbiome-ecology/neutral-model",
+      "preview": "figures/microbiome-ecology/neutral-model/preview.png",
+      "docs_preview": "previews/neutral-model.png",
+      "code": "figures/microbiome-ecology/neutral-model/plot.py",
+      "data": "figures/microbiome-ecology/neutral-model/data.csv",
+      "data_files": [
+        "figures/microbiome-ecology/neutral-model/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/neutral-model/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/neutral-model/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/microbiome-ecology/neutral-model",
+      "code_text": "\"\"\"Neutral community model: occurrence frequency against mean relative abundance.\nSimulated data. The curve is a logistic fit in log10 abundance, with a residual band.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom scipy.optimize import curve_fit\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nx = np.log10(d.mean_abundance.to_numpy())\ny = d.occurrence.to_numpy()\n\ndef logistic(xx, a, b):\n    return 1 / (1 + np.exp(-(a + b * xx)))\n\npopt, _ = curve_fit(logistic, x, y, p0=[6, 2])\npred = logistic(x, *popt)\nresid = y - pred\nband = 1.96 * np.std(resid)\nabove = resid > band\nbelow = resid < -band\nwithin = ~(above | below)\n\ngrid = np.linspace(x.min(), x.max(), 200)\nfit = logistic(grid, *popt)\n\nfig, ax = house.house_figure(cells=cells)\nax.fill_between(grid, np.clip(fit - band, 0, 1), np.clip(fit + band, 0, 1),\n                color=\"#D9D9D9\", alpha=0.8, lw=0, zorder=1)\nax.plot(grid, fit, color=\"#333333\", lw=0.9, zorder=2)\nax.scatter(x[within], y[within], s=12, color=\"#9A9A9A\", linewidths=0, zorder=3, label=\"Within band\")\nax.scatter(x[above], y[above], s=14, color=pal[0], linewidths=0, zorder=4, label=\"Above prediction\")\nax.scatter(x[below], y[below], s=14, color=pal[3], linewidths=0, zorder=4, label=\"Below prediction\")\nax.set_xlabel(\"log10 mean relative abundance\")\nax.set_ylabel(\"Occurrence frequency\")\nax.set_ylim(-0.03, 1.05)\nax.legend(frameon=False, fontsize=6, loc=\"upper left\")\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "neutral community model fit (house style)\n群落中性模型拟合图（house 风格）\nneutral-model\n\nmicrobiome-ecology\n微生物与生态\nmicrobiome\n微生物/生态\nmicrobiome & ecology\n比较物种出现频率与平均相对丰度，并标出高于、低于或符合拟合带的物种时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nneutral-model occurrence abundance house-style\ntaxon 物种 mean_abundance 平均相对丰度 occurrence 出现频率"
+    },
+    {
+      "title": "Rank-abundance curves (house style)",
+      "title_zh": "群落等级—丰度曲线（house 风格）",
+      "slug": "rank-abundance",
+      "category": "microbiome-ecology",
+      "tags": [
+        "rank-abundance",
+        "evenness",
+        "community",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "community": "群落",
+        "rank": "丰度等级",
+        "relative_abundance": "相对丰度"
+      },
+      "when_to_use": "比较群落中物种丰度是否均匀时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "microbiome",
+      "task_zh": "微生物/生态",
+      "task_en": "Microbiome & ecology",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/microbiome-ecology/rank-abundance/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/rank-abundance/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/rank-abundance/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/microbiome-ecology/rank-abundance/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/rank-abundance/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/rank-abundance/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/microbiome-ecology/rank-abundance/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/rank-abundance/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/rank-abundance/make_data.py"
+        }
+      ],
+      "dir": "figures/microbiome-ecology/rank-abundance",
+      "preview": "figures/microbiome-ecology/rank-abundance/preview.png",
+      "docs_preview": "previews/rank-abundance.png",
+      "code": "figures/microbiome-ecology/rank-abundance/plot.py",
+      "data": "figures/microbiome-ecology/rank-abundance/data.csv",
+      "data_files": [
+        "figures/microbiome-ecology/rank-abundance/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/rank-abundance/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/rank-abundance/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/microbiome-ecology/rank-abundance",
+      "code_text": "\"\"\"Rank-abundance curves for three communities (house style). Simulated data.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x1\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\ncomms = list(dict.fromkeys(d.community))\n\nfig, ax = house.house_figure(cells=cells)\nfor i, c in enumerate(comms):\n    sub = d[d.community == c].sort_values(\"rank\")\n    ax.plot(sub[\"rank\"], sub.relative_abundance, color=pal[i], lw=1.1, marker=\"o\",\n            markersize=2.4, label=c)\nax.set_yscale(\"log\")\nax.set_xlabel(\"Species rank\")\nax.set_ylabel(\"Relative abundance\")\nax.legend(frameon=False, fontsize=6)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "rank-abundance curves (house style)\n群落等级—丰度曲线（house 风格）\nrank-abundance\n\nmicrobiome-ecology\n微生物与生态\nmicrobiome\n微生物/生态\nmicrobiome & ecology\n比较群落中物种丰度是否均匀时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nrank-abundance evenness community house-style\ncommunity 群落 rank 丰度等级 relative_abundance 相对丰度"
     },
     {
       "title": "Rarefaction curve",
@@ -10764,6 +11307,74 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/microbiome-ecology/rda-biplot",
       "code_text": "# RDA biplot of sites and environmental arrows. Reads the two CSVs only.\n# House style: sites filled by group, group names written above each group, black arrows.\n# Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\ngrey <- pv_palette(\"house_grey\")\nfootnote <- \"Simulated data for illustration; not biological results\"\n\n# --- adjustable ---\nscaling <- 2\narrow_frac <- 1.10\n# ------------------\n\ncomm_df <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\nenv_df <- utils::read.csv(\"data_env.csv\", stringsAsFactors = FALSE)\nsamples <- unique(comm_df$sample)\ntaxa <- unique(comm_df$taxon)\ncomm <- matrix(0, length(samples), length(taxa), dimnames = list(samples, taxa))\ncomm[cbind(match(comm_df$sample, samples), match(comm_df$taxon, taxa))] <- comm_df$abundance\nenv_df <- env_df[match(samples, env_df$sample), , drop = FALSE]\ngroup <- comm_df$group[match(samples, comm_df$sample)]\nenv <- env_df[, vapply(env_df, is.numeric, logical(1)), drop = FALSE]\n\ncomm_h <- vegan::decostand(comm, method = \"hellinger\")\nord <- vegan::rda(comm_h ~ ., data = env)\neig <- vegan::eigenvals(ord)\npct <- 100 * eig[seq_len(2)] / sum(eig)\nstopifnot(all(is.finite(pct)))\n\nsite_sc <- as.data.frame(vegan::scores(ord, display = \"sites\", choices = 1:2, scaling = scaling))\nbp_sc <- as.data.frame(vegan::scores(ord, display = \"bp\", choices = 1:2, scaling = scaling))\nnames(site_sc) <- c(\"RDA1\", \"RDA2\")\nnames(bp_sc) <- c(\"RDA1\", \"RDA2\")\nsite_sc$group <- factor(stats::setNames(group, samples)[rownames(site_sc)],\n                        levels = c(\"Forest\", \"Meadow\", \"Marsh\"))\nsite_r <- max(sqrt(site_sc$RDA1^2 + site_sc$RDA2^2))\nbp_r <- max(sqrt(bp_sc$RDA1^2 + bp_sc$RDA2^2))\narrow_mul <- arrow_frac * site_r / bp_r\npretty <- c(pH = \"pH\", Moisture = \"Moisture\", Nitrogen = \"Nitrogen\", Temp = \"Temp\", OrganicC = \"Organic C\")\narrows <- data.frame(\n  lab = unname(pretty[rownames(bp_sc)]),\n  x = bp_sc$RDA1 * arrow_mul,\n  y = bp_sc$RDA2 * arrow_mul,\n  stringsAsFactors = FALSE\n)\n# Label anchor sits just past the tip; hjust/vjust push the glyphs further outward.\nlab_size <- pv_pt2size(7)\nstretch <- 1.10\narrows$lx <- arrows$x * stretch\narrows$ly <- arrows$y * stretch\narrows$hjust <- ifelse(arrows$x >= 0, 0, 1)\narrows$vjust <- ifelse(arrows$y >= 0, 0, 1)\n# Temp's label sits on the arrowhead. Shift it down-left, off the tip.\n# Nitrogen is left where it is.\ntemp_pull <- arrows$lab == \"Temp\"\narrows$lx[temp_pull] <- arrows$lx[temp_pull] - 0.11\narrows$ly[temp_pull] <- arrows$ly[temp_pull] - 0.08\npanel_mm <- 47\nlim <- max(abs(c(site_sc$RDA1, site_sc$RDA2, arrows$lx, arrows$ly))) * 1.15\nfor (step in seq_len(5)) {\n  mm_per <- panel_mm / (2 * lim)\n  tw <- 0.52 * nchar(arrows$lab) * lab_size / mm_per\n  th <- lab_size / mm_per\n  xmin <- ifelse(arrows$hjust == 0, arrows$lx, arrows$lx - tw)\n  xmax <- ifelse(arrows$hjust == 0, arrows$lx + tw, arrows$lx)\n  ymin <- ifelse(arrows$vjust == 0, arrows$ly, arrows$ly - th)\n  ymax <- ifelse(arrows$vjust == 0, arrows$ly + th, arrows$ly)\n  lim <- max(abs(c(\n    site_sc$RDA1, site_sc$RDA2, arrows$x, arrows$y, xmin, xmax, ymin, ymax\n  ))) * 1.08\n}\npad <- 1 / (panel_mm / (2 * lim))\ncollide <- FALSE\nn_lab <- nrow(arrows)\nif (n_lab > 1) {\n  for (i in seq_len(n_lab - 1)) {\n    for (j in (i + 1):n_lab) {\n      hit <- xmax[i] + pad > xmin[j] - pad && xmax[j] + pad > xmin[i] - pad &&\n        ymax[i] + pad > ymin[j] - pad && ymax[j] + pad > ymin[i] - pad\n      if (hit) collide <- TRUE\n    }\n  }\n}\nif (collide) lim <- lim * 1.06\n# Fixed square window: arrows reach past the site clouds, labels sit beyond the tips.\nlim <- max(abs(c(site_sc$RDA1, site_sc$RDA2, arrows$x, arrows$y))) * 1.6\nif (collide) {\n  # Fixed seed and iteration cap, no time cap (ggrepel defaults max.time to 0.5 s),\n  # so the layout does not depend on machine speed.\n  label_layer <- ggrepel::geom_text_repel(\n    data = arrows,\n    ggplot2::aes(x = x, y = y, label = lab, hjust = hjust, vjust = vjust),\n    nudge_x = arrows$lx - arrows$x,\n    nudge_y = arrows$ly - arrows$y,\n    size = lab_size, family = house_family(),\n    colour = \"#1A1A1A\",\n    min.segment.length = 0,\n    segment.size = 0.25,\n    segment.colour = \"#1A1A1A\",\n    force = 0.4,\n    force_pull = 0.2,\n    box.padding = 0.2,\n    point.padding = 0.05,\n    max.overlaps = Inf,\n    max.iter = 5000, max.time = Inf,\n    seed = 4,\n    xlim = c(-lim, lim),\n    ylim = c(-lim, lim),\n    show.legend = FALSE\n  )\n} else {\n  label_layer <- ggplot2::geom_text(\n    data = arrows,\n    ggplot2::aes(x = lx, y = ly, label = lab, hjust = hjust, vjust = vjust),\n    size = lab_size, family = house_family(),\n    colour = \"#1A1A1A\"\n  )\n}\npal <- stats::setNames(pv_palette(\"house\")[seq_len(nlevels(site_sc$group))], levels(site_sc$group))\n# Group text keeps its colour only at >= 3:1 contrast on white.\nlab_col <- stats::setNames(ifelse(vapply(pal, function(h) {\n                                      v <- grDevices::col2rgb(h)[, 1] / 255\n                                      v <- ifelse(v <= 0.03928, v / 12.92, ((v + 0.055) / 1.055)^2.4)\n                                      1.05 / (sum(c(0.2126, 0.7152, 0.0722) * v) + 0.05) < 3\n                                    }, logical(1)), \"#1A1A1A\", pal), names(pal))\ngrp_lab <- do.call(rbind, lapply(split(site_sc, site_sc$group), function(d) {\n  # Groups centred below the origin are named under their lowest point.\n  up <- mean(d$RDA2) >= 0\n  i <- if (up) which.max(d$RDA2) else which.min(d$RDA2)\n  data.frame(group = d$group[i], x = d$RDA1[i], y = d$RDA2[i], vj = if (up) -0.9 else 0.5)\n}))\ngrp_lab$col <- lab_col[as.character(grp_lab$group)]\n# Fixed text, no repel: arrow names sit just past their tips, pushed outward.\n# Two tips on the same side closer than 0.3 in y split above and below.\narrows$tx <- arrows$x * 1.06\narrows$ty <- arrows$y * 1.06\narrows$hj <- ifelse(arrows$x >= 0, -0.05, 1.05)\narrows$vj <- 0.5\n# Near-vertical arrows put their name to the right of the tip, clear of the arrow and\n# beyond the vertical zero line (group names below the origin run left instead).\nsteep <- abs(arrows$x) < 0.25 * abs(arrows$y)\narrows$hj[steep] <- -0.15\narrows$vj[steep] <- 0.5\nfor (i in seq_len(nrow(arrows))) {\n  for (j in seq_len(nrow(arrows))) {\n    if (i != j && !steep[i] && !steep[j] && sign(arrows$x[i]) == sign(arrows$x[j]) && abs(arrows$y[i] - arrows$y[j]) < 0.3 * lim) {\n      arrows$vj[i] <- if (arrows$y[i] > arrows$y[j]) 0 else 1\n    }\n  }\n}\n# Names above a group run away from the vertical zero line, ending at the top point.\ngrp_lab$hj <- ifelse(grp_lab$x <= 0, 1, 0)\nlow <- grp_lab$vj >= 0\ngrp_lab$hj[low] <- ifelse(grp_lab$x[low] <= 0, 1.15, -0.15)\n# Equal axes in a 2x1 cell: y spans the data, x widens on each side until the\n# arrow names (fixed size in mm, ~36 mm panel height) fit inside the panel.\nylim_v <- c(-1, 1) * max(abs(c(site_sc$RDA2, arrows$ty))) * 1.35\nu <- diff(ylim_v) / 36\nw_u <- 0.62 * nchar(arrows$lab) * 2.47 * u\nleft_ext <- ifelse(arrows$hj == 0.5, arrows$tx - w_u / 2, ifelse(arrows$hj > 0.5, arrows$tx - w_u, arrows$tx))\nright_ext <- ifelse(arrows$hj == 0.5, arrows$tx + w_u / 2, ifelse(arrows$hj > 0.5, arrows$tx, arrows$tx + w_u))\nxlim_v <- c(min(c(site_sc$RDA1, left_ext)) - 0.04 * diff(ylim_v), max(c(site_sc$RDA1, right_ext)) + 0.04 * diff(ylim_v))\n# Pad x evenly so the equal-axis panel fills the 2x1 cell instead of leaving side margins.\nx_target <- 2.1 * diff(ylim_v)\nif (diff(xlim_v) < x_target) xlim_v <- xlim_v + c(-1, 1) * (x_target - diff(xlim_v)) / 2\nall_lab_layer <- list(\n  ggplot2::geom_text(data = arrows, ggplot2::aes(tx, ty, label = lab, hjust = hj, vjust = vj),\n                     size = lab_size, colour = \"#1A1A1A\", family = house_family()),\n  ggplot2::geom_text(data = grp_lab, ggplot2::aes(x, y, label = group, hjust = hj, vjust = vj),\n                     size = lab_size, colour = grp_lab$col, family = house_family())\n)\n\np <- ggplot2::ggplot() +\n  ggplot2::geom_hline(yintercept = 0, linewidth = pv_house_lw(\"ref\"), colour = grey[[\"light\"]]) +\n  ggplot2::geom_vline(xintercept = 0, linewidth = pv_house_lw(\"ref\"), colour = grey[[\"light\"]]) +\n  ggplot2::geom_segment(\n    data = arrows,\n    ggplot2::aes(x = 0, y = 0, xend = x, yend = y),\n    arrow = grid::arrow(angle = 22, length = grid::unit(1.5, \"mm\"), type = \"closed\"),\n    linewidth = pv_house_lw(\"main\"),\n    colour = \"#1A1A1A\"\n  ) +\n  ggplot2::geom_point(\n    data = site_sc,\n    ggplot2::aes(RDA1, RDA2, fill = group),\n    shape = HOUSE_POINT$shape, size = 1.6,\n    stroke = HOUSE_POINT$stroke, colour = HOUSE_POINT$colour\n  ) +\n  all_lab_layer +\n  ggplot2::scale_fill_manual(values = pal, guide = \"none\") +\n  ggplot2::coord_equal(xlim = xlim_v, ylim = ylim_v, expand = FALSE) +\n  ggplot2::scale_x_continuous(breaks = scales::breaks_pretty(n = 5)) +\n  ggplot2::scale_y_continuous(breaks = scales::breaks_pretty(n = 3)) +\n  ggplot2::labs(\n    x = sprintf(\"RDA1 (%.1f%%)\", pct[[1]]),\n    y = sprintf(\"RDA2 (%.1f%%)\", pct[[2]]),\n    caption = footnote\n  ) +\n  theme_house() +\n  ggplot2::theme(\n    plot.caption = ggplot2::element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]], lineheight = 0.9,\n                                         margin = ggplot2::margin(t = 0.8, unit = \"mm\")),\n    plot.caption.position = \"plot\"\n  )\n\npv_save_house(p, \"figure\", cells = \"2x1\")\nmessage(sprintf(\"RDA1 %.1f%%  RDA2 %.1f%%\", pct[[1]], pct[[2]]))\nmessage(\"wrote preview.png\")\n",
       "search_text": "rda biplot\nrda 双序图\nrda-biplot\n\nmicrobiome-ecology\n微生物与生态\nmicrobiome\n微生物/生态\nmicrobiome & ecology\n样方群落要同时看生境分组和几个环境因子的方向时用。use when sites should be ordinated with environmental arrows on the same rda axes.\nadjust `scaling` (default 2) and `arrow_frac` (default 1.10) in `plot.r` to scale site points and arrow lengths; supply `sample`, `group`, `taxon`, and `abundance` columns in `data.csv`, and numeric environmental columns in `data_env.csv`, drawing labels via `ggrepel` with a fixed seed.\nrda biplot ordination environment\nsample 样方编号（字符串）；data.csv 与 data_env.csv 用它对齐 group 生境分组（字符串，只在 data.csv） taxon 物种名（字符串） abundance 该样方该物种的个体计数（非负整数） ph 土壤 ph（数值，data_env.csv） moisture 土壤含水量，百分数（数值，data_env.csv） nitrogen 全氮，g/kg（数值，data_env.csv） temp 生长季均温，摄氏度（数值，data_env.csv） organicc 有机碳，百分数（数值，data_env.csv）"
+    },
+    {
+      "title": "Structural equation model path diagram (house style)",
+      "title_zh": "结构方程模型路径图（house 风格）",
+      "slug": "sem-path",
+      "category": "microbiome-ecology",
+      "tags": [
+        "sem",
+        "path",
+        "ecology",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "from": "起点",
+        "to": "终点",
+        "estimate": "标准化系数",
+        "pvalue": "P 值"
+      },
+      "when_to_use": "用有向箭头和标准化系数展示变量之间的直接路径时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "microbiome",
+      "task_zh": "微生物/生态",
+      "task_en": "Microbiome & ecology",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/microbiome-ecology/sem-path/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/sem-path/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/sem-path/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/microbiome-ecology/sem-path/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/sem-path/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/sem-path/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/microbiome-ecology/sem-path/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/microbiome-ecology/sem-path/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/sem-path/make_data.py"
+        }
+      ],
+      "dir": "figures/microbiome-ecology/sem-path",
+      "preview": "figures/microbiome-ecology/sem-path/preview.png",
+      "docs_preview": "previews/sem-path.png",
+      "code": "figures/microbiome-ecology/sem-path/plot.py",
+      "data": "figures/microbiome-ecology/sem-path/data.csv",
+      "data_files": [
+        "figures/microbiome-ecology/sem-path/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/sem-path/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/microbiome-ecology/sem-path/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/microbiome-ecology/sem-path",
+      "code_text": "\"\"\"Structural equation model path diagram with standardized coefficients (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport pandas as pd\nfrom matplotlib.patches import FancyArrowPatch, FancyBboxPatch\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\npos_col, neg_col = pal[0], pal[3]\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nnodes = {\n    \"Soil pH\": (0.12, 0.72),\n    \"Moisture\": (0.12, 0.28),\n    \"Diversity\": (0.50, 0.72),\n    \"Biomass\": (0.50, 0.28),\n    \"Function\": (0.88, 0.50),\n}\nbox_w, box_h = 0.20, 0.14\n\nfig, ax = house.house_figure(cells=cells)\nax.set_xlim(0, 1)\nax.set_ylim(0, 1)\nax.set_axis_off()\n\ndef edge_point(name, toward):\n    x, y = nodes[name]\n    tx, ty = toward\n    dx, dy = tx - x, ty - y\n    if abs(dx) * box_h > abs(dy) * box_w:\n        sx = box_w / 2 * (1 if dx > 0 else -1)\n        sy = sx * dy / dx if dx else 0\n    else:\n        sy = box_h / 2 * (1 if dy > 0 else -1)\n        sx = sy * dx / dy if dy else 0\n    return x + sx, y + sy\n\nfor r in d.itertuples(index=False):\n    start = edge_point(r[0], nodes[r.to])\n    end = edge_point(r.to, nodes[r[0]])\n    sig = r.pvalue < 0.05\n    col = pos_col if r.estimate >= 0 else neg_col\n    if not sig:\n        col = \"#B0B0B0\"\n    rad = 0.0\n    if {r[0], r.to} == {\"Soil pH\", \"Function\"}:\n        rad = -0.25\n    arrow = FancyArrowPatch(\n        start, end, arrowstyle=\"-|>\", mutation_scale=8,\n        lw=0.6 + 1.6 * abs(r.estimate), color=col,\n        connectionstyle=f\"arc3,rad={rad}\", zorder=2,\n    )\n    ax.add_patch(arrow)\n    mx = (start[0] + end[0]) / 2\n    my = (start[1] + end[1]) / 2\n    if rad:\n        my += 0.16\n    star = \"*\" if sig else \"\"\n    label = f\"{r.estimate:+.2f}{star}\"\n    ax.text(mx, my + 0.035, label, ha=\"center\", va=\"bottom\", fontsize=6.5, color=col, zorder=4)\n\nfor name, (x, y) in nodes.items():\n    ax.add_patch(FancyBboxPatch(\n        (x - box_w / 2, y - box_h / 2), box_w, box_h,\n        boxstyle=\"round,pad=0.008,rounding_size=0.012\",\n        facecolor=\"white\", edgecolor=\"#333333\", lw=0.7, zorder=3,\n    ))\n    ax.text(x, y, name, ha=\"center\", va=\"center\", fontsize=7, zorder=4)\n\nax.text(0.02, 0.04, \"Solid colour: P < 0.05; grey: not significant. Blue positive, red negative.\",\n        ha=\"left\", va=\"bottom\", fontsize=5.5, color=\"#555555\")\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "structural equation model path diagram (house style)\n结构方程模型路径图（house 风格）\nsem-path\n\nmicrobiome-ecology\n微生物与生态\nmicrobiome\n微生物/生态\nmicrobiome & ecology\n用有向箭头和标准化系数展示变量之间的直接路径时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nsem path ecology house-style\nfrom 起点 to 终点 estimate 标准化系数 pvalue p 值"
     },
     {
       "title": "STAMP difference bar",
