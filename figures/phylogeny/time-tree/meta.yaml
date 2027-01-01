@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Time-calibrated tree coloured by divergence time (house style)'
+title_zh: '按分化时间着色的时间树（house 风格）'
+slug: 'time-tree'
+category: 'phylogeny'
+tags:
+  - 'chronogram'
+  - 'divergence'
+  - 'phylogeny'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  node: '节点'
+  parent: '父节点'
+  age: '距今时间'
+when_to_use: '沿时间轴展示物种分歧历史，并用颜色表示分化时间时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x2'
+source: 'https://github.com/YuLab-SMU/ggtree/wiki/reproduce-figtree-example-using-ggtree'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

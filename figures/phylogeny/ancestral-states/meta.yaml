@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Ancestral-state reconstruction on a phylogeny (house style)'
+title_zh: '系统树上的祖先性状重建（house 风格）'
+slug: 'ancestral-states'
+category: 'phylogeny'
+tags:
+  - 'ancestral-state'
+  - 'phylogeny'
+  - 'trait'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  node: '节点'
+  parent: '父节点'
+  state: '性状状态'
+when_to_use: '在内部节点用饼图表示祖先性状的状态概率时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x2'
+source: 'https://search.r-project.org/CRAN/refmans/RevGadgets/html/plotAncStatesMAP.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

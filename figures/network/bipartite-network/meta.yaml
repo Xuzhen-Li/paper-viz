@@ -1,0 +1,24 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Sample-taxon bipartite network (house style)'
+title_zh: '样本与物种的二分网络（house 风格）'
+slug: 'bipartite-network'
+category: 'network'
+tags:
+  - 'bipartite'
+  - 'network'
+  - 'microbiome'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  sample: '样本'
+  taxon: '物种'
+when_to_use: '只连接两类不同对象，例如样本与物种、植物与传粉者时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://mp.weixin.qq.com/s/GCRsviUI6vTSSpGxTbxl7g'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

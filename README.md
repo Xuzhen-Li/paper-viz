@@ -36,7 +36,7 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 
 <!-- CATALOG:START -->
 
-共 191 张。
+共 199 张。
 
 | 分类 | 中文 | 数量 |
 |------|------|------|
@@ -50,8 +50,8 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 | `enrichment` | 富集 | 3 |
 | `population-genetics` | 群体遗传 | 16 |
 | `genome` | 基因组 | 26 |
-| `phylogeny` | 系统发育 | 2 |
-| `network` | 网络 | 2 |
+| `phylogeny` | 系统发育 | 6 |
+| `network` | 网络 | 6 |
 | `microbiome-ecology` | 微生物与生态 | 5 |
 | `clinical` | 临床 | 7 |
 | `layout` | 拼图 | 8 |
@@ -128,12 +128,12 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 <img src="figures/genome/circos/preview.png" width="200" alt="基因组圈图">
 <img src="figures/genome/coverage-track/preview.png" width="200" alt="覆盖度与信号轨道">
 
-### 系统发育 `phylogeny`（2）
+### 系统发育 `phylogeny`（6）
 
 <img src="figures/phylogeny/phylo-tree/preview.png" width="200" alt="分组着色系统树">
 <img src="figures/phylogeny/tree-heatmap/preview.png" width="200" alt="树加热图或条形注释">
 
-### 网络 `network`（2）
+### 网络 `network`（6）
 
 <img src="figures/network/chord/preview.png" width="200" alt="弦图">
 <img src="figures/network/network/preview.png" width="200" alt="相关性网络">
