@@ -1,0 +1,23 @@
+sample,taxon,weight
+Sample 1,Taxon A,0.506
+Sample 1,Taxon D,0.433
+Sample 1,Taxon H,0.371
+Sample 2,Taxon A,0.783
+Sample 2,Taxon B,0.528
+Sample 2,Taxon C,0.779
+Sample 2,Taxon E,0.497
+Sample 2,Taxon G,0.66
+Sample 3,Taxon B,0.873
+Sample 3,Taxon C,0.441
+Sample 3,Taxon D,0.91
+Sample 4,Taxon A,0.933
+Sample 4,Taxon B,0.521
+Sample 4,Taxon C,0.605
+Sample 4,Taxon D,0.484
+Sample 4,Taxon E,0.487
+Sample 4,Taxon H,0.81
+Sample 5,Taxon A,0.269
+Sample 5,Taxon C,0.897
+Sample 6,Taxon B,0.522
+Sample 6,Taxon C,0.77
+Sample 6,Taxon H,0.34

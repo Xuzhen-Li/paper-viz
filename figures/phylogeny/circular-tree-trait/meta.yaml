@@ -1,0 +1,24 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Circular phylogeny with an outer trait ring (house style)'
+title_zh: '环形系统树加外圈性状（house 风格）'
+slug: 'circular-tree-trait'
+category: 'phylogeny'
+tags:
+  - 'circular-tree'
+  - 'trait'
+  - 'phylogeny'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  tip: '叶节点'
+  trait: '离散性状'
+when_to_use: '叶节点较多、需要把系统树画成环形并在外圈标注离散性状时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://cloud.tencent.com/developer/article/2196283'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

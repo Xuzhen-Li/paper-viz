@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Zi-Pi node-role plot (house style)'
+title_zh: '网络节点角色 Zi-Pi 图（house 风格）'
+slug: 'zipi-roles'
+category: 'network'
+tags:
+  - 'zi-pi'
+  - 'network'
+  - 'module'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  node: '节点'
+  zi: '模块内连接度'
+  pi: '模块间参与系数'
+when_to_use: '用模块内连接度 Zi 和模块间参与系数 Pi 划分节点角色时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://search.r-project.org/CRAN/refmans/MetaNet/html/zp_analyse.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

@@ -1,0 +1,48 @@
+node,parent,branch_length,is_tip,tip_label,clade,trait
+T01,N1,0.413,1,T01,Clade A,Habitat 1
+T02,N1,0.554,1,T02,Clade A,Habitat 1
+T03,N2,0.784,1,T03,Clade A,Habitat 1
+T04,N2,0.841,1,T04,Clade A,Habitat 1
+T05,N3,0.872,1,T05,Clade A,Habitat 1
+T06,N3,0.717,1,T06,Clade A,Habitat 1
+T07,N4,0.554,1,T07,Clade A,Habitat 1
+T08,N4,0.806,1,T08,Clade A,Habitat 1
+T09,N8,0.693,1,T09,Clade B,Habitat 2
+T10,N8,0.504,1,T10,Clade B,Habitat 2
+T11,N9,0.631,1,T11,Clade B,Habitat 2
+T12,N9,0.6,1,T12,Clade B,Habitat 2
+T13,N10,0.284,1,T13,Clade B,Habitat 2
+T14,N10,0.258,1,T14,Clade B,Habitat 2
+T15,N11,0.788,1,T15,Clade B,Habitat 2
+T16,N11,0.617,1,T16,Clade B,Habitat 2
+T17,N15,0.895,1,T17,Clade C,Habitat 3
+T18,N15,0.668,1,T18,Clade C,Habitat 3
+T19,N16,0.418,1,T19,Clade C,Habitat 3
+T20,N16,0.635,1,T20,Clade C,Habitat 3
+T21,N17,0.369,1,T21,Clade C,Habitat 3
+T22,N17,0.579,1,T22,Clade C,Habitat 3
+T23,N18,0.74,1,T23,Clade C,Habitat 3
+T24,N18,0.488,1,T24,Clade C,Habitat 3
+N1,N5,0.292,0,,,
+N2,N5,0.504,0,,,
+N3,N6,0.533,0,,,
+N4,N6,0.331,0,,,
+N5,N7,0.581,0,,,
+N6,N7,0.4,0,,,
+N7,N90,0.331,0,,,
+N8,N12,0.452,0,,,
+N9,N12,0.319,0,,,
+N10,N13,0.716,0,,,
+N11,N13,0.643,0,,,
+N12,N14,0.756,0,,,
+N13,N14,0.761,0,,,
+N14,N90,0.323,0,,,
+N15,N19,0.468,0,,,
+N16,N19,0.496,0,,,
+N17,N20,0.407,0,,,
+N18,N20,0.823,0,,,
+N19,N21,0.529,0,,,
+N20,N21,0.25,0,,,
+N21,root,0.76,0,,,
+N90,root,0.6,0,,,
+root,,0.0,0,,,

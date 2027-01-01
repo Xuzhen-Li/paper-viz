@@ -10938,6 +10938,72 @@
       "search_text": "taxa bar with tree\n带树的物种组成柱\ntaxa-tree-bar\n\nmicrobiome-ecology\n微生物与生态\nmicrobiome\n微生物/生态\nmicrobiome & ecology\n按样品聚类树的顺序展示类群相对丰度时用。\ntoggle `relative` (default `true`) normalisation in `plot.r`, modifying `group_order` (default c(\"gut\", \"oral\", \"skin\", \"soil\")) and `top_n` (default 12) while keeping at most six named taxa; provide `sample`, `group`, `taxon`, and `abundance` columns in `data.csv` alongside `tip` (only as an identifier, not read by plotting code).\nmicrobiome composition dendrogram\nsample 样品编号（字符串） group 样品分组（字符串） taxon 类群名（字符串） abundance 计数或丰度（数值） tip 与样品对应的树尖名（字符串）"
     },
     {
+      "title": "Sample-taxon bipartite network (house style)",
+      "title_zh": "样本与物种的二分网络（house 风格）",
+      "slug": "bipartite-network",
+      "category": "network",
+      "tags": [
+        "bipartite",
+        "network",
+        "microbiome",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "sample": "样本",
+        "taxon": "物种"
+      },
+      "when_to_use": "只连接两类不同对象，例如样本与物种、植物与传粉者时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "network",
+      "task_zh": "网络",
+      "task_en": "Network",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/network/bipartite-network/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/bipartite-network/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/bipartite-network/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/network/bipartite-network/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/bipartite-network/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/bipartite-network/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/network/bipartite-network/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/bipartite-network/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/bipartite-network/make_data.py"
+        }
+      ],
+      "dir": "figures/network/bipartite-network",
+      "preview": "figures/network/bipartite-network/preview.png",
+      "docs_preview": "previews/bipartite-network.png",
+      "code": "figures/network/bipartite-network/plot.py",
+      "data": "figures/network/bipartite-network/data.csv",
+      "data_files": [
+        "figures/network/bipartite-network/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/bipartite-network/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/bipartite-network/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/network/bipartite-network",
+      "code_text": "\"\"\"Bipartite network of samples and taxa (house style). Simulated data.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nsample_col, taxon_col = pal[0], pal[2]\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nsamples = list(dict.fromkeys(d[\"sample\"]))\ntaxa = list(dict.fromkeys(d[\"taxon\"]))\nsy = {s: float(len(samples) - 1 - i) for i, s in enumerate(samples)}\nty = {t: float(len(taxa) - 1 - i) * (len(samples) - 1) / max(len(taxa) - 1, 1) for i, t in enumerate(taxa)}\n\nfig, ax = house.house_figure(cells=cells)\nwmax = d.weight.max()\nfor r in d.itertuples(index=False):\n    ax.plot([0, 1], [sy[r.sample], ty[r.taxon]], color=\"#8A8A8A\",\n            lw=0.4 + 1.6 * r.weight / wmax, alpha=0.55, zorder=1)\n\nfor s in samples:\n    ax.scatter([0], [sy[s]], s=46, color=sample_col, zorder=3, edgecolors=\"white\", linewidths=0.4)\n    ax.text(-0.06, sy[s], s, ha=\"right\", va=\"center\", fontsize=7, color=sample_col)\nfor t in taxa:\n    ax.scatter([1], [ty[t]], s=46, color=taxon_col, zorder=3, edgecolors=\"white\", linewidths=0.4)\n    ax.text(1.06, ty[t], t, ha=\"left\", va=\"center\", fontsize=7, color=taxon_col)\n\nax.text(0, max(sy.values()) + 0.7, \"Samples\", ha=\"center\", va=\"bottom\", fontsize=8, color=sample_col)\nax.text(1, max(ty.values()) + 0.7, \"Taxa\", ha=\"center\", va=\"bottom\", fontsize=8, color=taxon_col)\nax.set_xlim(-0.55, 1.55)\nax.set_ylim(-0.6, max(len(samples), len(taxa)) + 0.3)\nax.set_axis_off()\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "sample-taxon bipartite network (house style)\n样本与物种的二分网络（house 风格）\nbipartite-network\n\nnetwork\n网络\nnetwork\n网络\nnetwork\n只连接两类不同对象，例如样本与物种、植物与传粉者时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nbipartite network microbiome house-style\nsample 样本 taxon 物种"
+    },
+    {
       "title": "Chord diagram",
       "title_zh": "弦图",
       "slug": "chord",
@@ -11020,6 +11086,72 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/network/chord",
       "code_text": "# Chord diagram of flows among groups (house style). circlize base graphics, wrapped with\n# ggplotify for pv_save_house(); text is Arial 7 pt via cex = pt / 12 (ggplotify replays on a\n# 12 pt device). Sector names take the sector colour when it is >= 3:1 on white, else #1A1A1A.\n# Reads data.csv only. Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\n\n# 可调参数 -----------------------------------------------------------------\nshow_labels <- TRUE\nlink_alpha <- 0.55\ndirectional <- TRUE\n\ndf <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\nfam <- house_family()\nhp <- pv_palette(\"house\"); grey <- pv_palette(\"house_grey\")\nfootnote <- \"Simulated data for illustration; not biological results\"\ncex_pt <- function(pt) pt / 12\ngroups0 <- sort(unique(c(df$source, df$target)))\nw_src <- tapply(df$value, df$source, sum)\nw_tgt <- tapply(df$value, df$target, sum)\nscore <- vapply(groups0, function(g) sum(w_src[g], w_tgt[g], na.rm = TRUE), numeric(1))\n# More than six sectors tangle the ribbons: keep five named groups plus Other.\nif (length(groups0) > 6) {\n  keep <- names(sort(score, decreasing = TRUE))[seq_len(5)]\n  map_g <- function(g) if (g %in% keep) g else \"Other\"\n  df$source <- vapply(df$source, map_g, character(1))\n  df$target <- vapply(df$target, map_g, character(1))\n  df <- stats::aggregate(value ~ source + target, df, sum)\n  df <- df[df$source != df$target, , drop = FALSE]\n  groups <- c(keep, \"Other\")\n  pal <- c(unname(hp[seq_along(keep)]), grey[[\"light\"]])\n} else {\n  groups <- groups0\n  pal <- unname(hp[seq_along(groups)])\n}\ngrid_col <- stats::setNames(pal, groups)\nlabel_col <- ifelse(pal %in% c(hp[c(\"orange\", \"sky\", \"gold\")], grey[[\"light\"]]), \"#1A1A1A\", pal)\nnames(label_col) <- groups\ndf$source <- factor(df$source, levels = groups)\ndf$target <- factor(df$target, levels = groups)\n\ndraw <- function() {\n  graphics::par(bg = \"white\", mar = c(0, 0, 0, 0), family = fam)\n  circlize::circos.clear()\n  circlize::chordDiagram(\n    df[, c(\"source\", \"target\", \"value\")],\n    grid.col = grid_col,\n    transparency = 1 - link_alpha,\n    directional = if (isTRUE(directional)) 1 else 0,\n    direction.type = \"arrows\",\n    link.arr.type = \"big.arrow\",\n    annotationTrack = \"grid\",\n    preAllocateTracks = list(track.height = 0.08),\n    big.gap = 4,\n    small.gap = 1,\n    link.border = NA\n  )\n  if (isTRUE(show_labels)) {\n    circlize::circos.track(\n      track.index = 1, panel.fun = function(x, y) {\n        circlize::circos.text(\n          circlize::CELL_META$xcenter,\n          circlize::CELL_META$ylim[1],\n          circlize::CELL_META$sector.index,\n          facing = \"inside\", niceFacing = TRUE,\n          adj = c(0.5, 0), cex = cex_pt(7),\n          col = label_col[[circlize::CELL_META$sector.index]]\n        )\n      }, bg.border = NA\n    )\n  }\n  circlize::circos.clear()\n}\n\np <- ggplotify::as.ggplot(draw) +\n  labs(caption = footnote) +\n  theme(text = element_text(family = fam),\n        plot.caption = element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]],\n                                    lineheight = 0.9, margin = margin(t = 0.8, unit = \"mm\")),\n        plot.caption.position = \"plot\", plot.background = element_rect(fill = \"white\", colour = NA))\n\npv_save_house(p, \"figure\", cells = \"2x2\", bump = 0)\nmessage(\"wrote preview.png\")\n",
       "search_text": "chord diagram\n弦图\nchord\n\nnetwork\n网络\nnetwork\n网络\nnetwork\n展示若干组别之间的定向流量或互作强度时用。\n在 `plot.r` 调 `show_labels`（默认 `true`）显隐名称，改 `link_alpha` 与 `directional`（默认 `true`）；填 `data.csv` 的 `source`、`target`、`value`。仅留前五大组，其余并入 `other`，不画 `other` 到 `other` 流量。\nchord flow network\nsource 流出组（字符串） target 流入组（字符串） value 流量强度（数值）"
+    },
+    {
+      "title": "Modular co-occurrence network (house style)",
+      "title_zh": "按模块分组的共现网络（house 风格）",
+      "slug": "modular-network",
+      "category": "network",
+      "tags": [
+        "module",
+        "network",
+        "co-occurrence",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "node": "节点",
+        "module": "模块"
+      },
+      "when_to_use": "突出网络模块内部连接和模块之间连接时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "network",
+      "task_zh": "网络",
+      "task_en": "Network",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/network/modular-network/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/modular-network/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/modular-network/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/network/modular-network/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/modular-network/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/modular-network/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/network/modular-network/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/modular-network/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/modular-network/make_data.py"
+        }
+      ],
+      "dir": "figures/network/modular-network",
+      "preview": "figures/network/modular-network/preview.png",
+      "docs_preview": "previews/modular-network.png",
+      "code": "figures/network/modular-network/plot.py",
+      "data": "figures/network/modular-network/data.csv",
+      "data_files": [
+        "figures/network/modular-network/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/modular-network/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/modular-network/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/network/modular-network",
+      "code_text": "\"\"\"Modular co-occurrence network with modules placed as separate clusters (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nnodes = sorted(set(d.source) | set(d.target))\nmodule = {n: n.split(\"-\")[0] for n in nodes}\nmods = sorted(set(module.values()))\nmod_col = {m: pal[i] for i, m in enumerate(mods)}\n\n# place each module on a circle, and modules around a larger circle\ncenters = {}\nfor i, m in enumerate(mods):\n    a = np.deg2rad(90 - i * 360 / len(mods))\n    centers[m] = np.array([1.55 * np.cos(a), 1.55 * np.sin(a)])\npos = {}\nfor m in mods:\n    members = [n for n in nodes if module[n] == m]\n    for j, n in enumerate(members):\n        a = np.deg2rad(90 - j * 360 / len(members))\n        pos[n] = centers[m] + np.array([0.62 * np.cos(a), 0.62 * np.sin(a)])\n\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\nfor r in d.itertuples(index=False):\n    x1, y1 = pos[r.source]\n    x2, y2 = pos[r.target]\n    if r.edge_type == \"between\":\n        ax.plot([x1, x2], [y1, y2], color=\"#B0B0B0\", lw=0.6, ls=(0, (2, 1.5)), zorder=1)\n    else:\n        ax.plot([x1, x2], [y1, y2], color=mod_col[module[r.source]], lw=0.7, alpha=0.55, zorder=1)\n\nfor n in nodes:\n    x, y = pos[n]\n    ax.scatter([x], [y], s=42, color=mod_col[module[n]], zorder=3, edgecolors=\"white\", linewidths=0.4)\n\nfor m in mods:\n    cx, cy = centers[m]\n    ax.text(cx, cy, m, ha=\"center\", va=\"center\", fontsize=8, color=mod_col[m])\n\nax.set_axis_off()\nax.margins(0.12)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "modular co-occurrence network (house style)\n按模块分组的共现网络（house 风格）\nmodular-network\n\nnetwork\n网络\nnetwork\n网络\nnetwork\n突出网络模块内部连接和模块之间连接时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nmodule network co-occurrence house-style\nnode 节点 module 模块"
     },
     {
       "title": "Correlation network",
@@ -11113,6 +11245,272 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/network/network",
       "code_text": "# Correlation network (house style). Edge width is |weight|; node fill is community.\n# Reads data.csv and data_nodes.csv. Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\n\n# 可调参数 -----------------------------------------------------------------\nweight_min <- 0.30\nshow_labels <- FALSE\ncolour_by <- \"community\" # community | none\n\nedges <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\nnodes <- utils::read.csv(\"data_nodes.csv\", stringsAsFactors = FALSE)\nedges <- edges[edges$weight >= weight_min, , drop = FALSE]\n# drop isolated nodes after the threshold\nkeep <- unique(c(edges$from, edges$to))\nnodes <- nodes[nodes$node %in% keep, , drop = FALSE]\n\ng <- igraph::graph_from_data_frame(edges[, c(\"from\", \"to\", \"weight\")], directed = FALSE, vertices = nodes)\nigraph::V(g)$degree <- igraph::degree(g)\nif (colour_by == \"none\") {\n  cols <- setNames(rep(pv_palette(\"house\")[[\"blue\"]], 4), c(\"C1\", \"C2\", \"C3\", \"C4\"))\n} else {\n  cols <- setNames(unname(pv_palette(\"house\")[1:4]), c(\"C1\", \"C2\", \"C3\", \"C4\"))\n}\ngrey <- pv_palette(\"house_grey\")\nfootnote <- \"Simulated data for illustration; not biological results\"\n\nset.seed(1)\np <- ggraph::ggraph(g, layout = \"fr\") +\n  ggraph::geom_edge_link(aes(width = weight), colour = grey[[\"ci\"]]) +\n  ggraph::geom_node_point(aes(fill = community, size = degree), shape = 21,\n                          colour = HOUSE_POINT$colour, stroke = HOUSE_POINT$stroke) +\n  ggraph::scale_edge_width(range = c(0.15, 0.9), guide = \"none\") +\n  scale_fill_manual(values = cols, name = \"Community\") +\n  scale_size(range = c(1.5, 3.4), guide = \"none\") +\n  coord_cartesian(clip = \"off\") +\n  labs(x = NULL, y = NULL, caption = footnote) +\n  guides(fill = guide_legend(override.aes = list(size = HOUSE_POINT$size))) +\n  theme_house() +\n  theme(axis.line = element_blank(), panel.border = element_blank(),\n        axis.text.x = element_blank(), axis.text.y = element_blank(), axis.ticks = element_blank(),\n        panel.grid = element_blank(),\n        legend.position = \"top\", legend.justification = \"left\",\n        legend.margin = margin(0, 0, 0, 0), legend.box.spacing = unit(1, \"mm\"),\n        plot.caption = element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]],\n                                    lineheight = 0.9, margin = margin(t = 0.8, unit = \"mm\")),\n        plot.caption.position = \"plot\")\n\nif (isTRUE(show_labels)) {\n  p <- p + ggraph::geom_node_text(aes(label = name), size = pv_pt2size(7), repel = TRUE,\n                                  colour = \"#1A1A1A\", family = house_family())\n}\nif (colour_by == \"none\") {\n  p <- p + guides(fill = \"none\")\n}\n\npv_save_house(p, \"figure\", cells = \"2x2\")\nmessage(\"wrote preview.png\")\n",
       "search_text": "correlation network\n相关性网络\nnetwork\n\nnetwork\n网络\nnetwork\n网络\nnetwork\n看特征之间的相关边、边权和社区结构时用。\n在 `plot.r` 调整 `weight_min` 过滤边，控制 `show_labels`（默认 `false`）显隐节点名，设定 `colour_by` 着色方式；在 `data.csv` 填 `from`、`to`、`weight`，在 `data_nodes.csv` 填 `node`。\nnetwork correlation community\nfrom 边的起点节点（字符串） to 边的终点节点（字符串） weight 相关或边权，0 到 1（数值） node data_nodes.csv 中的节点名（字符串） community 节点所属社区分组（字符串）"
+    },
+    {
+      "title": "Gene clustering dendrogram with module colours (house style)",
+      "title_zh": "基因聚类树与模块色带（house 风格）",
+      "slug": "wgcna-dendrogram",
+      "category": "network",
+      "tags": [
+        "dendrogram",
+        "module",
+        "coexpression",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "gene": "基因",
+        "module": "模块"
+      },
+      "when_to_use": "展示共表达基因如何从聚类树切分成模块时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "network",
+      "task_zh": "网络",
+      "task_en": "Network",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/network/wgcna-dendrogram/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/wgcna-dendrogram/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/wgcna-dendrogram/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/network/wgcna-dendrogram/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/wgcna-dendrogram/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/wgcna-dendrogram/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/network/wgcna-dendrogram/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/wgcna-dendrogram/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/wgcna-dendrogram/make_data.py"
+        }
+      ],
+      "dir": "figures/network/wgcna-dendrogram",
+      "preview": "figures/network/wgcna-dendrogram/preview.png",
+      "docs_preview": "previews/wgcna-dendrogram.png",
+      "code": "figures/network/wgcna-dendrogram/plot.py",
+      "data": "figures/network/wgcna-dendrogram/data.csv",
+      "data_files": [
+        "figures/network/wgcna-dendrogram/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/wgcna-dendrogram/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/wgcna-dendrogram/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/network/wgcna-dendrogram",
+      "code_text": "\"\"\"Gene clustering dendrogram with module colour band (house style). Simulated data.\nModules are cut from the hierarchical clustering of correlation distance.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom scipy.cluster.hierarchy import linkage, dendrogram, fcluster\nfrom scipy.spatial.distance import squareform\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\nn_modules = 3\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nmod_cols = [pal[0], pal[1], pal[2], \"#BDBDBD\"]\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\ngenes = d[\"gene\"].tolist()\nX = d.drop(columns=[\"gene\"]).to_numpy(dtype=float)\ncorr = np.corrcoef(X)\ndist = 1 - corr\nnp.fill_diagonal(dist, 0)\ndist = (dist + dist.T) / 2\nZ = linkage(squareform(dist, checks=False), method=\"average\")\nlabels = fcluster(Z, t=n_modules, criterion=\"maxclust\")\n\nfig, ax = house.house_figure(cells=cells)\ndn = dendrogram(Z, labels=genes, no_plot=True, color_threshold=0)\n# draw dendrogram lines\nfor xs, ys in zip(dn[\"icoord\"], dn[\"dcoord\"]):\n    ax.plot(xs, ys, color=\"#4A4A4A\", lw=0.8)\n\nleaf_order = dn[\"leaves\"]\n# colour band under leaves\nymax = max(max(v) for v in dn[\"dcoord\"])\nband_top = -0.04 * ymax\nband_bot = -0.12 * ymax\nfor i, leaf in enumerate(leaf_order):\n    x = 5 + 10 * i\n    col = mod_cols[(labels[leaf] - 1) % len(mod_cols)]\n    ax.add_patch(plt_rect := __import__(\"matplotlib\").patches.Rectangle(\n        (x - 4.2, band_bot), 8.4, band_top - band_bot, facecolor=col, edgecolor=\"none\"\n    ))\n\nax.set_xticks([5 + 10 * i for i in range(len(leaf_order))])\nax.set_xticklabels([genes[i] for i in leaf_order], rotation=90, fontsize=6)\nax.set_ylabel(\"Correlation distance\")\nax.set_xlim(0, 10 * len(leaf_order))\nax.set_ylim(band_bot - 0.02 * ymax, ymax * 1.05)\nax.spines[\"bottom\"].set_visible(False)\nax.tick_params(axis=\"x\", length=0)\n\n# module labels\nseen = {}\nfor i, leaf in enumerate(leaf_order):\n    m = int(labels[leaf])\n    seen.setdefault(m, []).append(i)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "gene clustering dendrogram with module colours (house style)\n基因聚类树与模块色带（house 风格）\nwgcna-dendrogram\n\nnetwork\n网络\nnetwork\n网络\nnetwork\n展示共表达基因如何从聚类树切分成模块时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ndendrogram module coexpression house-style\ngene 基因 module 模块"
+    },
+    {
+      "title": "Zi-Pi node-role plot (house style)",
+      "title_zh": "网络节点角色 Zi-Pi 图（house 风格）",
+      "slug": "zipi-roles",
+      "category": "network",
+      "tags": [
+        "zi-pi",
+        "network",
+        "module",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "node": "节点",
+        "zi": "模块内连接度",
+        "pi": "模块间参与系数"
+      },
+      "when_to_use": "用模块内连接度 Zi 和模块间参与系数 Pi 划分节点角色时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "network",
+      "task_zh": "网络",
+      "task_en": "Network",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/network/zipi-roles/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/zipi-roles/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/zipi-roles/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/network/zipi-roles/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/zipi-roles/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/zipi-roles/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/network/zipi-roles/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/network/zipi-roles/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/zipi-roles/make_data.py"
+        }
+      ],
+      "dir": "figures/network/zipi-roles",
+      "preview": "figures/network/zipi-roles/preview.png",
+      "docs_preview": "previews/zipi-roles.png",
+      "code": "figures/network/zipi-roles/plot.py",
+      "data": "figures/network/zipi-roles/data.csv",
+      "data_files": [
+        "figures/network/zipi-roles/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/zipi-roles/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/network/zipi-roles/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/network/zipi-roles",
+      "code_text": "\"\"\"Zi-Pi plot of network node roles (house style). Simulated data.\nThresholds: Zi = 2.5 and Pi = 0.62.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\nzi_cut = 2.5\npi_cut = 0.62\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nrole_col = {\n    \"Peripheral\": \"#8C8C8C\",\n    \"Connector\": pal[0],\n    \"Module hub\": pal[1],\n    \"Network hub\": pal[3],\n}\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\n\ndef role(zi, pi):\n    if zi > zi_cut and pi > pi_cut:\n        return \"Network hub\"\n    if zi > zi_cut:\n        return \"Module hub\"\n    if pi > pi_cut:\n        return \"Connector\"\n    return \"Peripheral\"\n\nd[\"role\"] = [role(z, p) for z, p in zip(d.zi, d.pi)]\nfig, ax = house.house_figure(cells=cells)\nfor name in [\"Peripheral\", \"Connector\", \"Module hub\", \"Network hub\"]:\n    sub = d[d.role == name]\n    ax.scatter(sub.pi, sub.zi, s=22, color=role_col[name], edgecolors=\"white\", linewidths=0.3, zorder=3)\nax.axvline(pi_cut, color=\"#666666\", lw=0.6, ls=(0, (3, 2)))\nax.axhline(zi_cut, color=\"#666666\", lw=0.6, ls=(0, (3, 2)))\nax.set_xlabel(\"Among-module connectivity (Pi)\")\nax.set_ylabel(\"Within-module connectivity (Zi)\")\nax.set_xlim(-0.02, 1.0)\nymin = min(-2.6, float(d.zi.min()) - 0.3)\nax.set_ylim(ymin, max(4.0, float(d.zi.max()) + 0.4))\n\n# role names in corners\nax.text(0.02, ax.get_ylim()[0] + 0.15, \"Peripheral\", color=role_col[\"Peripheral\"], fontsize=7, ha=\"left\", va=\"bottom\")\nax.text(0.98, ax.get_ylim()[0] + 0.15, \"Connector\", color=role_col[\"Connector\"], fontsize=7, ha=\"right\", va=\"bottom\")\nax.text(0.02, ax.get_ylim()[1] - 0.12, \"Module hub\", color=role_col[\"Module hub\"], fontsize=7, ha=\"left\", va=\"top\")\nax.text(0.98, ax.get_ylim()[1] - 0.12, \"Network hub\", color=role_col[\"Network hub\"], fontsize=7, ha=\"right\", va=\"top\")\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "zi-pi node-role plot (house style)\n网络节点角色 zi-pi 图（house 风格）\nzipi-roles\n\nnetwork\n网络\nnetwork\n网络\nnetwork\n用模块内连接度 zi 和模块间参与系数 pi 划分节点角色时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nzi-pi network module house-style\nnode 节点 zi 模块内连接度 pi 模块间参与系数"
+    },
+    {
+      "title": "Ancestral-state reconstruction on a phylogeny (house style)",
+      "title_zh": "系统树上的祖先性状重建（house 风格）",
+      "slug": "ancestral-states",
+      "category": "phylogeny",
+      "tags": [
+        "ancestral-state",
+        "phylogeny",
+        "trait",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "node": "节点",
+        "parent": "父节点",
+        "state": "性状状态"
+      },
+      "when_to_use": "在内部节点用饼图表示祖先性状的状态概率时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "phylogeny",
+      "task_zh": "系统发育",
+      "task_en": "Phylogeny",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/phylogeny/ancestral-states/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/ancestral-states/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/ancestral-states/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/phylogeny/ancestral-states/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/ancestral-states/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/ancestral-states/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/phylogeny/ancestral-states/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/ancestral-states/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/ancestral-states/make_data.py"
+        }
+      ],
+      "dir": "figures/phylogeny/ancestral-states",
+      "preview": "figures/phylogeny/ancestral-states/preview.png",
+      "docs_preview": "previews/ancestral-states.png",
+      "code": "figures/phylogeny/ancestral-states/plot.py",
+      "data": "figures/phylogeny/ancestral-states/data.csv",
+      "data_files": [
+        "figures/phylogeny/ancestral-states/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/ancestral-states/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/ancestral-states/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/phylogeny/ancestral-states",
+      "code_text": "\"\"\"Phylogeny with ancestral-state probabilities at internal nodes (house style).\nSimulated data. Pie size is constant; slices are the probability of each state.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import Wedge, Circle\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nstates = [\"State A\", \"State B\", \"State C\"]\ncols = {\"State A\": pal[0], \"State B\": pal[1], \"State C\": pal[2]}\nprob_cols = [\"p_state_a\", \"p_state_b\", \"p_state_c\"]\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nparent, age, tip, children = {}, {}, {}, {}\ntip_state, probs = {}, {}\nfor r in d.itertuples(index=False):\n    parent[r.node] = r.parent if isinstance(r.parent, str) and r.parent else None\n    age[r.node] = float(r.age)\n    tip[r.node] = bool(int(r.is_tip))\n    children.setdefault(r.node, [])\n    tip_state[r.node] = r.tip_state if isinstance(r.tip_state, str) else \"\"\n    probs[r.node] = [float(r.p_state_a), float(r.p_state_b), float(r.p_state_c)]\nfor node, par in parent.items():\n    if par:\n        children.setdefault(par, []).append(node)\nroot = [n for n, p in parent.items() if p is None][0]\n\norder, y = [], {}\ndef place(n):\n    kids = children.get(n, [])\n    if not kids:\n        y[n] = float(len(order))\n        order.append(n)\n        return y[n]\n    ys = [place(c) for c in kids]\n    y[n] = float(np.mean(ys))\n    return y[n]\nplace(root)\n\nfig, ax = house.house_figure(cells=cells)\nroot_age = age[root]\n\ndef draw(n):\n    kids = children.get(n, [])\n    if kids:\n        ys = [y[c] for c in kids]\n        ax.plot([age[n], age[n]], [min(ys), max(ys)], color=\"#4A4A4A\", lw=1.0, zorder=1)\n    for c in kids:\n        ax.plot([age[n], age[c]], [y[c], y[c]], color=\"#4A4A4A\", lw=1.0, zorder=1)\n        draw(c)\ndraw(root)\n\n# pies at internal nodes, in axes coordinates via scatter size approximation\n# Use wedges in data coordinates; x and y scales differ, so draw pies in display space.\nfig.canvas.draw()\ntrans = ax.transData\ninv = ax.transData.inverted()\n\ndef pie(node, radius_pt=7.5):\n    x, yy = age[node], y[node]\n    cx, cy = trans.transform((x, yy))\n    r = radius_pt * fig.dpi / 72.0\n    start = 90.0\n    ps = probs[node]\n    total = sum(ps) or 1.0\n    for p, name in zip(ps, states):\n        if p <= 0:\n            continue\n        sweep = 360.0 * p / total\n        # wedge expects display? Wedge is in data coords. Convert circle points.\n        wedge = Wedge((x, yy), 0.01, start - sweep, start, facecolor=cols[name], edgecolor=\"white\", lw=0.3)\n        ax.add_patch(wedge)\n        start -= sweep\n\n# Better: draw pies using a fixed data radius after matching aspect roughly.\n# Compute data radius corresponding to 7 pt.\nx0, y0 = trans.transform((0, 0))\nx1, _ = trans.transform((1, 0))\n_, y1 = trans.transform((0, 1))\ndx = abs(x1 - x0)\ndy = abs(y1 - y0)\nrpt = 6.2 * fig.dpi / 72.0\n\ndef pie_data(node):\n    x, yy = float(age[node]), float(y[node])\n    # ellipse radii so the pie looks circular on screen\n    rx = rpt / dx\n    ry = rpt / dy\n    start = 90.0\n    ps = probs[node]\n    total = sum(ps) or 1.0\n    for p, name in zip(ps, states):\n        if p <= 0:\n            continue\n        sweep = 360.0 * p / total\n        theta = np.linspace(np.deg2rad(start - sweep), np.deg2rad(start), 24)\n        xs = [x] + list(x + rx * np.cos(theta))\n        ys = [yy] + list(yy + ry * np.sin(theta))\n        ax.fill(xs, ys, color=cols[name], zorder=3, lw=0)\n        start -= sweep\n    # outline\n    theta = np.linspace(0, 2 * np.pi, 60)\n    ax.plot(x + rx * np.cos(theta), yy + ry * np.sin(theta), color=\"white\", lw=0.4, zorder=4)\n\nfor n in parent:\n    if not tip[n]:\n        pie_data(n)\n\nfor t in order:\n    ax.scatter([0], [y[t]], s=28, color=cols[tip_state[t]], zorder=3, edgecolors=\"white\", linewidths=0.3)\n    ax.text(-0.35, y[t], t, ha=\"left\", va=\"center\", fontsize=7)\n\nfor i, name in enumerate(states):\n    ax.scatter([root_age - 0.2], [len(order) - 0.55 - i * 0.55], s=26, color=cols[name], zorder=3)\n    ax.text(root_age - 0.45, len(order) - 0.55 - i * 0.55, name, ha=\"left\", va=\"center\", fontsize=7, color=cols[name])\n\nax.set_xlim(root_age + 0.8, -2.3)\nax.set_ylim(-0.6, len(order) + 0.15)\nax.set_xlabel(\"Time before present\")\nax.set_yticks([])\nfor side in (\"left\", \"right\", \"top\"):\n    ax.spines[side].set_visible(False)\nax.tick_params(axis=\"y\", length=0)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "ancestral-state reconstruction on a phylogeny (house style)\n系统树上的祖先性状重建（house 风格）\nancestral-states\n\nphylogeny\n系统发育\nphylogeny\n系统发育\nphylogeny\n在内部节点用饼图表示祖先性状的状态概率时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nancestral-state phylogeny trait house-style\nnode 节点 parent 父节点 state 性状状态"
+    },
+    {
+      "title": "Circular phylogeny with an outer trait ring (house style)",
+      "title_zh": "环形系统树加外圈性状（house 风格）",
+      "slug": "circular-tree-trait",
+      "category": "phylogeny",
+      "tags": [
+        "circular-tree",
+        "trait",
+        "phylogeny",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "tip": "叶节点",
+        "trait": "离散性状"
+      },
+      "when_to_use": "叶节点较多、需要把系统树画成环形并在外圈标注离散性状时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "phylogeny",
+      "task_zh": "系统发育",
+      "task_en": "Phylogeny",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/phylogeny/circular-tree-trait/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/circular-tree-trait/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/circular-tree-trait/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/phylogeny/circular-tree-trait/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/circular-tree-trait/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/circular-tree-trait/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/phylogeny/circular-tree-trait/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/circular-tree-trait/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/circular-tree-trait/make_data.py"
+        }
+      ],
+      "dir": "figures/phylogeny/circular-tree-trait",
+      "preview": "figures/phylogeny/circular-tree-trait/preview.png",
+      "docs_preview": "previews/circular-tree-trait.png",
+      "code": "figures/phylogeny/circular-tree-trait/plot.py",
+      "data": "figures/phylogeny/circular-tree-trait/data.csv",
+      "data_files": [
+        "figures/phylogeny/circular-tree-trait/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/circular-tree-trait/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/circular-tree-trait/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/phylogeny/circular-tree-trait",
+      "code_text": "\"\"\"Circular phylogeny with an outer discrete-trait ring (house style). Simulated data.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import Wedge, Rectangle\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\nopen_angle = 28.0\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nclade_cols = {\"Clade A\": pal[0], \"Clade B\": pal[1], \"Clade C\": pal[2]}\ntrait_cols = {\"Habitat 1\": pal[3], \"Habitat 2\": pal[5], \"Habitat 3\": pal[6]}\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nparent, length, children = {}, {}, {}\nclade, trait = {}, {}\nfor r in d.itertuples(index=False):\n    parent[r.node] = r.parent if isinstance(r.parent, str) and r.parent else None\n    length[r.node] = float(r.branch_length)\n    children.setdefault(r.node, [])\n    clade[r.node] = r.clade if isinstance(r.clade, str) else \"\"\n    trait[r.node] = r.trait if isinstance(r.trait, str) else \"\"\nfor node, par in parent.items():\n    if par:\n        children.setdefault(par, []).append(node)\nroot = [n for n, p in parent.items() if p is None][0]\n\norder = []\ndef leaf_order(n):\n    kids = children.get(n, [])\n    if not kids:\n        order.append(n)\n        return\n    for c in kids:\n        leaf_order(c)\nleaf_order(root)\n\nnleaf = len(order)\nspan = 360.0 - open_angle\nangles = {name: np.deg2rad(90 - open_angle / 2 - (i + 0.5) * span / nleaf) for i, name in enumerate(order)}\n\nradius = {root: 0.0}\ndef set_radius(n):\n    for c in children.get(n, []):\n        radius[c] = radius[n] + max(length[c], 0.15)\n        set_radius(c)\nset_radius(root)\ntip_r = max(radius[t] for t in order)\nfor t in order:\n    radius[t] = tip_r\n\nang = dict(angles)\ndef set_angle(n):\n    kids = children.get(n, [])\n    if not kids:\n        return ang[n]\n    vals = [set_angle(c) for c in kids]\n    ang[n] = float(np.mean(vals))\n    return ang[n]\nset_angle(root)\n\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\n\ndef xy(r, a):\n    return r * np.cos(a), r * np.sin(a)\n\ndef branch_color(n):\n    leaves = []\n    def collect(k):\n        if not children.get(k):\n            leaves.append(k)\n            return\n        for c in children[k]:\n            collect(c)\n    collect(n)\n    cols = {clade[t] for t in leaves}\n    if len(cols) == 1:\n        return clade_cols[next(iter(cols))]\n    return \"#4D4D4D\"\n\ndef draw(n):\n    kids = children.get(n, [])\n    if not kids:\n        return\n    a0 = min(ang[c] for c in kids)\n    a1 = max(ang[c] for c in kids)\n    ts = np.linspace(a0, a1, 48)\n    rr = radius[n]\n    ax.plot(rr * np.cos(ts), rr * np.sin(ts), color=\"#4D4D4D\", lw=0.9, solid_capstyle=\"round\")\n    for c in kids:\n        x0, y0 = xy(radius[n], ang[c])\n        x1, y1 = xy(radius[c], ang[c])\n        ax.plot([x0, x1], [y0, y1], color=branch_color(c), lw=1.05, solid_capstyle=\"round\")\n        draw(c)\ndraw(root)\n\nr0 = tip_r + 0.16\nr1 = tip_r + 0.38\nhalf = np.deg2rad(span / nleaf) * 0.40\nfor t in order:\n    a = angles[t]\n    ax.add_patch(Wedge((0, 0), r1, np.rad2deg(a - half), np.rad2deg(a + half), width=r1 - r0,\n                       facecolor=trait_cols[trait[t]], edgecolor=\"white\", linewidth=0.3))\n    lab_r = r1 + 0.14\n    x, y = xy(lab_r, a)\n    deg = np.rad2deg(a) % 360\n    upright = deg < 90 or deg > 270\n    rot = deg if upright else deg + 180\n    ha = \"left\" if upright else \"right\"\n    ax.text(x, y, t, rotation=rot, rotation_mode=\"anchor\", ha=ha, va=\"center\", fontsize=6, color=\"#222222\")\n\n# legend in the open sector at the top\nax.text(0, tip_r + 0.72, \"Habitat\", ha=\"center\", va=\"center\", fontsize=7, color=\"#333333\")\nfor i, (name, col) in enumerate(trait_cols.items()):\n    yy = tip_r + 0.48 - i * 0.22\n    ax.add_patch(Rectangle((-0.62, yy - 0.07), 0.14, 0.14, facecolor=col, edgecolor=\"none\"))\n    ax.text(-0.42, yy, name, ha=\"left\", va=\"center\", fontsize=6.5, color=col)\n\nlim = tip_r + 1.15\nax.set_xlim(-lim, lim)\nax.set_ylim(-lim, lim + 0.15)\nax.set_axis_off()\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "circular phylogeny with an outer trait ring (house style)\n环形系统树加外圈性状（house 风格）\ncircular-tree-trait\n\nphylogeny\n系统发育\nphylogeny\n系统发育\nphylogeny\n叶节点较多、需要把系统树画成环形并在外圈标注离散性状时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ncircular-tree trait phylogeny house-style\ntip 叶节点 trait 离散性状"
     },
     {
       "title": "Annotated phylogeny",
@@ -11215,6 +11613,139 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/phylogeny/phylo-tree",
       "code_text": "# Annotated phylogeny (house style): branches coloured by population (house colours), bootstrap values\n# on well-supported branches, population names written as clade strips right of the tips (no legend).\n# The tree panel has no frame. Reads data.csv only. Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\n\n# 可调参数 -----------------------------------------------------------------\nlayout <- \"rectangular\" # rectangular | circular | fan | dendrogram\nshow_bootstrap <- TRUE\nbootstrap_min <- 70\nshow_tip_bar <- FALSE\nshow_tip_label <- TRUE\n\nfootnote <- \"Simulated data;\\nnot biological results\"\nhp <- pv_palette(\"house\"); grey <- pv_palette(\"house_grey\")\n# label text: the group colour if it reaches 3:1 contrast on white (no new colours)\ntext_col <- function(hex) {\n  v <- grDevices::col2rgb(hex) / 255\n  v <- ifelse(v <= 0.03928, v / 12.92, ((v + 0.055) / 1.055)^2.4)\n  ratio <- 1.05 / (colSums(c(0.2126, 0.7152, 0.0722) * v) + 0.05)\n  # below 3:1, use the darker step of the same hue where one exists in the house palettes\n  # (orange -> chrom12 orange #E17927, 3.01:1); otherwise #1A1A1A\n  darker <- c(\"#E17D52\" = \"#E17927\", \"#F77E12\" = \"#E17927\")\n  up <- toupper(hex)\n  stats::setNames(ifelse(ratio >= 3, hex, ifelse(up %in% names(darker), darker[up], \"#1A1A1A\")),\n                  names(hex))\n}\ncaption_theme <- theme(plot.caption = element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]],\n                                                   lineheight = 0.9, margin = margin(t = 0.8, unit = \"mm\")),\n                       plot.caption.position = \"plot\")\n# push end-of-line label positions apart to at least `gap` (data units), keeping their order\nspread <- function(y, gap) {\n  o <- order(y); z <- y[o]\n  for (i in seq_along(z)[-1]) z[i] <- max(z[i], z[i - 1] + gap)\n  shift <- mean(z) - mean(y[o]); z <- z - shift\n  for (i in seq_along(z)[-1]) z[i] <- max(z[i], z[i - 1] + gap)\n  y[o] <- z; y\n}\n# fixed house colour per population (same in every B2 figure)\ngrp_cols <- c(\"Wild N\" = hp[[\"blue\"]], \"Wild S\" = hp[[\"sky\"]], \"Landrace E\" = hp[[\"green\"]],\n              \"Landrace W\" = hp[[\"gold\"]], \"Cultivar A\" = hp[[\"red\"]], \"Cultivar B\" = hp[[\"purple\"]])\n# populations ordered by geography (mean sampling latitude, north -> south) on the geo palette\npop_geo <- stats::setNames(pv_palette(\"geo\"),\n                           c(\"Wild N\", \"Cultivar A\", \"Landrace W\", \"Landrace E\", \"Cultivar B\", \"Wild S\"))\n\ndf <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\n\nedges_to_phylo <- function(df) {\n  tip_names <- sort(setdiff(df$tip, df$parent))\n  root <- setdiff(df$parent, df$tip)\n  internals <- c(root, sort(setdiff(unique(df$parent), root)))\n  ids <- setNames(seq_along(c(tip_names, internals)), c(tip_names, internals))\n  edge <- cbind(unname(ids[df$parent]), unname(ids[df$tip]))\n  bs_map <- setNames(df$bootstrap, df$tip)\n  node_label <- bs_map[internals]\n  node_label[is.na(node_label)] <- \"\"\n  tr <- list(\n    edge = edge,\n    edge.length = df$length,\n    tip.label = tip_names,\n    node.label = as.character(node_label),\n    Nnode = length(internals)\n  )\n  class(tr) <- \"phylo\"\n  gmap <- setNames(df$group[match(tip_names, df$tip)], tip_names)\n  gmap <- gmap[!is.na(gmap)]\n  groups <- split(names(gmap), gmap)\n  tr <- ggtree::groupOTU(tr, groups, group_name = \"group\")\n  tr\n}\n\ntr <- edges_to_phylo(df)\nlay <- if (layout == \"dendrogram\") \"rectangular\" else layout\nbrlen <- if (layout == \"dendrogram\") \"none\" else \"branch.length\"\ngrp_cols <- c(North = hp[[\"blue\"]], South = hp[[\"red\"]], East = hp[[\"green\"]], West = hp[[\"purple\"]])\n\np <- ggtree::ggtree(tr, aes(colour = group), layout = lay, branch.length = brlen,\n                    linewidth = pv_house_lw(\"main\")) +\n  scale_colour_manual(values = grp_cols, guide = \"none\", na.value = grey[[\"dark\"]]) +\n  labs(x = if (layout == \"dendrogram\") NULL else \"Divergence\", caption = footnote) +\n  theme_house() +\n  theme(\n    panel.border = element_blank(),\n    axis.line.x = if (layout %in% c(\"rectangular\")) element_line(linewidth = pv_house_lw(\"frame\")) else element_blank(),\n    axis.text.x = if (layout %in% c(\"rectangular\")) element_text() else element_blank(),\n    axis.ticks.x = if (layout %in% c(\"rectangular\")) element_line() else element_blank(),\n    axis.line.y = element_blank(),\n    axis.text.y = element_blank(),\n    axis.ticks.y = element_blank(),\n    plot.margin = margin(1, 1.5, 1, 1, \"mm\")\n  ) +\n  caption_theme\n\nif (isTRUE(show_tip_label) && layout %in% c(\"rectangular\", \"dendrogram\")) {\n  p <- p + ggtree::geom_tiplab(size = pv_pt2size(7), colour = \"#1A1A1A\", offset = 0.02, family = house_family())\n}\nif (isTRUE(show_tip_label) && layout %in% c(\"circular\", \"fan\")) {\n  p <- p + ggtree::geom_tiplab2(size = pv_pt2size(7), colour = \"#1A1A1A\", offset = 0.02, family = house_family())\n}\nif (isTRUE(show_bootstrap)) {\n  nd <- p$data[!p$data$isTip & nzchar(p$data$label), , drop = FALSE]\n  nd$bs <- suppressWarnings(as.numeric(nd$label))\n  nd <- nd[!is.na(nd$bs) & nd$bs >= bootstrap_min & !is.na(nd$branch.length), , drop = FALSE]\n  # A value is written only on a branch long enough to hold it (about 4 mm of the ~80 mm wide\n  # x range); shorter branches would push the number into the parent node or the tip labels.\n  short <- 0.05 * max(p$data$x) * 1.13\n  nd <- nd[nd$branch.length >= short, , drop = FALSE]\n  nd$xlab <- nd$x - 0.55 * nd$branch.length\n  p <- p + geom_text(\n    data = nd,\n    aes(x = xlab, y = y, label = label),\n    nudge_y = 0.55, vjust = 0, hjust = 0.5,\n    size = pv_pt2size(7), colour = grey[[\"mid\"]], family = house_family(),\n    inherit.aes = FALSE\n  )\n}\n\n# population names as clade strips beyond the tip labels (rectangular trees)\nif (layout %in% c(\"rectangular\", \"dendrogram\")) {\n  td <- p$data[p$data$isTip & !is.na(p$data$group) & p$data$group %in% names(grp_cols), ]\n  xmax <- max(p$data$x)\n  strip_x <- xmax * 1.16\n  st <- do.call(rbind, lapply(split(td, as.character(td$group)), function(d)\n    data.frame(group = d$group[1], y0 = min(d$y) - 0.3, y1 = max(d$y) + 0.3, ym = mean(range(d$y)))))\n  p <- p +\n    geom_segment(data = st, aes(x = strip_x, xend = strip_x, y = y0, yend = y1), inherit.aes = FALSE,\n                 colour = grp_cols[as.character(st$group)], linewidth = pv_house_lw(\"main\")) +\n    geom_text(data = st, aes(x = strip_x, y = ym, label = group), inherit.aes = FALSE, hjust = -0.15,\n              colour = text_col(grp_cols)[as.character(st$group)], size = pv_pt2size(7),\n              family = house_family()) +\n    scale_x_continuous(expand = expansion(mult = c(0.01, 0.12))) +\n    coord_cartesian(clip = \"off\")\n}\n\nif (isTRUE(show_tip_bar) && layout %in% c(\"rectangular\", \"dendrogram\")) {\n  tip_len <- df[!is.na(df$group), c(\"tip\", \"length\", \"group\")]\n  yd <- p$data[p$data$isTip, c(\"label\", \"y\")]\n  tip_len <- merge(tip_len, yd, by.x = \"tip\", by.y = \"label\")\n  p2 <- ggplot(tip_len, aes(length, y, fill = group)) +\n    geom_col(width = 0.7, orientation = \"y\") +\n    scale_fill_manual(values = grp_cols, guide = \"none\") +\n    scale_y_continuous(limits = range(p$data$y) + c(-0.5, 0.5), expand = c(0, 0)) +\n    labs(x = \"Tip length\", y = NULL) +\n    theme_house() +\n    theme(axis.text.y = element_blank(), axis.ticks.y = element_blank())\n  p <- patchwork::wrap_plots(p, p2, nrow = 1, widths = c(1.4, 0.45))\n}\n\npv_save_house(p, \"figure\", cells = if (layout %in% c(\"circular\", \"fan\")) \"2x2\" else \"2x3\", bump = 0)\nmessage(\"wrote preview.png\")\n",
       "search_text": "annotated phylogeny\n分组着色系统树\nphylo-tree\n\nphylogeny\n系统发育\nphylogeny\n系统发育\nphylogeny\n按群体给分支上色，并在内部节点标出支持率时用。\nlayout 更改为 \"rectangular\"、\"circular\"、\"fan\" 或 \"dendrogram\"；show_bootstrap 设为 true 时在足够长的分支上写入数值，bootstrap_min 默认 70；show_tip_bar 设为 false 隐藏分支长度条面板，或 true 为矩形或树状图布局添加面板；show_tip_label 设为 true 或 false 显示或隐藏末端标签。\nphylogeny ggtree population\ntip 子节点名；内部节点为 n 加编号（字符串） parent 父节点名（字符串） length 枝长（数值） group 叶节点群体；内部节点留空（字符串） bootstrap 进入该节点的支持率；叶节点和根留空（数值）"
+    },
+    {
+      "title": "Tanglegram comparing two trees (house style)",
+      "title_zh": "两棵树的对照缠结图（house 风格）",
+      "slug": "tanglegram-pair",
+      "category": "phylogeny",
+      "tags": [
+        "tanglegram",
+        "phylogeny",
+        "comparison",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "tip": "叶节点名称",
+        "tree": "所属树"
+      },
+      "when_to_use": "对照两棵树中同名叶节点的位置，查看分支是否一致时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "phylogeny",
+      "task_zh": "系统发育",
+      "task_en": "Phylogeny",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/phylogeny/tanglegram-pair/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/tanglegram-pair/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/tanglegram-pair/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/phylogeny/tanglegram-pair/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/tanglegram-pair/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/tanglegram-pair/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/phylogeny/tanglegram-pair/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/tanglegram-pair/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/tanglegram-pair/make_data.py"
+        }
+      ],
+      "dir": "figures/phylogeny/tanglegram-pair",
+      "preview": "figures/phylogeny/tanglegram-pair/preview.png",
+      "docs_preview": "previews/tanglegram-pair.png",
+      "code": "figures/phylogeny/tanglegram-pair/plot.py",
+      "data": "figures/phylogeny/tanglegram-pair/data.csv",
+      "data_files": [
+        "figures/phylogeny/tanglegram-pair/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/tanglegram-pair/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/tanglegram-pair/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/phylogeny/tanglegram-pair",
+      "code_text": "\"\"\"Tanglegram of two tip-matched trees (house style). Simulated data.\nTips are aligned on facing vertical lines so labels stay outside the branches.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.collections import LineCollection\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\nlabel_pad = 0.04\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nleft_col, right_col = pal[0], pal[1]\nlink_col = \"#7A7A7A\"\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\n\n\ndef build(side):\n    sub = d[d.tree == side]\n    parent, length, tip, children = {}, {}, {}, {}\n    for r in sub.itertuples(index=False):\n        parent[r.node] = r.parent if isinstance(r.parent, str) and r.parent else None\n        length[r.node] = float(r.branch_length)\n        tip[r.node] = bool(int(r.is_tip))\n        children.setdefault(r.node, [])\n    for node, par in parent.items():\n        if par:\n            children.setdefault(par, []).append(node)\n    root = [n for n, p in parent.items() if p is None][0]\n    return root, children, length, tip\n\n\ndef layout(root, children):\n    y, order = {}, []\n\n    def place(n):\n        kids = children.get(n, [])\n        if not kids:\n            y[n] = float(len(order))\n            order.append(n)\n            return y[n]\n        ys = [place(c) for c in kids]\n        y[n] = float(np.mean(ys))\n        return y[n]\n\n    place(root)\n    # cladogram depth: distance from the tip, so tips share one x\n    height = {}\n\n    def depth_from_tip(n):\n        kids = children.get(n, [])\n        if not kids:\n            height[n] = 0.0\n            return 0.0\n        height[n] = 1.0 + max(depth_from_tip(c) for c in kids)\n        return height[n]\n\n    depth_from_tip(root)\n    return y, order, height\n\n\ndef draw_tree(ax, root, children, y, height, tip_x, root_x, color):\n    span = height[root] or 1.0\n\n    def xpos(n):\n        # tips at tip_x, root at root_x\n        return tip_x + (root_x - tip_x) * (height[n] / span)\n\n    segs = []\n\n    def walk(n):\n        kids = children.get(n, [])\n        if not kids:\n            return\n        xp = xpos(n)\n        ys = [y[c] for c in kids]\n        segs.append([(xp, min(ys)), (xp, max(ys))])\n        for c in kids:\n            segs.append([(xp, y[c]), (xpos(c), y[c])])\n            walk(c)\n\n    walk(root)\n    ax.add_collection(LineCollection(segs, colors=color, linewidths=1.15, zorder=2))\n    return xpos\n\n\nlroot, lch, llen, ltip = build(\"left\")\nrroot, rch, rlen, rtip = build(\"right\")\nly, lorder, lh = layout(lroot, lch)\nry, rorder, rh = layout(rroot, rch)\nnmax = max(len(lorder), len(rorder))\n\nfig, ax = house.house_figure(cells=cells)\nleft_tip, left_root = 0.34, 0.02\nright_tip, right_root = 0.66, 0.98\nlx = draw_tree(ax, lroot, lch, ly, lh, left_tip, left_root, left_col)\nrx = draw_tree(ax, rroot, rch, ry, rh, right_tip, right_root, right_col)\n\nfor name in lorder:\n    ax.text(left_tip + label_pad, ly[name], name, ha=\"left\", va=\"center\", fontsize=6.5, color=left_col)\nfor name in rorder:\n    ax.text(right_tip - label_pad, ry[name], name, ha=\"right\", va=\"center\", fontsize=6.5, color=right_col)\n\n# links start outside the labels\nfor name in lorder:\n    if name not in set(rorder):\n        continue\n    ax.plot([0.455, 0.545], [ly[name], ry[name]], color=link_col, lw=0.55, zorder=1)\n\nax.text(left_root, nmax - 0.05, \"Tree A\", color=left_col, fontsize=8, ha=\"left\", va=\"bottom\")\nax.text(right_root, nmax - 0.05, \"Tree B\", color=right_col, fontsize=8, ha=\"right\", va=\"bottom\")\nax.set_xlim(-0.01, 1.01)\nax.set_ylim(-0.6, nmax + 0.55)\nax.set_axis_off()\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "tanglegram comparing two trees (house style)\n两棵树的对照缠结图（house 风格）\ntanglegram-pair\n\nphylogeny\n系统发育\nphylogeny\n系统发育\nphylogeny\n对照两棵树中同名叶节点的位置，查看分支是否一致时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ntanglegram phylogeny comparison house-style\ntip 叶节点名称 tree 所属树"
+    },
+    {
+      "title": "Time-calibrated tree coloured by divergence time (house style)",
+      "title_zh": "按分化时间着色的时间树（house 风格）",
+      "slug": "time-tree",
+      "category": "phylogeny",
+      "tags": [
+        "chronogram",
+        "divergence",
+        "phylogeny",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "node": "节点",
+        "parent": "父节点",
+        "age": "距今时间"
+      },
+      "when_to_use": "沿时间轴展示物种分歧历史，并用颜色表示分化时间时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "phylogeny",
+      "task_zh": "系统发育",
+      "task_en": "Phylogeny",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/phylogeny/time-tree/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/time-tree/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/time-tree/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/phylogeny/time-tree/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/time-tree/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/time-tree/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/phylogeny/time-tree/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/phylogeny/time-tree/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/time-tree/make_data.py"
+        }
+      ],
+      "dir": "figures/phylogeny/time-tree",
+      "preview": "figures/phylogeny/time-tree/preview.png",
+      "docs_preview": "previews/time-tree.png",
+      "code": "figures/phylogeny/time-tree/plot.py",
+      "data": "figures/phylogeny/time-tree/data.csv",
+      "data_files": [
+        "figures/phylogeny/time-tree/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/time-tree/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/phylogeny/time-tree/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/phylogeny/time-tree",
+      "code_text": "\"\"\"Time-calibrated phylogeny coloured by divergence time (house style). Simulated data.\nx axis runs from the root age to the present. Branch colour follows the age of the child node.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.collections import LineCollection\nfrom matplotlib.colors import Normalize\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\nperiods = [\n    (145.0, 66.0, \"Cretaceous\"),\n    (66.0, 23.0, \"Paleogene\"),\n    (23.0, 2.6, \"Neogene\"),\n    (2.6, 0.0, \"Q\"),\n]\n\nhouse.apply_house_style()\ncmap = house.house_cmap(\"house_warm\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nparent, age, children, tip = {}, {}, {}, {}\nfor r in d.itertuples(index=False):\n    parent[r.node] = r.parent if isinstance(r.parent, str) and r.parent else None\n    age[r.node] = float(r.age_mya)\n    tip[r.node] = bool(int(r.is_tip))\n    children.setdefault(r.node, [])\nfor node, par in parent.items():\n    if par:\n        children.setdefault(par, []).append(node)\nroot = [n for n, p in parent.items() if p is None][0]\n\norder = []\ny = {}\ndef place(n):\n    kids = children.get(n, [])\n    if not kids:\n        y[n] = float(len(order))\n        order.append(n)\n        return y[n]\n    ys = [place(c) for c in kids]\n    y[n] = float(np.mean(ys))\n    return y[n]\nplace(root)\n\nfig, ax = house.house_figure(cells=cells)\nroot_age = age[root]\n# geological bands\nband_cols = [\"#F4F1EA\", \"#E7EEF4\", \"#F7F1E4\", \"#EEEEEE\"]\nfor (old, young, name), col in zip(periods, band_cols):\n    left = max(young, 0.0)\n    right = min(old, root_age + 4)\n    if right <= left:\n        continue\n    ax.axvspan(left, right, color=col, zorder=0)\n    mid = (left + right) / 2\n    if name != \"Q\":\n        ax.text(mid, len(order) - 0.15, name, ha=\"center\", va=\"bottom\", fontsize=6.5, color=\"#555555\")\n\nnorm = Normalize(vmin=0.0, vmax=root_age)\nsegs, cols = [], []\ndef draw(n):\n    for c in children.get(n, []):\n        # horizontal branch from parent age to child age, at child y\n        segs.append([(age[n], y[c]), (age[c], y[c])])\n        cols.append(cmap(norm((age[n] + age[c]) / 2)))\n        draw(c)\n    kids = children.get(n, [])\n    if kids:\n        ys = [y[c] for c in kids]\n        segs.append([(age[n], min(ys)), (age[n], max(ys))])\n        cols.append(cmap(norm(age[n])))\ndraw(root)\nax.add_collection(LineCollection(segs, colors=cols, linewidths=1.6, zorder=2))\n\nfor t in order:\n    ax.plot(age[t], y[t], \"o\", ms=3.2, color=cmap(norm(0.0)), markeredgecolor=\"none\", zorder=3)\n    ax.text(-2.2, y[t], t, ha=\"right\", va=\"center\", fontsize=7, style=\"italic\")\n\nax.set_xlim(root_age + 6, -16)\nax.set_ylim(-0.7, len(order) + 0.55)\nax.set_xlabel(\"Million years ago\")\nax.set_yticks([])\nfor side in (\"left\", \"right\", \"top\"):\n    ax.spines[side].set_visible(False)\nax.tick_params(axis=\"y\", length=0)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "time-calibrated tree coloured by divergence time (house style)\n按分化时间着色的时间树（house 风格）\ntime-tree\n\nphylogeny\n系统发育\nphylogeny\n系统发育\nphylogeny\n沿时间轴展示物种分歧历史，并用颜色表示分化时间时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nchronogram divergence phylogeny house-style\nnode 节点 parent 父节点 age 距今时间"
     },
     {
       "title": "Tree with heatmap",

@@ -137,3 +137,11 @@ paper-viz is a free MIT R library of journal-style scientific figures with plott
 - [Variant filtering cascade](https://xuzhen-li.github.io/paper-viz/#variant-filter-cascade): 变异集逐级变窄，直到高置信集合。
 - [Variant discovery modules](https://xuzhen-li.github.io/paper-viz/#variant-modules): 比对读段分到 SNV、indel、SV 和 CNV，再合并。
 - [Whole-genome sequencing pipeline](https://xuzhen-li.github.io/paper-viz/#wgs-pipeline): 从采样到变异检出的一条直线流程。
+- [Tanglegram comparing two trees (house style)](https://xuzhen-li.github.io/paper-viz/#tanglegram-pair): 对照两棵树中同名叶节点的位置，查看分支是否一致时用。
+- [Circular phylogeny with an outer trait ring (house style)](https://xuzhen-li.github.io/paper-viz/#circular-tree-trait): 叶节点较多、需要把系统树画成环形并在外圈标注离散性状时用。
+- [Time-calibrated tree coloured by divergence time (house style)](https://xuzhen-li.github.io/paper-viz/#time-tree): 沿时间轴展示物种分歧历史，并用颜色表示分化时间时用。
+- [Ancestral-state reconstruction on a phylogeny (house style)](https://xuzhen-li.github.io/paper-viz/#ancestral-states): 在内部节点用饼图表示祖先性状的状态概率时用。
+- [Sample-taxon bipartite network (house style)](https://xuzhen-li.github.io/paper-viz/#bipartite-network): 只连接两类不同对象，例如样本与物种、植物与传粉者时用。
+- [Modular co-occurrence network (house style)](https://xuzhen-li.github.io/paper-viz/#modular-network): 突出网络模块内部连接和模块之间连接时用。
+- [Zi-Pi node-role plot (house style)](https://xuzhen-li.github.io/paper-viz/#zipi-roles): 用模块内连接度 Zi 和模块间参与系数 Pi 划分节点角色时用。
+- [Gene clustering dendrogram with module colours (house style)](https://xuzhen-li.github.io/paper-viz/#wgcna-dendrogram): 展示共表达基因如何从聚类树切分成模块时用。
