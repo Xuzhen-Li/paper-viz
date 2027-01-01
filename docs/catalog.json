@@ -80,6 +80,73 @@
   ],
   "figures": [
     {
+      "title": "Competing-risk cumulative incidence curves (house style)",
+      "title_zh": "竞争风险累积发生曲线（house 风格）",
+      "slug": "competing-risk-cif",
+      "category": "clinical",
+      "tags": [
+        "competing-risk",
+        "cumulative-incidence",
+        "clinical",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "group": "组别",
+        "time": "时间",
+        "status": "0 删失，1 目标事件，2 竞争事件"
+      },
+      "when_to_use": "分别绘制目标事件和竞争事件的累积发生率时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "clinical",
+      "task_zh": "临床",
+      "task_en": "Clinical",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/clinical/competing-risk-cif/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/clinical/competing-risk-cif/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/competing-risk-cif/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/clinical/competing-risk-cif/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/clinical/competing-risk-cif/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/competing-risk-cif/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/clinical/competing-risk-cif/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/clinical/competing-risk-cif/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/competing-risk-cif/make_data.py"
+        }
+      ],
+      "dir": "figures/clinical/competing-risk-cif",
+      "preview": "figures/clinical/competing-risk-cif/preview.png",
+      "docs_preview": "previews/competing-risk-cif.png",
+      "code": "figures/clinical/competing-risk-cif/plot.py",
+      "data": "figures/clinical/competing-risk-cif/data.csv",
+      "data_files": [
+        "figures/clinical/competing-risk-cif/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/competing-risk-cif/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/competing-risk-cif/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/clinical/competing-risk-cif",
+      "code_text": "\"\"\"Competing-risk cumulative incidence curves (house style). Simulated data.\nAalen-Johansen estimator: CIF_k(t) = sum S(t-) * d_k / n_risk.\nstatus: 0 censored, 1 event of interest, 2 competing event.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\n\n\ndef cif(time, status, cause):\n    order = np.argsort(time)\n    time = np.asarray(time)[order]\n    status = np.asarray(status)[order]\n    n = len(time)\n    surv = 1.0\n    acc = 0.0\n    xs = [0.0]\n    ys = [0.0]\n    i = 0\n    while i < n:\n        t = time[i]\n        j = i\n        d_all = 0\n        d_k = 0\n        while j < n and time[j] == t:\n            if status[j] != 0:\n                d_all += 1\n            if status[j] == cause:\n                d_k += 1\n            j += 1\n        at_risk = n - i\n        acc += surv * d_k / at_risk\n        surv *= 1 - d_all / at_risk\n        xs.append(float(t))\n        ys.append(float(acc))\n        i = j\n    return np.array(xs), np.array(ys)\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\ngroups = list(dict.fromkeys(d.group))\nstyles = {1: \"-\", 2: (0, (3, 1.5))}\nlabels = {1: \"event of interest\", 2: \"competing event\"}\n\nfig, ax = house.house_figure(cells=cells)\nfor i, g in enumerate(groups):\n    sub = d[d.group == g]\n    for cause in (1, 2):\n        xs, ys = cif(sub.time, sub.status, cause)\n        ax.step(xs, ys, where=\"post\", color=pal[i], lw=1.2, ls=styles[cause],\n                label=f\"{g}, {labels[cause]}\")\nax.set_xlabel(\"Time (months)\")\nax.set_ylabel(\"Cumulative incidence\")\nax.set_ylim(0, 1)\nax.set_xlim(left=0)\nax.legend(frameon=False, fontsize=5.5, loc=\"upper left\")\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "competing-risk cumulative incidence curves (house style)\n竞争风险累积发生曲线（house 风格）\ncompeting-risk-cif\n\nclinical\n临床\nclinical\n临床\nclinical\n分别绘制目标事件和竞争事件的累积发生率时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ncompeting-risk cumulative-incidence clinical house-style\ngroup 组别 time 时间 status 0 删失，1 目标事件，2 竞争事件"
+    },
+    {
       "title": "Decision curve analysis of two prediction models",
       "title_zh": "决策曲线分析（两个预测模型的净获益）",
       "slug": "decision-curve",
@@ -645,6 +712,74 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/clinical/roc",
       "code_text": "# ROC curves (house style): one curve per marker, marker names with AUC written in the panel in the\n# curve colour (no legend), optional landmark status. pROC only computes; ggplot2 draws.\n# Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\n\nmarkers_keep <- c(\"AFP\", \"DCP\", \"ALT\")\nshow_auc <- TRUE\ntime_dependent <- FALSE\nlandmark_time <- 18\n\nhp <- pv_palette(\"house\"); grey <- pv_palette(\"house_grey\")\n# blue, red, green: all >= 3:1 on white, so the marker labels keep the curve colour\npal <- stats::setNames(c(hp[[\"blue\"]], hp[[\"red\"]], hp[[\"green\"]], hp[[\"purple\"]], hp[[\"magenta\"]],\n                         hp[[\"brown\"]])[seq_along(markers_keep)], markers_keep)\nfootnote <- \"Simulated data for illustration;\\nnot biological results\"\n\ndf <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\ndf <- df[df$marker %in% markers_keep, , drop = FALSE]\nif (isTRUE(time_dependent)) {\n  event <- df$label == 1 & df$time <= landmark_time\n  control <- df$time > landmark_time\n  df <- df[event | control, , drop = FALSE]\n  df$label <- as.integer(event[event | control])\n}\n\ncurves <- lapply(split(df, df$marker), function(sub) {\n  roc <- pROC::roc(sub$label, sub$score, quiet = TRUE, direction = \"<\")\n  data.frame(fpr = 1 - roc$specificities, tpr = roc$sensitivities,\n             marker = unique(sub$marker), auc = as.numeric(pROC::auc(roc)))\n})\nplot_df <- do.call(rbind, curves)\nplot_df$marker <- factor(plot_df$marker, levels = markers_keep)\nplot_df <- plot_df[order(plot_df$marker, plot_df$fpr, plot_df$tpr), ]\nkey <- data.frame(marker = factor(markers_keep, levels = markers_keep), i = seq_along(markers_keep))\nkey$auc <- vapply(markers_keep, function(m) plot_df$auc[plot_df$marker == m][1], numeric(1))\nkey$lab <- if (isTRUE(show_auc)) sprintf(\"%s  AUC %.2f\", key$marker, key$auc) else markers_keep\nn_case <- sum(df$label == 1 & df$marker == markers_keep[1])\nn_ctrl <- sum(df$label == 0 & df$marker == markers_keep[1])\n\np <- ggplot(plot_df, aes(fpr, tpr, colour = marker)) +\n  geom_abline(slope = 1, intercept = 0, linetype = \"22\", linewidth = pv_house_lw(\"ref\"), colour = grey[[\"ref\"]]) +\n  geom_step(linewidth = pv_house_lw(\"main\"), direction = \"vh\") +\n  geom_text(data = key, aes(x = 0.98, y = 0.04 + 0.11 * (nrow(key) - i + 1), label = lab), hjust = 1,\n            vjust = 0) +\n  annotate(\"text\", x = 0.98, y = 0.04, hjust = 1, vjust = 0,\n           label = sprintf(\"%d cases, %d controls\", n_case, n_ctrl)) +\n  scale_colour_manual(values = pal, guide = \"none\") +\n  scale_x_continuous(breaks = c(0, 0.5, 1), labels = c(\"0\", \"0.5\", \"1\")) +\n  scale_y_continuous(breaks = c(0, 0.5, 1), labels = c(\"0\", \"0.5\", \"1\")) +\n  coord_cartesian(xlim = c(0, 1), ylim = c(0, 1), expand = TRUE) +\n  labs(x = \"False positive rate\", y = \"True positive rate\",\n       title = if (isTRUE(time_dependent)) sprintf(\"Status at %s months\", landmark_time) else NULL,\n       caption = footnote) +\n  theme_house() +\n  theme(plot.caption = element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]], lineheight = 0.9,\n                                    margin = margin(t = 0.8, unit = \"mm\")),\n        plot.caption.position = \"plot\")\n\npv_save_house(p, \"figure\", cells = \"1x1\")\nmessage(\"wrote preview.png\")\n",
       "search_text": "roc curve\nroc 曲线\nroc\n\nclinical\n临床\nclinical\n临床\nclinical\n几个连续标志物要比较区分病例和对照的能力时用。\n在 `plot.r` 修改 `markers_keep` 选定标志物，控制 `show_auc` 显隐面积标签，利用 `time_dependent` 和 `landmark_time` 指定时间；在 `data.csv` 填入 subject、marker、score、label 和 time 列。\nroc auc biomarker\nsubject 受试者编号（字符串） marker 标志物名称（字符串） score 连续得分（数值） label 观察期内是否发生事件，1 或 0（整数） time 事件或删失时间，月（数值）"
+    },
+    {
+      "title": "Swimmer plot of individual follow-up (house style)",
+      "title_zh": "个体随访泳道图（house 风格）",
+      "slug": "swimmer-plot",
+      "category": "clinical",
+      "tags": [
+        "swimmer",
+        "follow-up",
+        "clinical",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "patient": "个体",
+        "duration": "持续时间",
+        "response": "疗效",
+        "end": "结束状态"
+      },
+      "when_to_use": "逐个个体展示治疗持续时间、疗效和随访事件时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "clinical",
+      "task_zh": "临床",
+      "task_en": "Clinical",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/clinical/swimmer-plot/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/clinical/swimmer-plot/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/swimmer-plot/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/clinical/swimmer-plot/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/clinical/swimmer-plot/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/swimmer-plot/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/clinical/swimmer-plot/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/clinical/swimmer-plot/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/swimmer-plot/make_data.py"
+        }
+      ],
+      "dir": "figures/clinical/swimmer-plot",
+      "preview": "figures/clinical/swimmer-plot/preview.png",
+      "docs_preview": "previews/swimmer-plot.png",
+      "code": "figures/clinical/swimmer-plot/plot.py",
+      "data": "figures/clinical/swimmer-plot/data.csv",
+      "data_files": [
+        "figures/clinical/swimmer-plot/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/swimmer-plot/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/clinical/swimmer-plot/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/clinical/swimmer-plot",
+      "code_text": "\"\"\"Swimmer plot of individual treatment duration, response and events (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport pandas as pd\nfrom matplotlib.lines import Line2D\nfrom matplotlib.patches import Patch\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nresp_col = {\"PR\": pal[2], \"SD\": pal[1], \"PD\": pal[3]}\nend_marker = {\"Ongoing\": \">\", \"Progression\": \"o\", \"Death\": \"X\"}\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\")).sort_values(\"duration\")\nev = pd.read_csv(Path(__file__).with_name(\"events.csv\"))\nd = d.reset_index(drop=True)\n\nfig, ax = house.house_figure(cells=cells)\nfor i, r in d.iterrows():\n    ax.barh(i, r.duration, height=0.62, color=resp_col[r.response], edgecolor=\"none\", zorder=2)\n    ax.scatter([r.duration], [i], marker=end_marker[r.end], s=18, color=\"#222222\", zorder=4)\n\npos = {p: i for i, p in enumerate(d.patient)}\nfor r in ev.itertuples(index=False):\n    if r.patient not in pos:\n        continue\n    marker = \"D\" if r.event == \"Response\" else \"v\"\n    ax.scatter([r.time], [pos[r.patient]], marker=marker, s=14, color=\"white\",\n               edgecolors=\"#222222\", linewidths=0.5, zorder=5)\n\nax.set_yticks(range(len(d)))\nax.set_yticklabels(d.patient)\nax.set_xlabel(\"Months from treatment start\")\nax.set_xlim(0, float(d.duration.max()) * 1.08)\nax.set_ylim(-0.7, len(d) - 0.3)\n\nhandles = [Patch(facecolor=resp_col[k], label=k) for k in [\"PR\", \"SD\", \"PD\"]]\nhandles += [\n    Line2D([0], [0], marker=\">\", color=\"none\", markerfacecolor=\"#222222\", markeredgecolor=\"#222222\", label=\"Ongoing\", markersize=5),\n    Line2D([0], [0], marker=\"o\", color=\"none\", markerfacecolor=\"#222222\", markeredgecolor=\"#222222\", label=\"Progression\", markersize=4),\n    Line2D([0], [0], marker=\"X\", color=\"none\", markerfacecolor=\"#222222\", markeredgecolor=\"#222222\", label=\"Death\", markersize=5),\n    Line2D([0], [0], marker=\"D\", color=\"none\", markerfacecolor=\"white\", markeredgecolor=\"#222222\", label=\"Response\", markersize=4),\n    Line2D([0], [0], marker=\"v\", color=\"none\", markerfacecolor=\"white\", markeredgecolor=\"#222222\", label=\"Adverse event\", markersize=4),\n]\nax.legend(handles=handles, loc=\"lower right\", frameon=False, fontsize=5.5, ncol=2)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "swimmer plot of individual follow-up (house style)\n个体随访泳道图（house 风格）\nswimmer-plot\n\nclinical\n临床\nclinical\n临床\nclinical\n逐个个体展示治疗持续时间、疗效和随访事件时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nswimmer follow-up clinical house-style\npatient 个体 duration 持续时间 response 疗效 end 结束状态"
     },
     {
       "title": "Ablation study bars (house style)",
@@ -5323,6 +5458,73 @@
       "search_text": "volcano plot\n火山图\nvolcano\n\ndifferential-expression\n差异表达\nde\n差异表达\ndifferential expression\n两组比较要同时看倍数变化和显著性时用。\nmodify `lfc_cut` (default 1) and `p_cut` (default 0.01) in `plot.r` and `plot.py` to set thresholds; supply `log2_fold_change` and `pvalue` columns in `data.csv` alongside `gene` (only as an identifier, not read by plotting code).\nvolcano differential-expression fold-change 差异基因 log2fc\ngene 基因或特征编号（字符串） log2_fold_change log2 倍数变化（数值） pvalue 原始 p 值（数值，0 到 1）"
     },
     {
+      "title": "Gene expression along pseudotime by lineage (house style)",
+      "title_zh": "不同谱系的拟时序表达曲线（house 风格）",
+      "slug": "lineage-pseudotime",
+      "category": "dimension-reduction",
+      "tags": [
+        "pseudotime",
+        "lineage",
+        "expression",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "lineage": "谱系",
+        "pseudotime": "拟时序",
+        "expression": "表达量"
+      },
+      "when_to_use": "比较不同谱系沿拟时序的基因表达变化时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "ordination",
+      "task_zh": "降维",
+      "task_en": "Dimension reduction",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/dimension-reduction/lineage-pseudotime/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/dimension-reduction/lineage-pseudotime/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/lineage-pseudotime/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/dimension-reduction/lineage-pseudotime/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/dimension-reduction/lineage-pseudotime/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/lineage-pseudotime/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/dimension-reduction/lineage-pseudotime/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/dimension-reduction/lineage-pseudotime/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/lineage-pseudotime/make_data.py"
+        }
+      ],
+      "dir": "figures/dimension-reduction/lineage-pseudotime",
+      "preview": "figures/dimension-reduction/lineage-pseudotime/preview.png",
+      "docs_preview": "previews/lineage-pseudotime.png",
+      "code": "figures/dimension-reduction/lineage-pseudotime/plot.py",
+      "data": "figures/dimension-reduction/lineage-pseudotime/data.csv",
+      "data_files": [
+        "figures/dimension-reduction/lineage-pseudotime/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/lineage-pseudotime/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/lineage-pseudotime/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/dimension-reduction/lineage-pseudotime",
+      "code_text": "\"\"\"Gene expression along pseudotime, split by lineage (house style). Simulated data.\nSmooth curves are LOWESS-like local means over ordered pseudotime.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nlineages = list(dict.fromkeys(d.lineage))\n\nfig, ax = house.house_figure(cells=cells)\nfor i, lin in enumerate(lineages):\n    sub = d[d.lineage == lin].sort_values(\"pseudotime\")\n    x = sub.pseudotime.to_numpy()\n    y = sub.expression.to_numpy()\n    ax.scatter(x, y, s=8, color=pal[i], alpha=0.35, linewidths=0, zorder=2)\n    # moving average\n    k = 15\n    ys = np.convolve(y, np.ones(k) / k, mode=\"valid\")\n    xs = np.convolve(x, np.ones(k) / k, mode=\"valid\")\n    ax.plot(xs, ys, color=pal[i], lw=1.4, label=lin, zorder=3)\n\nax.set_xlabel(\"Pseudotime\")\nax.set_ylabel(\"Expression\")\nax.legend(frameon=False, fontsize=6, loc=\"upper left\")\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "gene expression along pseudotime by lineage (house style)\n不同谱系的拟时序表达曲线（house 风格）\nlineage-pseudotime\n\ndimension-reduction\n降维\nordination\n降维\ndimension reduction\n比较不同谱系沿拟时序的基因表达变化时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\npseudotime lineage expression house-style\nlineage 谱系 pseudotime 拟时序 expression 表达量"
+    },
+    {
       "title": "NMDS",
       "title_zh": "非度量多维标度",
       "slug": "nmds",
@@ -5678,6 +5880,73 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/dimension-reduction/pcoa",
       "code_text": "# PCoA from a Bray-Curtis matrix (house style). Axis titles carry the share of variation;\n# group names written next to each group. Reads data.csv only. Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\nfootnote <- \"Simulated data;\\nnot biological results\"\n\nbray <- function(x) {\n  n <- nrow(x)\n  d <- matrix(0, n, n)\n  for (i in seq_len(n - 1)) {\n    for (j in (i + 1):n) {\n      num <- sum(abs(x[i, ] - x[j, ]))\n      den <- sum(x[i, ] + x[j, ])\n      d[i, j] <- d[j, i] <- num / den\n    }\n  }\n  stats::as.dist(d)\n}\n\ndf <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\nsamples <- unique(df$sample)\ntaxa <- unique(df$taxon)\nmat <- matrix(0, length(samples), length(taxa), dimnames = list(samples, taxa))\nmat[cbind(match(df$sample, samples), match(df$taxon, taxa))] <- df$abundance\ngroup <- df$group[match(samples, df$sample)]\npc <- stats::cmdscale(bray(mat), k = 2, eig = TRUE)\nplot_df <- data.frame(x = pc$points[, 1], y = pc$points[, 2], group = group)\neig_pos <- pc$eig[pc$eig > 0]\npct <- round(100 * pc$eig[1:2] / sum(eig_pos), 1)\n\nhp <- pv_palette(\"house\"); grey <- pv_palette(\"house_grey\")\nlv <- unique(as.character(plot_df$group))\nplot_df$group <- factor(plot_df$group, levels = lv)\ncols <- stats::setNames(unname(hp[seq_along(lv)]), lv)\n# group names written on white: the group colour when it is >= 3:1 on white, else #1A1A1A\nname_cols <- stats::setNames(ifelse(cols %in% hp[c(\"orange\", \"sky\", \"gold\")], \"#1A1A1A\", cols), names(cols))\n# direct labels: each name sits centred just above its group's highest point\n# Each name starts above or below its group, whichever side has fewer points of the\n# other groups nearby; ggrepel then clears it from every point.\nyr <- diff(range(plot_df$y)); xr <- diff(range(plot_df$x))\nlabs_df <- do.call(rbind, lapply(lv, function(g) {\n  s <- plot_df[plot_df$group == g, , drop = FALSE]\n  o <- plot_df[plot_df$group != g, , drop = FALSE]\n  top <- s[which.max(s$y), ]; bot <- s[which.min(s$y), ]\n  crowd <- function(px, py) sum(abs(o$x - px) < 0.15 * xr & abs(o$y - py) < 0.15 * yr)\n  up <- crowd(top$x, top$y + 0.1 * yr) <= crowd(bot$x, bot$y - 0.1 * yr)\n  a <- if (up) top else bot\n  data.frame(group = g, x = a$x, y = a$y, dir = if (up) 1 else -1)\n}))\nrep_df <- rbind(\n  data.frame(x = labs_df$x, y = labs_df$y, lab = labs_df$group, col = unname(name_cols[labs_df$group]),\n             ny = 0.07 * yr * labs_df$dir),\n  data.frame(x = plot_df$x, y = plot_df$y, lab = \"\", col = \"#1A1A1A\", ny = 0)\n)\n\np <- ggplot(plot_df, aes(x, y, fill = group)) +\n  geom_point(shape = HOUSE_POINT$shape, size = HOUSE_POINT$size, stroke = HOUSE_POINT$stroke,\n             colour = HOUSE_POINT$colour) +\n  # Names repel from every point (blank labels are obstacles), starting just above the group.\n  # Fixed seed and iteration cap, no time cap (ggrepel defaults max.time to 0.5 s),\n  # so the layout does not depend on machine speed.\n  ggrepel::geom_text_repel(\n    data = rep_df, aes(x, y, label = lab), inherit.aes = FALSE, colour = rep_df$col,\n    size = pv_pt2size(7), family = house_family(), point.size = HOUSE_POINT$size,\n    nudge_y = rep_df$ny, min.segment.length = Inf, box.padding = 0.2, point.padding = 0.15,\n    force = 2, max.overlaps = Inf, max.iter = 20000, max.time = Inf, seed = 1, show.legend = FALSE\n  ) +\n    scale_fill_manual(values = cols, guide = \"none\") +\n  scale_y_continuous(expand = expansion(mult = c(0.16, 0.16))) +\n  scale_x_continuous(expand = expansion(mult = 0.08)) +\n  labs(x = sprintf(\"PCoA1 (%.1f%%)\", pct[1]), y = sprintf(\"PCoA2 (%.1f%%)\", pct[2]), caption = footnote) +\n  theme_house() +\n  theme(plot.margin = margin(1, 1.5, 1, 1, \"mm\"),\n        plot.caption = element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]],\n                                    lineheight = 0.9, margin = margin(t = 0.8, unit = \"mm\")),\n        plot.caption.position = \"plot\")\n\npv_save_house(p, \"figure\", cells = \"1x1\")\nmessage(\"wrote preview.png\")\n",
       "search_text": "pcoa\n主坐标分析\npcoa\npcoa\ndimension-reduction\n降维\nordination\n降维\ndimension reduction\n有样本×分类单元的丰度、要用距离看组间分离时用。\nreplace the `bray()` function in `plot.r` to apply a different distance metric; fill `sample`, `group`, `taxon`, and `abundance` columns in `data.csv`, drawing group names using `ggrepel` with a fixed seed.\npcoa ordination bray-curtis\nsample 样本编号（字符串） group 分组（字符串） taxon 分类单元（字符串） abundance 非负丰度（数值）"
+    },
+    {
+      "title": "Spatial spots as cell-type composition pies (house style)",
+      "title_zh": "空间位点的细胞组成饼图（house 风格）",
+      "slug": "spatial-spot-pies",
+      "category": "dimension-reduction",
+      "tags": [
+        "spatial",
+        "pie",
+        "composition",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "spot": "位点",
+        "x": "空间横坐标",
+        "y": "空间纵坐标"
+      },
+      "when_to_use": "在空间坐标上用小饼图表示每个位点的细胞类型组成时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "ordination",
+      "task_zh": "降维",
+      "task_en": "Dimension reduction",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/dimension-reduction/spatial-spot-pies/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/dimension-reduction/spatial-spot-pies/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/spatial-spot-pies/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/dimension-reduction/spatial-spot-pies/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/dimension-reduction/spatial-spot-pies/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/spatial-spot-pies/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/dimension-reduction/spatial-spot-pies/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/dimension-reduction/spatial-spot-pies/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/spatial-spot-pies/make_data.py"
+        }
+      ],
+      "dir": "figures/dimension-reduction/spatial-spot-pies",
+      "preview": "figures/dimension-reduction/spatial-spot-pies/preview.png",
+      "docs_preview": "previews/spatial-spot-pies.png",
+      "code": "figures/dimension-reduction/spatial-spot-pies/plot.py",
+      "data": "figures/dimension-reduction/spatial-spot-pies/data.csv",
+      "data_files": [
+        "figures/dimension-reduction/spatial-spot-pies/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/spatial-spot-pies/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/dimension-reduction/spatial-spot-pies/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/dimension-reduction/spatial-spot-pies",
+      "code_text": "\"\"\"Spatial transcriptomics spots drawn as cell-type composition pies (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import Patch, Wedge\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\ntypes = [\"Epithelial\", \"Stromal\", \"Immune\", \"Endothelial\"]\ncols = [pal[i] for i in range(len(types))]\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\nradius = 0.38\n\nfor r in d.itertuples(index=False):\n    vals = np.array([getattr(r, t) for t in types], dtype=float)\n    start = 90.0\n    for v, col in zip(vals, cols):\n        sweep = 360.0 * v / vals.sum()\n        ax.add_patch(Wedge((r.x, r.y), radius, start - sweep, start, facecolor=col, edgecolor=\"white\", lw=0.2))\n        start -= sweep\n\nax.set_xlim(-0.7, d.x.max() + 0.7)\nax.set_ylim(-0.7, d.y.max() + 1.5)\nax.set_xticks([])\nax.set_yticks([])\nax.set_xlabel(\"Spatial x\")\nax.set_ylabel(\"Spatial y\")\nfor sp in ax.spines.values():\n    sp.set_visible(False)\nhandles = [Patch(facecolor=c, label=t) for c, t in zip(cols, types)]\nax.legend(handles=handles, loc=\"upper center\", bbox_to_anchor=(0.5, 1.02), ncol=2,\n          frameon=False, fontsize=6, handlelength=0.9, columnspacing=0.8)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "spatial spots as cell-type composition pies (house style)\n空间位点的细胞组成饼图（house 风格）\nspatial-spot-pies\n\ndimension-reduction\n降维\nordination\n降维\ndimension reduction\n在空间坐标上用小饼图表示每个位点的细胞类型组成时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nspatial pie composition house-style\nspot 位点 x 空间横坐标 y 空间纵坐标"
     },
     {
       "title": "Pseudotime trajectory",
@@ -9530,6 +9799,72 @@
       "search_text": "te composition\n转座子组成\nte-composition\n\ngenome\n基因组\ngenome\n基因组\ngenome\n比较植物基因组的 te 类别占比，并看 gypsy/copia 等的分歧度（年龄）景观时用。\nshow_stacked 控制显示各基因组堆叠比例且名称在最末柱旁；show_landscape 画散度图并标注比例；class_order 设定五种类别的顺序，柱图位于散度图左侧。\ntransposable-element repeat-landscape\ngenome 基因组，以组装大小标记（字符串） te_class gypsy、copia、line、tir 或 helitron（字符串） divergence kimura 分歧度，百分比（整数） fraction 该分歧度箱占基因组的比例（数值）"
     },
     {
+      "title": "Calendar heatmap of daily values (house style)",
+      "title_zh": "按日期排列的日历热图（house 风格）",
+      "slug": "calendar-heatmap",
+      "category": "heatmap",
+      "tags": [
+        "calendar",
+        "heatmap",
+        "daily",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "date": "日期",
+        "value": "当日数值"
+      },
+      "when_to_use": "把一年中每天的数值按星期和周排列成日历时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "relationship",
+      "task_zh": "相关/关系",
+      "task_en": "Relationship",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/heatmap/calendar-heatmap/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/heatmap/calendar-heatmap/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/heatmap/calendar-heatmap/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/heatmap/calendar-heatmap/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/heatmap/calendar-heatmap/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/heatmap/calendar-heatmap/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/heatmap/calendar-heatmap/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/heatmap/calendar-heatmap/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/heatmap/calendar-heatmap/make_data.py"
+        }
+      ],
+      "dir": "figures/heatmap/calendar-heatmap",
+      "preview": "figures/heatmap/calendar-heatmap/preview.png",
+      "docs_preview": "previews/calendar-heatmap.png",
+      "code": "figures/heatmap/calendar-heatmap/plot.py",
+      "data": "figures/heatmap/calendar-heatmap/data.csv",
+      "data_files": [
+        "figures/heatmap/calendar-heatmap/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/heatmap/calendar-heatmap/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/heatmap/calendar-heatmap/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/heatmap/calendar-heatmap",
+      "code_text": "\"\"\"Calendar heatmap of daily values for one year (house style). Simulated data.\nWeeks run left to right; weekdays run top to bottom, Monday first.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import Rectangle\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"4x2\"\n\nhouse.apply_house_style()\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"), parse_dates=[\"date\"])\nd = d.sort_values(\"date\")\nstart = d.date.min()\n# Monday = 0\nweek0 = start - pd.Timedelta(days=int(start.dayofweek))\n\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\ncmap = house.house_cmap(\"house_warm\")\nvmin, vmax = float(d.value.min()), float(d.value.max())\n\nfor r in d.itertuples(index=False):\n    week = int((r.date - week0).days // 7)\n    dow = int(r.date.dayofweek)\n    color = cmap((r.value - vmin) / (vmax - vmin))\n    ax.add_patch(Rectangle((week, 6 - dow), 0.92, 0.92, facecolor=color, edgecolor=\"white\", lw=0.2))\n\n# month labels at the week of the first day\nmonths = [\"Jan\", \"Feb\", \"Mar\", \"Apr\", \"May\", \"Jun\", \"Jul\", \"Aug\", \"Sep\", \"Oct\", \"Nov\", \"Dec\"]\nfor m in range(1, 13):\n    first = d.loc[d.date.dt.month == m, \"date\"].min()\n    week = int((first - week0).days // 7)\n    ax.text(week + 0.1, 7.25, months[m - 1], ha=\"left\", va=\"bottom\", fontsize=6)\n\nax.set_yticks([6 - i + 0.46 for i in range(7)])\nax.set_yticklabels([\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"])\nax.set_xticks([])\nnweeks = int((d.date.max() - week0).days // 7) + 1\nax.set_xlim(-0.2, nweeks + 0.1)\nax.set_ylim(-0.2, 8.0)\nfor sp in ax.spines.values():\n    sp.set_visible(False)\nax.tick_params(length=0)\n\nsm = plt_sm = None\nimport matplotlib.pyplot as plt\nsm = plt.cm.ScalarMappable(cmap=cmap, norm=plt.Normalize(vmin=vmin, vmax=vmax))\ncb = fig.colorbar(sm, ax=ax, fraction=0.025, pad=0.01)\ncb.set_label(\"Value\", fontsize=6)\ncb.ax.tick_params(labelsize=5.5)\ncb.outline.set_linewidth(0.4)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "calendar heatmap of daily values (house style)\n按日期排列的日历热图（house 风格）\ncalendar-heatmap\n\nheatmap\n热图\nrelationship\n相关/关系\nrelationship\n把一年中每天的数值按星期和周排列成日历时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\ncalendar heatmap daily house-style\ndate 日期 value 当日数值"
+    },
+    {
       "title": "Circular heatmap",
       "title_zh": "环状热图",
       "slug": "circular-heatmap",
@@ -12907,6 +13242,72 @@
       "search_text": "f-statistic point range\nf3 / f4 / d 点距图\nfstats-point\n\npopulation-genetics\n群体遗传\npopgen\n群体遗传\npopulation genetics\n一组 d 或 f4 检验要同时看估计、置信区间和是否跨过 0 时用。\nshow_ci 设为 true 显示置信区间；z_cut 默认 3，当绝对 z 分数大于或等于此界线时将正值设为蓝色负值设为红色；statistic 默认 \"d\" 设置横轴标题，也接受 \"f3\" 或 \"f4\"；order_by_estimate 设为 true 对检验进行排序。\nd-statistic f4 f3 population-genetics\ntest 检验写法，如 d(p1, p2; p3, og)（字符串） estimate 估计值（数值；本表示例为 d 的量级） low 95% 区间下界（数值） high 95% 区间上界（数值） z estimate / 标准误（数值；|z| > 3 通常视为偏离 0）"
     },
     {
+      "title": "Haplotype network with population pies (house style)",
+      "title_zh": "单倍型网络（house 风格）",
+      "slug": "haplotype-network",
+      "category": "population-genetics",
+      "tags": [
+        "haplotype",
+        "network",
+        "population",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "haplotype": "单倍型",
+        "PopA": "群体 A 的计数"
+      },
+      "when_to_use": "用节点大小和群体饼图表示单倍型频率，并用连线上的刻度表示突变步数时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "popgen",
+      "task_zh": "群体遗传",
+      "task_en": "Population genetics",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/population-genetics/haplotype-network/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/population-genetics/haplotype-network/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/haplotype-network/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/population-genetics/haplotype-network/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/population-genetics/haplotype-network/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/haplotype-network/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/population-genetics/haplotype-network/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/population-genetics/haplotype-network/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/haplotype-network/make_data.py"
+        }
+      ],
+      "dir": "figures/population-genetics/haplotype-network",
+      "preview": "figures/population-genetics/haplotype-network/preview.png",
+      "docs_preview": "previews/haplotype-network.png",
+      "code": "figures/population-genetics/haplotype-network/plot.py",
+      "data": "figures/population-genetics/haplotype-network/data.csv",
+      "data_files": [
+        "figures/population-genetics/haplotype-network/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/haplotype-network/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/haplotype-network/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/population-genetics/haplotype-network",
+      "code_text": "\"\"\"Haplotype network with population pies and mutation ticks (house style).\nSimulated data. Run from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport numpy as np\nimport pandas as pd\nfrom matplotlib.patches import Patch, Wedge\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"2x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\npops = [\"PopA\", \"PopB\", \"PopC\"]\ncols = [pal[0], pal[1], pal[3]]\n\nhaps = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\nedges = pd.read_csv(Path(__file__).with_name(\"edges.csv\"))\nhaps[\"n\"] = haps[pops].sum(axis=1)\n\n# fixed layout chosen so labels do not collide\npos = {\n    \"H1\": (0.0, 0.0),\n    \"H2\": (1.6, 0.35),\n    \"H3\": (3.1, -0.15),\n    \"H4\": (-1.15, 1.05),\n    \"H5\": (1.85, 1.7),\n    \"H6\": (4.15, 0.85),\n    \"H7\": (-1.25, -1.05),\n}\n\nfig, ax = house.house_figure(cells=cells)\nax.set_aspect(\"equal\")\n\ndef radius(n):\n    return 0.16 + 0.055 * np.sqrt(n)\n\nfor e in edges.itertuples(index=False):\n    x0, y0 = pos[e[0]]\n    x1, y1 = pos[e.to]\n    ax.plot([x0, x1], [y0, y1], color=\"#666666\", lw=0.7, zorder=1)\n    # mutation ticks perpendicular to the edge\n    dx, dy = x1 - x0, y1 - y0\n    length = np.hypot(dx, dy)\n    ux, uy = dx / length, dy / length\n    px, py = -uy, ux\n    for k in range(int(e.mutations)):\n        frac = 0.5 + (k - (e.mutations - 1) / 2) * 0.08\n        cx, cy = x0 + frac * dx, y0 + frac * dy\n        ax.plot([cx - 0.07 * px, cx + 0.07 * px], [cy - 0.07 * py, cy + 0.07 * py],\n                color=\"#222222\", lw=0.7, zorder=2)\n\nfor r in haps.itertuples(index=False):\n    x, y = pos[r.haplotype]\n    rad = radius(r.n)\n    start = 90.0\n    total = r.n\n    for pop, col in zip(pops, cols):\n        v = getattr(r, pop)\n        if v <= 0 or total <= 0:\n            continue\n        sweep = 360.0 * v / total\n        ax.add_patch(Wedge((x, y), rad, start - sweep, start, facecolor=col,\n                           edgecolor=\"white\", lw=0.3, zorder=3))\n        start -= sweep\n    ax.add_patch(Wedge((x, y), rad, 0, 360, facecolor=\"none\", edgecolor=\"#333333\", lw=0.5, zorder=4))\n    ax.text(x, y + rad + 0.10, r.haplotype, ha=\"center\", va=\"bottom\", fontsize=6, zorder=5) if r.haplotype == \"H5\" else ax.text(x, y - rad - 0.12, r.haplotype, ha=\"center\", va=\"top\", fontsize=6, zorder=5)\n\nhandles = [Patch(facecolor=c, edgecolor=\"#333333\", label=p) for c, p in zip(cols, pops)]\nax.legend(handles=handles, loc=\"lower right\", frameon=False, fontsize=6)\nax.set_xlim(-2.1, 5.0)\nax.set_ylim(-2.0, 2.5)\nax.set_axis_off()\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "haplotype network with population pies (house style)\n单倍型网络（house 风格）\nhaplotype-network\n\npopulation-genetics\n群体遗传\npopgen\n群体遗传\npopulation genetics\n用节点大小和群体饼图表示单倍型频率，并用连线上的刻度表示突变步数时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nhaplotype network population house-style\nhaplotype 单倍型 popa 群体 a 的计数"
+    },
+    {
       "title": "Geo-grouped PCA scatter (house style)",
       "title_zh": "按地理分组的 PCA 散点（house 风格）",
       "slug": "house-pca-geo",
@@ -13173,6 +13574,74 @@
       "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/population-genetics/ld-decay",
       "code_text": "# LD decay by population (house style): r^2 against distance in kb, loess curve per population,\n# population names at the right end of each curve. Reads data.csv only. Run from this directory.\nsource(\"../../../styles/r/theme_house.R\")\nlibrary(ggplot2)\n\n# 可调参数 -----------------------------------------------------------------\nshow_loess <- TRUE\npops_show <- c(\"Wild N\", \"Landrace E\", \"Cultivar A\", \"Cultivar B\")\nlog_x <- TRUE\nfootnote <- \"Simulated data;\\nnot biological results\"\nhp <- pv_palette(\"house\"); grey <- pv_palette(\"house_grey\")\n# label text: the group colour if it reaches 3:1 contrast on white (no new colours)\ntext_col <- function(hex) {\n  v <- grDevices::col2rgb(hex) / 255\n  v <- ifelse(v <= 0.03928, v / 12.92, ((v + 0.055) / 1.055)^2.4)\n  ratio <- 1.05 / (colSums(c(0.2126, 0.7152, 0.0722) * v) + 0.05)\n  # below 3:1, use the darker step of the same hue where one exists in the house palettes\n  # (orange -> chrom12 orange #E17927, 3.01:1); otherwise #1A1A1A\n  darker <- c(\"#E17D52\" = \"#E17927\", \"#F77E12\" = \"#E17927\")\n  up <- toupper(hex)\n  stats::setNames(ifelse(ratio >= 3, hex, ifelse(up %in% names(darker), darker[up], \"#1A1A1A\")),\n                  names(hex))\n}\ncaption_theme <- theme(plot.caption = element_text(size = 7, hjust = 0, colour = grey[[\"mid\"]],\n                                                   lineheight = 0.9, margin = margin(t = 0.8, unit = \"mm\")),\n                       plot.caption.position = \"plot\")\n# push end-of-line label positions apart to at least `gap` (data units), keeping their order\nspread <- function(y, gap) {\n  o <- order(y); z <- y[o]\n  for (i in seq_along(z)[-1]) z[i] <- max(z[i], z[i - 1] + gap)\n  shift <- mean(z) - mean(y[o]); z <- z - shift\n  for (i in seq_along(z)[-1]) z[i] <- max(z[i], z[i - 1] + gap)\n  y[o] <- z; y\n}\n# fixed house colour per population (same in every B2 figure)\npop_cols <- c(\"Wild N\" = hp[[\"blue\"]], \"Wild S\" = hp[[\"sky\"]], \"Landrace E\" = hp[[\"green\"]],\n              \"Landrace W\" = hp[[\"gold\"]], \"Cultivar A\" = hp[[\"red\"]], \"Cultivar B\" = hp[[\"purple\"]])\n\ndf <- utils::read.csv(\"data.csv\", stringsAsFactors = FALSE)\ndf <- df[df$pop %in% pops_show, ]\ndf$pop <- factor(df$pop, levels = pops_show)\ncols <- pop_cols[pops_show]\n\n# names stacked in the empty top-right corner, in the same top-to-bottom order as the curves\n# at the shortest distance (where they are furthest apart)\nstarts <- stats::aggregate(r2 ~ pop, df[df$dist_kb == min(df$dist_kb), ], mean)\nends <- data.frame(pop = starts$pop[order(-starts$r2)])\nends$y_lab <- 0.82 - 0.065 * (seq_len(nrow(ends)) - 1)\n\np <- ggplot(df, aes(dist_kb, r2, colour = pop)) +\n  geom_point(size = 0.9, shape = 16, alpha = 0.8)\nif (isTRUE(show_loess)) {\n  p <- p + geom_smooth(method = \"loess\", formula = y ~ x, se = FALSE, span = 0.65,\n                       linewidth = pv_house_lw(\"main\"))\n}\np <- p + if (isTRUE(log_x)) {\n  scale_x_log10(breaks = c(1, 10, 100), labels = c(\"1\", \"10\", \"100\"))\n} else scale_x_continuous()\np <- p +\n  annotate(\"text\", x = Inf, y = ends$y_lab, label = as.character(ends$pop), hjust = 1.08,\n           colour = text_col(cols)[as.character(ends$pop)], size = pv_pt2size(7), family = house_family()) +\n  scale_colour_manual(values = cols, guide = \"none\") +\n  scale_y_continuous(limits = c(0, 0.85), expand = expansion(mult = c(0, 0.04))) +\n    labs(x = \"Distance (kb)\", y = \"LD (r\\u00b2)\", caption = footnote) +\n  theme_house() + theme(plot.margin = margin(1, 1.5, 1, 1, \"mm\")) + caption_theme\n\npv_save_house(p, \"figure\", cells = \"1x1\")\nmessage(\"wrote preview.png\")\n",
       "search_text": "ld decay\nld 衰减曲线\nld-decay\n\npopulation-genetics\n群体遗传\npopgen\n群体遗传\npopulation genetics\n比较野生、农家种和栽培种的连锁不平衡随物理距离衰减有多快。\nshow_loess 设为 true 绘制跨度为 0.65 的曲线；pops_show 设为 wild n、landrace e、cultivar a 和 cultivar b 过滤线条；log_x 设为 true 对横轴使用对数刻度并在 1、10 和 100 kb 处设置刻度线。\nlinkage-disequilibrium ld-decay population-genetics\npop 群体（字符串） dist_kb 距离分箱中点，单位 kb（数值） r2 该距离上的平均 r²（数值，0 到 1）"
+    },
+    {
+      "title": "Local ancestry painting along a chromosome (house style)",
+      "title_zh": "沿染色体的局部祖源图谱（house 风格）",
+      "slug": "local-ancestry",
+      "category": "population-genetics",
+      "tags": [
+        "local-ancestry",
+        "chromosome",
+        "population",
+        "house-style"
+      ],
+      "packages": [
+        "matplotlib",
+        "numpy",
+        "pandas"
+      ],
+      "data_columns": {
+        "individual": "个体",
+        "start_mb": "片段起点 Mb",
+        "end_mb": "片段终点 Mb",
+        "ancestry": "祖源"
+      },
+      "when_to_use": "沿染色体位置展示每个个体的祖源片段时用。",
+      "customize": "替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。",
+      "lang": "Python",
+      "task": "popgen",
+      "task_zh": "群体遗传",
+      "task_en": "Population genetics",
+      "variant_of": null,
+      "variant_label": null,
+      "variants": [],
+      "parameters": [],
+      "canvas": null,
+      "downloads": [
+        {
+          "name": "plot.py",
+          "path": "figures/population-genetics/local-ancestry/plot.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/population-genetics/local-ancestry/plot.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/local-ancestry/plot.py"
+        },
+        {
+          "name": "data.csv",
+          "path": "figures/population-genetics/local-ancestry/data.csv",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/population-genetics/local-ancestry/data.csv",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/local-ancestry/data.csv"
+        },
+        {
+          "name": "make_data.py",
+          "path": "figures/population-genetics/local-ancestry/make_data.py",
+          "raw": "https://raw.githubusercontent.com/Xuzhen-Li/paper-viz/main/figures/population-genetics/local-ancestry/make_data.py",
+          "github": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/local-ancestry/make_data.py"
+        }
+      ],
+      "dir": "figures/population-genetics/local-ancestry",
+      "preview": "figures/population-genetics/local-ancestry/preview.png",
+      "docs_preview": "previews/local-ancestry.png",
+      "code": "figures/population-genetics/local-ancestry/plot.py",
+      "data": "figures/population-genetics/local-ancestry/data.csv",
+      "data_files": [
+        "figures/population-genetics/local-ancestry/data.csv"
+      ],
+      "code_python": null,
+      "github_code": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/local-ancestry/plot.py",
+      "github_data": "https://github.com/Xuzhen-Li/paper-viz/blob/main/figures/population-genetics/local-ancestry/data.csv",
+      "github_dir": "https://github.com/Xuzhen-Li/paper-viz/tree/main/figures/population-genetics/local-ancestry",
+      "code_text": "\"\"\"Local ancestry painting along one chromosome (house style). Simulated data.\nRun from this directory: python3 plot.py\"\"\"\nimport sys\nfrom pathlib import Path\n\nimport pandas as pd\nfrom matplotlib.patches import Patch, Rectangle\n\nSTYLES = Path(__file__).resolve().parents[3] / \"styles\" / \"python\"\nsys.path.insert(0, str(STYLES))\nimport house  # noqa: E402\n\ncells = \"3x2\"\n\nhouse.apply_house_style()\npal = house.pv_palette(\"house\")\nancestries = [\"Ancestry 1\", \"Ancestry 2\", \"Ancestry 3\"]\ncols = {a: pal[i] for i, a in enumerate(ancestries)}\n\nd = pd.read_csv(Path(__file__).with_name(\"data.csv\"))\ninds = list(dict.fromkeys(d.individual))\n\nfig, ax = house.house_figure(cells=cells)\nfor i, ind in enumerate(inds):\n    sub = d[d.individual == ind]\n    y = len(inds) - 1 - i\n    for r in sub.itertuples(index=False):\n        ax.add_patch(Rectangle((r.start_mb, y - 0.36), r.end_mb - r.start_mb, 0.72,\n                               facecolor=cols[r.ancestry], edgecolor=\"none\"))\n\nax.set_yticks(range(len(inds)))\nax.set_yticklabels(list(reversed(inds)))\nax.set_xlabel(\"Position (Mb)\")\nax.set_xlim(0, float(d.end_mb.max()))\nax.set_ylim(-0.7, len(inds) - 0.3)\nhandles = [Patch(facecolor=cols[a], label=a) for a in ancestries]\nax.legend(handles=handles, loc=\"upper center\", bbox_to_anchor=(0.5, 1.14), ncol=3,\n          frameon=False, fontsize=6, handlelength=0.9)\nhouse.save_house(fig, \"figure\", cells=cells)\n",
+      "search_text": "local ancestry painting along a chromosome (house style)\n沿染色体的局部祖源图谱（house 风格）\nlocal-ancestry\n\npopulation-genetics\n群体遗传\npopgen\n群体遗传\npopulation genetics\n沿染色体位置展示每个个体的祖源片段时用。\n替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。\nlocal-ancestry chromosome population house-style\nindividual 个体 start_mb 片段起点 mb end_mb 片段终点 mb ancestry 祖源"
     },
     {
       "title": "Population PCA",

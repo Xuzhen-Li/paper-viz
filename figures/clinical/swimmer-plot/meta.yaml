@@ -1,0 +1,26 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Swimmer plot of individual follow-up (house style)'
+title_zh: '个体随访泳道图（house 风格）'
+slug: 'swimmer-plot'
+category: 'clinical'
+tags:
+  - 'swimmer'
+  - 'follow-up'
+  - 'clinical'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  patient: '个体'
+  duration: '持续时间'
+  response: '疗效'
+  end: '结束状态'
+when_to_use: '逐个个体展示治疗持续时间、疗效和随访事件时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x2'
+source: 'https://cran.r-project.org/web/packages/swimplot/vignettes/Introduction.to.swimplot.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

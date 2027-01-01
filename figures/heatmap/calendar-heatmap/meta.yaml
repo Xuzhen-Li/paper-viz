@@ -1,0 +1,24 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Calendar heatmap of daily values (house style)'
+title_zh: '按日期排列的日历热图（house 风格）'
+slug: 'calendar-heatmap'
+category: 'heatmap'
+tags:
+  - 'calendar'
+  - 'heatmap'
+  - 'daily'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  date: '日期'
+  value: '当日数值'
+when_to_use: '把一年中每天的数值按星期和周排列成日历时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '4x2'
+source: 'https://www.r2omics.cn/docs/gallery/baseChart/calendar1/index.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

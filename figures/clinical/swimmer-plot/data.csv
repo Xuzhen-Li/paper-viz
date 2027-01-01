@@ -1,0 +1,17 @@
+patient,duration,response,end
+P01,12.14,SD,Ongoing
+P02,20.98,PR,Progression
+P03,9.46,PR,Death
+P04,16.26,PR,Ongoing
+P05,16.97,SD,Death
+P06,9.71,SD,Death
+P07,15.7,PR,Ongoing
+P08,19.45,PR,Death
+P09,10.02,PR,Ongoing
+P10,15.51,SD,Progression
+P11,18.18,SD,Death
+P12,5.69,PD,Progression
+P13,17.27,SD,Progression
+P14,4.28,PD,Ongoing
+P15,11.32,PD,Ongoing
+P16,16.21,SD,Progression

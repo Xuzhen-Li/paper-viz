@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Spatial spots as cell-type composition pies (house style)'
+title_zh: '空间位点的细胞组成饼图（house 风格）'
+slug: 'spatial-spot-pies'
+category: 'dimension-reduction'
+tags:
+  - 'spatial'
+  - 'pie'
+  - 'composition'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  spot: '位点'
+  x: '空间横坐标'
+  y: '空间纵坐标'
+when_to_use: '在空间坐标上用小饼图表示每个位点的细胞类型组成时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://cloud.tencent.com/developer/article/2529916'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

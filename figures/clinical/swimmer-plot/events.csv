@@ -1,0 +1,21 @@
+patient,time,event
+P01,7.08,Adverse event
+P03,6.31,Adverse event
+P04,11.5,Adverse event
+P04,6.21,Adverse event
+P05,6.04,Response
+P06,4.97,Adverse event
+P06,4.03,Response
+P07,5.16,Response
+P07,11.3,Adverse event
+P08,11.32,Response
+P08,6.64,Adverse event
+P10,6.09,Response
+P10,12.78,Adverse event
+P11,15.17,Response
+P12,1.31,Adverse event
+P13,5.09,Adverse event
+P13,11.77,Response
+P15,3.84,Adverse event
+P16,10.39,Adverse event
+P16,13.93,Response
