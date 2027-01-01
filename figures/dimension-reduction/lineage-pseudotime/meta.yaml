@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Gene expression along pseudotime by lineage (house style)'
+title_zh: '不同谱系的拟时序表达曲线（house 风格）'
+slug: 'lineage-pseudotime'
+category: 'dimension-reduction'
+tags:
+  - 'pseudotime'
+  - 'lineage'
+  - 'expression'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  lineage: '谱系'
+  pseudotime: '拟时序'
+  expression: '表达量'
+when_to_use: '比较不同谱系沿拟时序的基因表达变化时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://mp.weixin.qq.com/s/-dEaNQ3ZxpRNKjt3ojtopw'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

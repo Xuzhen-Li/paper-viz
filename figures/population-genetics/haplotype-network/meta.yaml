@@ -1,0 +1,24 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Haplotype network with population pies (house style)'
+title_zh: '单倍型网络（house 风格）'
+slug: 'haplotype-network'
+category: 'population-genetics'
+tags:
+  - 'haplotype'
+  - 'network'
+  - 'population'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  haplotype: '单倍型'
+  PopA: '群体 A 的计数'
+when_to_use: '用节点大小和群体饼图表示单倍型频率，并用连线上的刻度表示突变步数时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://cloud.tencent.cn/developer/article/1909102'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

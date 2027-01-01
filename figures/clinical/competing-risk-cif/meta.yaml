@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Competing-risk cumulative incidence curves (house style)'
+title_zh: '竞争风险累积发生曲线（house 风格）'
+slug: 'competing-risk-cif'
+category: 'clinical'
+tags:
+  - 'competing-risk'
+  - 'cumulative-incidence'
+  - 'clinical'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  group: '组别'
+  time: '时间'
+  status: '0 删失，1 目标事件，2 竞争事件'
+when_to_use: '分别绘制目标事件和竞争事件的累积发生率时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'http://mp.weixin.qq.com/s?__biz=Mzg2NTE1MzU4NQ==&mid=2247485810&idx=1&sn=c912b94fc3292c2291ac8a4b4b9d63b6&scene=21'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

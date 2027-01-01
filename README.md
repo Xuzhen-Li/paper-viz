@@ -36,7 +36,7 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 
 <!-- CATALOG:START -->
 
-共 208 张。
+共 215 张。
 
 | 分类 | 中文 | 数量 |
 |------|------|------|
@@ -44,16 +44,16 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 | `comparison` | 比较 | 17 |
 | `correlation` | 相关 | 15 |
 | `composition` | 组成 | 15 |
-| `heatmap` | 热图 | 7 |
-| `dimension-reduction` | 降维 | 7 |
+| `heatmap` | 热图 | 8 |
+| `dimension-reduction` | 降维 | 9 |
 | `differential-expression` | 差异表达 | 6 |
 | `enrichment` | 富集 | 6 |
-| `population-genetics` | 群体遗传 | 16 |
+| `population-genetics` | 群体遗传 | 18 |
 | `genome` | 基因组 | 26 |
 | `phylogeny` | 系统发育 | 6 |
 | `network` | 网络 | 6 |
 | `microbiome-ecology` | 微生物与生态 | 9 |
-| `clinical` | 临床 | 7 |
+| `clinical` | 临床 | 9 |
 | `layout` | 拼图 | 8 |
 | `schematic` | 流程图 | 45 |
 
@@ -87,14 +87,14 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 <img src="figures/composition/fish-plot/preview.png" width="200" alt="克隆演化鱼图">
 <img src="figures/composition/house-donut/preview.png" width="200" alt="直标环图（house 风格）">
 
-### 热图 `heatmap`（7）
+### 热图 `heatmap`（8）
 
 <img src="figures/heatmap/circular-heatmap/preview.png" width="200" alt="环状热图">
 <img src="figures/heatmap/cnv-heatmap/preview.png" width="200" alt="单细胞拷贝数热图（按染色体分块）">
 <img src="figures/heatmap/confusion-matrix/preview.png" width="200" alt="行归一化混淆矩阵">
 <img src="figures/heatmap/dot-heatmap/preview.png" width="200" alt="点状热图">
 
-### 降维 `dimension-reduction`（7）
+### 降维 `dimension-reduction`（9）
 
 <img src="figures/dimension-reduction/nmds/preview.png" width="200" alt="非度量多维标度">
 <img src="figures/dimension-reduction/opls-da/preview.png" width="200" alt="OPLS-DA 得分图">
@@ -114,7 +114,7 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 <img src="figures/enrichment/enrichment-dot/preview.png" width="200" alt="富集气泡图">
 <img src="figures/enrichment/gsea/preview.png" width="200" alt="GSEA 富集图">
 
-### 群体遗传 `population-genetics`（16）
+### 群体遗传 `population-genetics`（18）
 
 <img src="figures/population-genetics/admixture-bar/preview.png" width="200" alt="ADMIXTURE 堆积条">
 <img src="figures/population-genetics/admixture-cv/preview.png" width="200" alt="ADMIXTURE 交叉验证折线">
@@ -145,7 +145,7 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 <img src="figures/microbiome-ecology/rda-biplot/preview.png" width="200" alt="RDA 双序图">
 <img src="figures/microbiome-ecology/stamp-diffbar/preview.png" width="200" alt="STAMP 差异条形">
 
-### 临床 `clinical`（7）
+### 临床 `clinical`（9）
 
 <img src="figures/clinical/decision-curve/preview.png" width="200" alt="决策曲线分析（两个预测模型的净获益）">
 <img src="figures/clinical/forest/preview.png" width="200" alt="森林图">

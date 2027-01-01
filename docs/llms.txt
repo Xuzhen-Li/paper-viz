@@ -154,3 +154,10 @@ paper-viz is a free MIT R library of journal-style scientific figures with plott
 - [Neutral community model fit (house style)](https://xuzhen-li.github.io/paper-viz/#neutral-model): 比较物种出现频率与平均相对丰度，并标出高于、低于或符合拟合带的物种时用。
 - [Structural equation model path diagram (house style)](https://xuzhen-li.github.io/paper-viz/#sem-path): 用有向箭头和标准化系数展示变量之间的直接路径时用。
 - [Rank-abundance curves (house style)](https://xuzhen-li.github.io/paper-viz/#rank-abundance): 比较群落中物种丰度是否均匀时用。
+- [Spatial spots as cell-type composition pies (house style)](https://xuzhen-li.github.io/paper-viz/#spatial-spot-pies): 在空间坐标上用小饼图表示每个位点的细胞类型组成时用。
+- [Gene expression along pseudotime by lineage (house style)](https://xuzhen-li.github.io/paper-viz/#lineage-pseudotime): 比较不同谱系沿拟时序的基因表达变化时用。
+- [Swimmer plot of individual follow-up (house style)](https://xuzhen-li.github.io/paper-viz/#swimmer-plot): 逐个个体展示治疗持续时间、疗效和随访事件时用。
+- [Competing-risk cumulative incidence curves (house style)](https://xuzhen-li.github.io/paper-viz/#competing-risk-cif): 分别绘制目标事件和竞争事件的累积发生率时用。
+- [Haplotype network with population pies (house style)](https://xuzhen-li.github.io/paper-viz/#haplotype-network): 用节点大小和群体饼图表示单倍型频率，并用连线上的刻度表示突变步数时用。
+- [Local ancestry painting along a chromosome (house style)](https://xuzhen-li.github.io/paper-viz/#local-ancestry): 沿染色体位置展示每个个体的祖源片段时用。
+- [Calendar heatmap of daily values (house style)](https://xuzhen-li.github.io/paper-viz/#calendar-heatmap): 把一年中每天的数值按星期和周排列成日历时用。

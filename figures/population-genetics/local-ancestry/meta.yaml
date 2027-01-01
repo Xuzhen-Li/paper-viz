@@ -1,0 +1,26 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Local ancestry painting along a chromosome (house style)'
+title_zh: '沿染色体的局部祖源图谱（house 风格）'
+slug: 'local-ancestry'
+category: 'population-genetics'
+tags:
+  - 'local-ancestry'
+  - 'chromosome'
+  - 'population'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  individual: '个体'
+  start_mb: '片段起点 Mb'
+  end_mb: '片段终点 Mb'
+  ancestry: '祖源'
+when_to_use: '沿染色体位置展示每个个体的祖源片段时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x2'
+source: 'https://rdrr.io/cran/AdmixPoly/man/LocalPlot.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'
