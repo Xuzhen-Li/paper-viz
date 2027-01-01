@@ -1,0 +1,18 @@
+gene,term,log2fc
+Gene1,Term D,-0.433
+Gene1,Term A,-0.433
+Gene2,Term C,-0.098
+Gene3,Term C,-1.631
+Gene3,Term D,-1.631
+Gene4,Term A,1.987
+Gene5,Term B,0.231
+Gene5,Term D,0.231
+Gene6,Term D,-2.338
+Gene7,Term A,0.225
+Gene7,Term E,0.225
+Gene8,Term B,-0.272
+Gene9,Term C,-2.443
+Gene10,Term C,1.0
+Gene11,Term E,-0.276
+Gene11,Term D,-0.276
+Gene12,Term A,2.655

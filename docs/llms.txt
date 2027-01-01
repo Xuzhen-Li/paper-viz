@@ -145,3 +145,12 @@ paper-viz is a free MIT R library of journal-style scientific figures with plott
 - [Modular co-occurrence network (house style)](https://xuzhen-li.github.io/paper-viz/#modular-network): 突出网络模块内部连接和模块之间连接时用。
 - [Zi-Pi node-role plot (house style)](https://xuzhen-li.github.io/paper-viz/#zipi-roles): 用模块内连接度 Zi 和模块间参与系数 Pi 划分节点角色时用。
 - [Gene clustering dendrogram with module colours (house style)](https://xuzhen-li.github.io/paper-viz/#wgcna-dendrogram): 展示共表达基因如何从聚类树切分成模块时用。
+- [Enrichment chord diagram of genes and terms (house style)](https://xuzhen-li.github.io/paper-viz/#enrichment-chord): 把差异基因与所属富集条目用弦连接，并用颜色区分基因变化方向时用。
+- [Gene-pathway Sankey beside enrichment bubbles (house style)](https://xuzhen-li.github.io/paper-viz/#sankey-bubble): 左侧显示基因归属通路，右侧用气泡显示基因比例和显著性时用。
+- [Circular enrichment plot with category and direction rings (house style)](https://xuzhen-li.github.io/paper-viz/#enrichment-circle): 把通路分类、背景基因数和上下调比例放在同心环上时用。
+- [Multi-group differential volcano strip plot (house style)](https://xuzhen-li.github.io/paper-viz/#multi-group-volcano): 多个比较组并排，纵轴为 log2 fold change，按显著上调和下调着色时用。
+- [Time-course trend lines aligned with cluster heatmaps (house style)](https://xuzhen-li.github.io/paper-viz/#trend-heatmap): 每个趋势簇的折线与对应基因热图左右对齐时用。
+- [Taxonomic cladogram of group-enriched taxa (house style)](https://xuzhen-li.github.io/paper-viz/#lefse-cladogram): 按分类层级展示在不同组中富集的类群时用。
+- [Neutral community model fit (house style)](https://xuzhen-li.github.io/paper-viz/#neutral-model): 比较物种出现频率与平均相对丰度，并标出高于、低于或符合拟合带的物种时用。
+- [Structural equation model path diagram (house style)](https://xuzhen-li.github.io/paper-viz/#sem-path): 用有向箭头和标准化系数展示变量之间的直接路径时用。
+- [Rank-abundance curves (house style)](https://xuzhen-li.github.io/paper-viz/#rank-abundance): 比较群落中物种丰度是否均匀时用。

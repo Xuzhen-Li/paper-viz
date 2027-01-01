@@ -1,0 +1,26 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Multi-group differential volcano strip plot (house style)'
+title_zh: '多组差异火山图（house 风格）'
+slug: 'multi-group-volcano'
+category: 'differential-expression'
+tags:
+  - 'volcano'
+  - 'differential'
+  - 'multi-group'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  comparison: '比较组'
+  gene: '基因'
+  log2fc: 'log2 fold change'
+  pvalue: 'P 值'
+when_to_use: '多个比较组并排，纵轴为 log2 fold change，按显著上调和下调着色时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x1'
+source: 'https://www.r2omics.cn/docs/gallery/omicsChart/mutiVolcano/volcano.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

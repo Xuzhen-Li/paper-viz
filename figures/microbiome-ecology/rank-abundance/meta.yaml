@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Rank-abundance curves (house style)'
+title_zh: '群落等级—丰度曲线（house 风格）'
+slug: 'rank-abundance'
+category: 'microbiome-ecology'
+tags:
+  - 'rank-abundance'
+  - 'evenness'
+  - 'community'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  community: '群落'
+  rank: '丰度等级'
+  relative_abundance: '相对丰度'
+when_to_use: '比较群落中物种丰度是否均匀时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x1'
+source: 'https://rdrr.io/github/tamarahartke/RankAbund/man/raplot.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

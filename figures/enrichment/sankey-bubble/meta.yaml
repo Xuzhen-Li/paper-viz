@@ -1,0 +1,27 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Gene-pathway Sankey beside enrichment bubbles (house style)'
+title_zh: '基因—通路桑基图加富集气泡（house 风格）'
+slug: 'sankey-bubble'
+category: 'enrichment'
+tags:
+  - 'sankey'
+  - 'bubble'
+  - 'enrichment'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  gene: '基因'
+  term: '通路'
+  ratio: '基因比例'
+  pvalue: 'P 值'
+  count: '基因数'
+when_to_use: '左侧显示基因归属通路，右侧用气泡显示基因比例和显著性时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '3x2'
+source: 'https://www.r2omics.cn/docs/gallery/omicsChart/sankeyBubble/'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

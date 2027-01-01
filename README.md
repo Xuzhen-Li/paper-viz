@@ -36,7 +36,7 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 
 <!-- CATALOG:START -->
 
-共 199 张。
+共 208 张。
 
 | 分类 | 中文 | 数量 |
 |------|------|------|
@@ -46,13 +46,13 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 | `composition` | 组成 | 15 |
 | `heatmap` | 热图 | 7 |
 | `dimension-reduction` | 降维 | 7 |
-| `differential-expression` | 差异表达 | 4 |
-| `enrichment` | 富集 | 3 |
+| `differential-expression` | 差异表达 | 6 |
+| `enrichment` | 富集 | 6 |
 | `population-genetics` | 群体遗传 | 16 |
 | `genome` | 基因组 | 26 |
 | `phylogeny` | 系统发育 | 6 |
 | `network` | 网络 | 6 |
-| `microbiome-ecology` | 微生物与生态 | 5 |
+| `microbiome-ecology` | 微生物与生态 | 9 |
 | `clinical` | 临床 | 7 |
 | `layout` | 拼图 | 8 |
 | `schematic` | 流程图 | 45 |
@@ -101,14 +101,14 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 <img src="figures/dimension-reduction/pca-biplot/preview.png" width="200" alt="PCA 得分散点">
 <img src="figures/dimension-reduction/pcoa/preview.png" width="200" alt="主坐标分析">
 
-### 差异表达 `differential-expression`（4）
+### 差异表达 `differential-expression`（6）
 
 <img src="figures/differential-expression/expression-trend/preview.png" width="200" alt="表达趋势图">
 <img src="figures/differential-expression/ma-plot/preview.png" width="200" alt="MA 图">
 <img src="figures/differential-expression/quadrant-fc/preview.png" width="200" alt="两组对比倍数变化的四象限图">
 <img src="figures/differential-expression/volcano/preview.png" width="200" alt="火山图">
 
-### 富集 `enrichment`（3）
+### 富集 `enrichment`（6）
 
 <img src="figures/enrichment/enrichment-bar/preview.png" width="200" alt="富集柱状图">
 <img src="figures/enrichment/enrichment-dot/preview.png" width="200" alt="富集气泡图">
@@ -138,7 +138,7 @@ Agents can look up templates through catalog.json and llms.txt. New figures defa
 <img src="figures/network/chord/preview.png" width="200" alt="弦图">
 <img src="figures/network/network/preview.png" width="200" alt="相关性网络">
 
-### 微生物与生态 `microbiome-ecology`（5）
+### 微生物与生态 `microbiome-ecology`（9）
 
 <img src="figures/microbiome-ecology/mantel-plot/preview.png" width="200" alt="Mantel 检验图">
 <img src="figures/microbiome-ecology/rarefaction/preview.png" width="200" alt="稀释曲线">

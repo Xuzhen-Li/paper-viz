@@ -1,0 +1,25 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Neutral community model fit (house style)'
+title_zh: '群落中性模型拟合图（house 风格）'
+slug: 'neutral-model'
+category: 'microbiome-ecology'
+tags:
+  - 'neutral-model'
+  - 'occurrence'
+  - 'abundance'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  taxon: '物种'
+  mean_abundance: '平均相对丰度'
+  occurrence: '出现频率'
+when_to_use: '比较物种出现频率与平均相对丰度，并标出高于、低于或符合拟合带的物种时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://rdrr.io/cran/ncmR/man/scatter_plot.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'

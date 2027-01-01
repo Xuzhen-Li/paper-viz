@@ -1,0 +1,27 @@
+# Simulated data. Chart type only; no code, text or images taken from the source.
+title: 'Circular enrichment plot with category and direction rings (house style)'
+title_zh: '多层富集圈图（house 风格）'
+slug: 'enrichment-circle'
+category: 'enrichment'
+tags:
+  - 'circular'
+  - 'enrichment'
+  - 'ontology'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'pandas'
+data_columns:
+  term: '条目'
+  ontology: '分类'
+  background: '背景基因数'
+  up: '上调数'
+  down: '下调数'
+when_to_use: '把通路分类、背景基因数和上下调比例放在同心环上时用。'
+customize: '替换 data.csv 中的模拟数据；plot.py 顶部可改 cells 和配色。'
+lang: 'Python'
+style: 'house'
+cells: '2x2'
+source: 'https://www.r2omics.cn/docs/gallery/omicsChart/enrichCircos/index.html'
+references_note: 'Layout follows the chart type at the source link. Drawn from simulated data with styles/python/house.py. This machine has no R interpreter, so the Python house style was used.'
