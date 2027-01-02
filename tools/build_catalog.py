@@ -322,7 +322,7 @@ def _parse_fallback(text: str) -> dict:
             key, _, value = raw.strip().partition(":")
             if not isinstance(data.get(current), dict):
                 data[current] = {}
-            data[current][key.strip()] = _parse_fallback_value(value)
+            data[current][_unquote(key)] = _parse_fallback_value(value)
             continue
         key, _, value = raw.partition(":")
         key = key.strip()
