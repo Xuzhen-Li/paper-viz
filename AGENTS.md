@@ -11,16 +11,23 @@ From the repository root:
 ```bash
 python3 tools/find_figure.py volcano
 python3 tools/find_figure.py 差异基因
+python3 tools/find_figure.py 山峦图
 python3 tools/find_figure.py --category population-genetics
+python3 tools/find_figure.py --domain single-cell --data-shape embedding
+python3 tools/find_figure.py --family matrix-heatmap --lang Python --cells 2x2
 python3 tools/find_figure.py --column pvalue
+python3 tools/find_figure.py --list-facets
+python3 tools/find_figure.py --alternatives ridgeline
 python3 tools/find_figure.py --slug volcano --json
 ```
 
-`tools/find_figure.py` is stdlib Python. It reads `catalog.json` and ranks hits: exact `slug` or title, then title or tags, then `when_to_use`, `customize`, and `data_columns`. It prints the top 5 (`--limit` to change). `--json` prints a list. Exit code 1 means no match.
+`tools/find_figure.py` is stdlib Python. It reads `catalog.json` and ranks hits: exact `slug`, title or alias, then title, tags, slug or aliases, then `when_to_use`, `customize`, `question`, and `data_columns`. It prints the top 5 (`--limit` to change). `--json` prints a list. Exit code 1 means no match. `--list-facets` prints domain, data shape, chart family, visual style, language, cells and category counts. `--alternatives <slug>` prints that figure and the nearby charts named in `alternatives`.
 
-Each hit includes the folder path, column descriptions, the render command, raw file URLs, and the gallery permalink `https://xuzhen-li.github.io/paper-viz/#<slug>`.
+Each hit includes the folder path, column descriptions, taxonomy facets, the render command, raw file URLs, and the gallery permalink `https://xuzhen-li.github.io/paper-viz/#<slug>`.
 
-You can also filter `catalog.json` → `figures`. Fields that matter: `slug`, `title`, `title_zh`, `category`, `tags`, `lang`, `dir`, `data_columns`, `when_to_use`, `customize`, `parameters`, `variant_of`, `variants`, `downloads`. Do not edit `catalog.json` by hand. Regenerate it with `python3 tools/build_catalog.py`.
+You can also filter `catalog.json` → `figures`. Fields that matter: `slug`, `title`, `title_zh`, `category`, `tags`, `lang`, `dir`, `data_columns`, `when_to_use`, `customize`, `parameters`, `variant_of`, `variants`, `downloads`, `domains`, `data_shapes`, `chart_family`, `visual_style`, `aliases`, `question`, `alternatives`, `panels`. Facet vocabulary lives in `catalog.json` → `taxonomy` and is maintained in `catalog/taxonomy.yaml`. Do not edit `catalog.json` by hand. Regenerate it with `python3 tools/build_catalog.py`. That script also fails if a data-plot folder with `meta.yaml` is missing from the catalog. Eighteen schematic folders stay unindexed until issue #58 is decided.
+
+按数据结构选图：先看手头的表是分组数值、配对、矩阵、生存时间还是降维坐标，再用 `--data-shape` 或画廊里的「我有什么数据？」收窄，然后用 `--domain` 限定领域。中英俗称写在 `aliases` 里，例如「山峦图」对应山脊图，「雨云图」对应 raincloud，「曼特尔检验」对应 mantel-plot，「桑基图」对应 alluvial。
 
 `docs/llms.txt` is a short index of main figures, one line each. Variants are toggles on the main card, not separate lines.
 

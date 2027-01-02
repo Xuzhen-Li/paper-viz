@@ -1,0 +1,37 @@
+sample,condition,cell_type,count
+C1,Control,CD4 T,217
+C1,Control,CD8 T,193
+C1,Control,B,130
+C1,Control,NK,108
+C1,Control,Mono,174
+C1,Control,DC,44
+C2,Control,CD4 T,204
+C2,Control,CD8 T,156
+C2,Control,B,146
+C2,Control,NK,81
+C2,Control,Mono,243
+C2,Control,DC,64
+C3,Control,CD4 T,305
+C3,Control,CD8 T,151
+C3,Control,B,151
+C3,Control,NK,57
+C3,Control,Mono,205
+C3,Control,DC,55
+S1,Stimulated,CD4 T,163
+S1,Stimulated,CD8 T,217
+S1,Stimulated,B,137
+S1,Stimulated,NK,127
+S1,Stimulated,Mono,184
+S1,Stimulated,DC,73
+S2,Stimulated,CD4 T,170
+S2,Stimulated,CD8 T,224
+S2,Stimulated,B,107
+S2,Stimulated,NK,134
+S2,Stimulated,Mono,202
+S2,Stimulated,DC,73
+S3,Stimulated,CD4 T,149
+S3,Stimulated,CD8 T,227
+S3,Stimulated,B,89
+S3,Stimulated,NK,130
+S3,Stimulated,Mono,174
+S3,Stimulated,DC,86

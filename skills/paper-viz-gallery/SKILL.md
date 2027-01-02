@@ -1,9 +1,10 @@
 ---
 name: paper-viz-gallery
 description: >-
-  Pick a paper-viz figure by category or tag, copy its folder, swap data.csv
-  to the declared columns, and export with pv_save. Use when the user asks for
-  a volcano, Manhattan, PCA, or another chart from this gallery.
+  Pick a paper-viz figure by data shape, domain, category, alias or tag, copy
+  its folder, swap data.csv to the declared columns, and export with pv_save.
+  Use when the user asks for a volcano, Manhattan, PCA, raincloud, or another
+  chart from this gallery.
 ---
 
 # paper-viz gallery
@@ -29,14 +30,29 @@ description: >-
 | `code` / `data` | `plot.R`（或 `plot.py`）与 `data.csv` |
 | `preview` | `preview.png` |
 | `github_code` / `github_data` / `github_dir` | GitHub blob 链接 |
+| `domains` | 研究领域，如 `single-cell`、`clinical-survival` |
+| `data_shapes` | 数据结构，如 `embedding`、`time-to-event`、`matrix` |
+| `chart_family` | 图形家族，如 `distribution`、`matrix-heatmap` |
+| `visual_style` | `house` / `legacy` 以及 circular、faceted、with-table 等 |
+| `aliases` | 中英俗称，如 山峦图、雨云图、曼特尔检验、桑基图 |
+| `question` | 这张图回答的科学问题 |
+| `alternatives` | 相近图 slug 与何时改用 |
+| `panels` | 面板数 |
 
 `category` 只可能是 `distribution`、`comparison`、`correlation`、`composition`、`heatmap`、`dimension-reduction`、`differential-expression`、`enrichment`、`population-genetics`、`genome`、`phylogeny`、`network`、`microbiome-ecology`、`clinical`、`layout`、`schematic`。
 
+词表在 `catalog.json` 的 `taxonomy`，源文件是 `catalog/taxonomy.yaml`。不要手改 catalog。
+
 ## 检索
 
-1. 读 `catalog.json` 的 `figures`。
-2. 用 `category` 或 `tags` 过滤（例如 `category == "population-genetics"`，或 `tags` 含 `manhattan`）。
-3. 命中后读 `dir`、`lang`、`data_columns`、`customize`、`when_to_use`。
+1. 优先跑 `python3 tools/find_figure.py`。可加 `--domain`、`--data-shape`、`--family`、`--lang`、`--cells`、`--list-facets`、`--alternatives <slug>`。
+2. 关键词会匹配 `aliases`，所以「山峦图」「雨云图」「曼特尔检验」「桑基图」都能命中。
+3. 也可以读 `catalog.json` 的 `figures`，用 `category`、`tags`、`domains` 或 `data_shapes` 过滤。
+4. 命中后读 `dir`、`lang`、`data_columns`、`customize`、`when_to_use`、`question`、`alternatives`。
+
+## 按数据结构选图
+
+先判断用户手里的表：分组数值、配对、单变量分布、两个连续变量、矩阵、集合、组成、流向、网络边、树、基因组坐标、降维坐标、空间坐标、时间序列、生存时间、效应量与区间、模型评分。用 `--data-shape` 取出候选，再用 `--domain` 收窄。相近图看 `alternatives`。
 
 ## R 图：复制、换数据、改参数
 
