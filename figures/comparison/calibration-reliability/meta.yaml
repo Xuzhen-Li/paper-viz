@@ -4,8 +4,15 @@ title: "Reliability diagrams with ECE"
 title_zh: "可靠性图（校准曲线）与 ECE"
 slug: calibration-reliability
 category: comparison
-tags: [calibration, reliability-diagram, llm, classifier, ece]
-packages: [matplotlib, numpy]
+tags:
+  - 'calibration'
+  - 'reliability-diagram'
+  - 'llm'
+  - 'classifier'
+  - 'ece'
+packages:
+  - 'matplotlib'
+  - 'numpy'
 lang: Python
 style: house
 data_columns:

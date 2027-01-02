@@ -8726,7 +8726,9 @@
         "ribbon"
       ],
       "packages": [
-        "ggplot2"
+        "ggplot2",
+        "matplotlib",
+        "numpy"
       ],
       "data_columns": {
         "x": "有序自变量，这里是天数（数值）",
@@ -10301,7 +10303,9 @@
         "log2FC"
       ],
       "packages": [
-        "ggplot2"
+        "ggplot2",
+        "matplotlib",
+        "numpy"
       ],
       "data_columns": {
         "gene": "基因或特征编号（字符串）",
@@ -20097,7 +20101,8 @@
       "packages": [
         "matplotlib",
         "numpy",
-        "pandas"
+        "pandas",
+        "scipy"
       ],
       "data_columns": {
         "taxon": "物种",
@@ -21464,7 +21469,8 @@
       "packages": [
         "matplotlib",
         "numpy",
-        "pandas"
+        "pandas",
+        "scipy"
       ],
       "data_columns": {
         "gene": "基因",

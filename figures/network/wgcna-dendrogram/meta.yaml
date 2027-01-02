@@ -12,6 +12,7 @@ packages:
   - 'matplotlib'
   - 'numpy'
   - 'pandas'
+  - 'scipy'
 data_columns:
   gene: '基因'
   module: '模块'

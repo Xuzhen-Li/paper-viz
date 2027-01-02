@@ -10,6 +10,8 @@ tags:
   - log2FC
 packages:
   - ggplot2
+  - 'matplotlib'
+  - 'numpy'
 data_columns:
   gene: 基因或特征编号（字符串）
   log2_fold_change: log2 倍数变化（数值）

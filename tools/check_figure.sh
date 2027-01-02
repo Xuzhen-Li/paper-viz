@@ -40,7 +40,7 @@ if [ -f meta.yaml ] && grep -Eq '^lang:[[:space:]]*drawio[[:space:]]*$' meta.yam
     exit 1
   fi
   check_preview_size preview.png meta.yaml || exit 1
-  if grep -RInE --exclude='*.png' --exclude='*.pdf' '(/Users/|/home/|[A-Za-z]:\\)' .; then
+  if grep -RInE --exclude='*.png' --exclude='*.pdf' '(/Users/|/home/|(^|[^A-Za-z0-9_])[A-Za-z]:\\)' .; then
     echo "absolute path in $REL" >&2
     exit 1
   fi
@@ -55,7 +55,7 @@ fi
 if [ -f make_data.R ]; then
   Rscript make_data.R
 elif [ -f make_data.py ]; then
-  "${PYTHON:-python3}" make_data.py
+  "${PYTHON:-python3}" "$ROOT/tools/run_make_data.py"
 else
   echo "no make_data script" >&2
   exit 1
@@ -79,7 +79,7 @@ if [ ! -f preview.png ]; then
 fi
 check_preview_size preview.png meta.yaml || exit 1
 
-if grep -RInE --exclude='*.png' --exclude='*.pdf' '(/Users/|/home/|[A-Za-z]:\\)' .; then
+if grep -RInE --exclude='*.png' --exclude='*.pdf' '(/Users/|/home/|(^|[^A-Za-z0-9_])[A-Za-z]:\\)' .; then
   echo "absolute path in $REL" >&2
   exit 1
 fi

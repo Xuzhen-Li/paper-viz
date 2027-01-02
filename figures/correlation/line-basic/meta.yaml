@@ -8,6 +8,8 @@ tags:
   - ribbon
 packages:
   - ggplot2
+  - 'matplotlib'
+  - 'numpy'
 data_columns:
   x: 有序自变量，这里是天数（数值）
   y: 相对丰度（数值）

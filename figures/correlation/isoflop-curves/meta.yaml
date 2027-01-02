@@ -3,8 +3,16 @@ title: IsoFLOP curves with compute-optimal fit
 title_zh: 等计算量（IsoFLOP）曲线与最优模型规模拟合
 slug: isoflop-curves
 category: correlation
-tags: [scaling-law, llm, isoflop, log-scale, power-law, ai4science]
-packages: [matplotlib, numpy]
+tags:
+  - 'scaling-law'
+  - 'llm'
+  - 'isoflop'
+  - 'log-scale'
+  - 'power-law'
+  - 'ai4science'
+packages:
+  - 'matplotlib'
+  - 'numpy'
 lang: Python
 style: house
 cells: '3x1'
