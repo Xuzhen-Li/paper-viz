@@ -7,8 +7,18 @@ slug: 'agent-eval-dashboard'
 version: 2
 targets_id: 'C05'
 category: 'composition'
-tags: ['agent', 'evaluation', 'pareto', 'cost', 'confidence-interval', 'dashboard', 'house-style']
-packages: ['matplotlib', 'numpy', 'scipy']
+tags:
+  - 'agent'
+  - 'evaluation'
+  - 'pareto'
+  - 'cost'
+  - 'confidence-interval'
+  - 'dashboard'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'scipy'
 lang: 'Python'
 style: 'house'
 cells: '4x2'

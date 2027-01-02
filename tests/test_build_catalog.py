@@ -79,9 +79,19 @@ class VectorSvgTest(unittest.TestCase):
         self.assertIsInstance(parsed["packages"], list)
         self.assertIn("scipy", parsed["packages"])
 
+    def test_fallback_parser_reads_quoted_column_names(self) -> None:
+        parsed = self.mod._parse_fallback(
+            (ROOT / "figures/heatmap/confusion-matrix/meta.yaml").read_text(encoding="utf-8")
+        )
+        self.assertEqual(list(parsed["data_columns"]), ["true", "predicted", "count"])
+        parsed = self.mod._parse_fallback(
+            (ROOT / "figures/comparison/caterpillar-re/meta.yaml").read_text(encoding="utf-8")
+        )
+        self.assertEqual(list(parsed["data_columns"]), ["group", "y"])
+
     def test_committed_schematics_are_vector(self) -> None:
         svgs = sorted((ROOT / "figures" / "schematic").glob("*/figure.svg"))
-        self.assertGreaterEqual(len(svgs), 21)
+        self.assertEqual(len(svgs), 63)
         for svg in svgs:
             self.mod.check_vector_svg(svg)
 

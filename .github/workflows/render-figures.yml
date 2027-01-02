@@ -131,7 +131,7 @@ jobs:
               if printf '%s\n' "$CHANGED" | grep -Eq '^(styles|tests)/'; then
                 FORCE_ALL=true
               fi
-              if printf '%s\n' "$CHANGED" | grep -Eq '^tools/(check_figure\.sh|check_png_grid\.sh|blocklist\.txt|check_all\.sh|build_catalog\.py|r-packages\.txt)$'; then
+              if printf '%s\n' "$CHANGED" | grep -Eq '^tools/(check_figure\.sh|run_make_data\.py|check_png_grid\.sh|blocklist\.txt|check_all\.sh|build_catalog\.py|r-packages\.txt)$'; then
                 FORCE_ALL=true
               fi
               # A change to this workflow (fonts, R setup, render logic) is checked by a full render.
@@ -373,7 +373,7 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --upgrade pip
-          python -m pip install matplotlib numpy pandas
+          python -m pip install matplotlib numpy pandas scipy
           echo "PYTHON=$(command -v python)" >> "$GITHUB_ENV"
 
       - name: Render and check figures
@@ -403,7 +403,7 @@ jobs:
               if [ -f make_data.R ]; then
                 Rscript make_data.R || exit 1
               elif [ -f make_data.py ]; then
-                "$py" make_data.py || exit 1
+                "$py" "$GITHUB_WORKSPACE/tools/run_make_data.py" || exit 1
               else
                 echo "no make_data script in $dir" >&2
                 exit 1

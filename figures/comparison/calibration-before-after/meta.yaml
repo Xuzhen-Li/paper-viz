@@ -5,8 +5,17 @@ title_zh: '温度缩放前后的可靠性图对照（含 ECE）'
 slug: 'calibration-before-after'
 version: 2
 category: 'comparison'
-tags: ['calibration', 'reliability-diagram', 'temperature-scaling', 'ece', 'classifier', 'house-style']
-packages: ['matplotlib', 'numpy', 'scipy']
+tags:
+  - 'calibration'
+  - 'reliability-diagram'
+  - 'temperature-scaling'
+  - 'ece'
+  - 'classifier'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'scipy'
 lang: 'Python'
 style: 'house'
 targets_id: 'C06'

@@ -12,6 +12,7 @@ packages:
   - 'matplotlib'
   - 'numpy'
   - 'pandas'
+  - 'scipy'
 data_columns:
   taxon: '物种'
   mean_abundance: '平均相对丰度'

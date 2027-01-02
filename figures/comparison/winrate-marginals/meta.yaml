@@ -5,8 +5,18 @@ title_zh: '胜率矩阵 + 顶部平均胜率 + 右侧对局数'
 slug: 'winrate-marginals'
 version: 1
 category: 'comparison'
-tags: ['win-rate', 'pairwise', 'arena', 'heatmap', 'marginals', 'wilson', 'house-style']
-packages: ['matplotlib', 'numpy', 'scipy']
+tags:
+  - 'win-rate'
+  - 'pairwise'
+  - 'arena'
+  - 'heatmap'
+  - 'marginals'
+  - 'wilson'
+  - 'house-style'
+packages:
+  - 'matplotlib'
+  - 'numpy'
+  - 'scipy'
 lang: 'Python'
 style: 'house'
 cells: '4x2'
