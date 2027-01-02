@@ -38,8 +38,44 @@
   }
   input[type="search"] { flex: 1 1 auto; min-width: 0; width: auto; }
   #tag { flex: 0 1 220px; min-width: 7.2rem; max-width: 42%; }
-  .filter-row { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; margin: 0 0 8px; }
-  .filter-label { flex: none; color: #6b7280; font-size: 0.8rem; }
+  .filter-row { display: flex; flex-wrap: nowrap; gap: 8px; align-items: center; margin: 0 0 8px; min-width: 0; max-width: 100%; }
+  .filter-label { flex: none; color: #6b7280; font-size: 0.8rem; min-width: 4.6rem; }
+  .chooser, .decision {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 12px 16px 4px;
+    min-width: 0;
+  }
+  .chooser h2, .decision h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  .chooser p, .decision p { margin: 4px 0 8px; color: #3d4a5c; }
+  .chooser-steps { display: grid; gap: 10px; min-width: 0; }
+  .chooser-steps > * { min-width: 0; }
+  .chooser-results { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 10px; }
+  @media (min-width: 720px) { .chooser-results { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .chooser-card {
+    border: 1px solid #e6e8eb;
+    border-radius: 12px;
+    background: #fff;
+    padding: 10px 12px;
+  }
+  .chooser-card button.linkish {
+    border: 0;
+    background: transparent;
+    color: #134aa3;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 650;
+  }
+  .decision table { background: #fff; }
+  .decision td button {
+    border: 0;
+    background: transparent;
+    color: #134aa3;
+    padding: 0;
+    cursor: pointer;
+    font: inherit;
+  }
   .chips {
     display: flex;
     flex-wrap: nowrap;
@@ -231,6 +267,9 @@
     .intro-inner { padding: 10px 12px 8px; }
     .intro-hero { display: none; }
     footer .inner { padding: 10px 12px 14px; }
+    .chooser, .decision { padding: 10px 12px 4px; }
+    .tools { flex-wrap: wrap; }
+    #tag { max-width: 100%; flex: 1 1 100%; }
   }
 </style>
 </head>
@@ -245,6 +284,7 @@
       <p id="stats">加载中…</p>
       <div class="cta">
         <a class="primary" href="#gallery">浏览全部图 ↓</a>
+        <a href="#chooser">我有什么数据？ / Chart chooser</a>
         <a href="#schematics"><span>图示与架构</span> / <span>Schematics</span></a>
         <a class="text-link" href="https://github.com/Xuzhen-Li/paper-viz#快速开始--quick-start">快速开始（GitHub）</a>
       </div>
@@ -276,15 +316,78 @@
   </div>
   </div>
 </section>
+<section class="chooser" id="chooser" aria-labelledby="chooser-h">
+  <h2 id="chooser-h">我有什么数据？ / What data do I have?</h2>
+  <p lang="zh-CN">先选数据结构，再按领域收窄。结果来自 catalog.json 的 data_shapes、domains 和 alternatives。</p>
+  <p lang="en">Start from the data shape, then narrow by domain. Suggestions come from catalog.json.</p>
+  <div class="chooser-steps">
+    <div class="filter-row">
+      <span class="filter-label">数据结构</span>
+      <div id="chooser-shapes" class="chips" role="group" aria-label="数据结构"></div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">领域</span>
+      <div id="chooser-domains" class="chips" role="group" aria-label="领域"></div>
+    </div>
+  </div>
+  <div id="chooser-results" class="chooser-results"></div>
+</section>
+<section class="decision" id="decision" aria-labelledby="decision-h">
+  <h2 id="decision-h">问题 → 图型 / Decision tree</h2>
+  <p>按要回答的问题选图。点图名会打开对应卡片，并带上当前筛选。</p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>问题</th><th>先看这些图</th></tr></thead>
+      <tbody>
+        <tr><td>多组分布的形状和重叠？</td><td><button type="button" data-slug="ridgeline">山脊图 / 山峦图</button> · <button type="button" data-slug="raincloud">雨云图</button> · <button type="button" data-slug="violin">小提琴图</button></td></tr>
+        <tr><td>两组或多组均值和区间？</td><td><button type="button" data-slug="mean-ci-dot">均值置信区间</button> · <button type="button" data-slug="house-bar">带原始点的柱图</button> · <button type="button" data-slug="gardner-altman">估计图</button></td></tr>
+        <tr><td>配对或前后变化？</td><td><button type="button" data-slug="raincloud-paired">配对雨云图</button> · <button type="button" data-slug="paired-spaghetti">配对连线</button> · <button type="button" data-slug="slope-chart">斜率图</button></td></tr>
+        <tr><td>两个连续变量的关系？</td><td><button type="button" data-slug="scatter">回归散点</button> · <button type="button" data-slug="hexbin">六边形分箱</button> · <button type="button" data-slug="correlation-matrix">相关矩阵</button></td></tr>
+        <tr><td>组成或流向？</td><td><button type="button" data-slug="stacked-bar">堆积柱</button> · <button type="button" data-slug="alluvial">桑基 / 冲积图</button> · <button type="button" data-slug="upset">UpSet</button></td></tr>
+        <tr><td>差异表达？</td><td><button type="button" data-slug="volcano">火山图</button> · <button type="button" data-slug="ma-plot">MA 图</button> · <button type="button" data-slug="heatmap">聚类热图</button></td></tr>
+        <tr><td>通路富集？</td><td><button type="button" data-slug="enrichment-dot">富集气泡图</button> · <button type="button" data-slug="gsea">GSEA</button> · <button type="button" data-slug="enrichment-network">富集网络</button></td></tr>
+        <tr><td>样本或细胞分群？</td><td><button type="button" data-slug="pca-biplot">PCA</button> · <button type="button" data-slug="umap-tsne">UMAP / t-SNE</button> · <button type="button" data-slug="spatial-spot-map">空间 spot 图</button></td></tr>
+        <tr><td>全基因组关联？</td><td><button type="button" data-slug="gwas-manhattan">曼哈顿图</button> · <button type="button" data-slug="gwas-regional">区域关联图</button> · <button type="button" data-slug="ld-triangle">LD 三角热图</button></td></tr>
+        <tr><td>生存或临床模型？</td><td><button type="button" data-slug="km-risk-table">生存曲线 + 风险表</button> · <button type="button" data-slug="forest-with-table">森林图附表</button> · <button type="button" data-slug="roc">ROC</button></td></tr>
+        <tr><td>环境与群落相关？</td><td><button type="button" data-slug="mantel-plot">曼特尔检验</button> · <button type="button" data-slug="rda-biplot">RDA</button> · <button type="button" data-slug="nmds">NMDS</button></td></tr>
+        <tr><td>模型评估？</td><td><button type="button" data-slug="scaling-law">缩放定律</button> · <button type="button" data-slug="calibration-reliability">校准曲线</button> · <button type="button" data-slug="winrate-marginals">胜率矩阵</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
 <header id="gallery">
   <div class="header-inner">
   <div class="tools">
-    <input id="q" type="search" placeholder="搜索标题、用途或列名" aria-label="搜索">
+    <input id="q" type="search" placeholder="搜索标题、别名、用途或列名，例如 山峦图" aria-label="搜索">
     <select id="tag" aria-label="标签"><option value="">全部标签</option></select>
   </div>
   <div class="filter-row">
     <span class="filter-label">任务</span>
     <div id="tasks" class="chips" role="group" aria-label="任务"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">领域</span>
+    <div id="domains" class="chips" role="group" aria-label="领域"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">数据结构</span>
+    <div id="shapes" class="chips" role="group" aria-label="数据结构"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">图形家族</span>
+    <div id="families" class="chips" role="group" aria-label="图形家族"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">视觉风格</span>
+    <div id="styles" class="chips" role="group" aria-label="视觉风格"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">语言</span>
+    <div id="langs" class="chips" role="group" aria-label="语言"></div>
+  </div>
+  <div class="filter-row">
+    <span class="filter-label">画布格数</span>
+    <div id="cells" class="chips" role="group" aria-label="画布格数"></div>
   </div>
   </div>
 </header>
@@ -294,8 +397,8 @@
 </main>
 <section id="schematics" class="schem-section" aria-labelledby="schem-h">
   <h2 id="schem-h"><span lang="en">Schematics</span> / <span lang="zh-CN">流程图</span></h2>
-  <p class="lead" lang="zh-CN"><span>图库共有144张图。其中有123张数据图。figures/schematic/中有21个示意图模板。示意图有单独的画廊部分。它们被分开计算。每个模板文件夹包含template.drawio和figure.svg以及preview.png。这里没有数据文件。多数模板没有绘图脚本；selective-sweep-concept 另带 build.py，可重新生成上述文件。figure.svg中的文本是可编辑的矢量文本。文本不是图片。</span></p>
-  <p class="lead" lang="en"><span>The gallery has 144 figures in total. There are 123 data figures. There are 21 schematic templates in figures/schematic/. Schematics have their own gallery section. They are counted separately. Each template folder has template.drawio and figure.svg and preview.png. There is no data file. Most templates have no plot script; selective-sweep-concept also ships build.py, which regenerates these files. Text in figure.svg is editable vector text. Text is not pictures.</span></p>
+  <p class="lead" lang="zh-CN" id="schem-lead-zh">示意图有单独的画廊部分，并与数据图分开计算。每个模板文件夹包含 template.drawio、figure.svg 以及 preview.png。这里没有数据文件。多数模板没有绘图脚本；selective-sweep-concept 另带 build.py，可重新生成上述文件。figure.svg 中的文本是可编辑的矢量文本。文本不是图片。</p>
+  <p class="lead" lang="en" id="schem-lead-en">Schematics have their own gallery section and are counted separately from data figures. Each template folder has template.drawio, figure.svg and preview.png. There is no data file. Most templates have no plot script; selective-sweep-concept also ships build.py, which regenerates these files. Text in figure.svg is editable vector text. Text is not pictures.</p>
   <div id="schem-grid" class="grid"></div>
 </section>
 <footer>
@@ -370,9 +473,18 @@ const state = {
   figures: [],
   bySlug: {},
   tasks: [],
+  taxonomy: {},
   rawBase: RAW_DEFAULT,
   blobBase: BLOB_DEFAULT,
   task: "",
+  domains: [],
+  shapes: [],
+  families: [],
+  styles: [],
+  langs: [],
+  cells: [],
+  chooserShape: "",
+  chooserDomain: "",
   shown: {}
 };
 const grid = document.querySelector("#grid");
@@ -383,6 +495,7 @@ const tasksEl = document.querySelector("#tasks");
 const dlg = document.querySelector("#dlg");
 let syncing = false;
 let loadToken = 0;
+let schematicExtra = 0;
 
 function joinUrl(base, path) {
   return String(base || "").replace(/\/$/, "") + "/" + String(path || "").replace(/^\/+/, "");
@@ -409,19 +522,95 @@ function variantFigs(main) {
 
 function cardBlob(main) {
   const bits = [main.search_text || ""];
-  variantFigs(main).forEach((fig) => bits.push(fig.search_text || ""));
-  return bits.join("\n");
+  (main.aliases || []).forEach((alias) => bits.push(String(alias)));
+  variantFigs(main).forEach((fig) => {
+    bits.push(fig.search_text || "");
+    (fig.aliases || []).forEach((alias) => bits.push(String(alias)));
+  });
+  return bits.join("\n").toLowerCase();
+}
+
+function membersOf(main) {
+  return [main, ...variantFigs(main)];
+}
+
+function anyMember(main, pred) {
+  return membersOf(main).some(pred);
+}
+
+function listHas(values, selected) {
+  if (!selected.length) return true;
+  const have = new Set((values || []).map((item) => String(item)));
+  return selected.some((item) => have.has(item));
+}
+
+function figCells(fig) {
+  return fig.canvas && fig.canvas.cells ? String(fig.canvas.cells) : "";
 }
 
 function cardMatches(main) {
   if (state.task && main.task !== state.task) return false;
+  if (state.domains.length && !anyMember(main, (fig) => listHas(fig.domains, state.domains))) return false;
+  if (state.shapes.length && !anyMember(main, (fig) => listHas(fig.data_shapes, state.shapes))) return false;
+  if (state.families.length && !anyMember(main, (fig) => state.families.includes(fig.chart_family))) return false;
+  if (state.styles.length && !anyMember(main, (fig) => listHas(fig.visual_style, state.styles))) return false;
+  if (state.langs.length && !anyMember(main, (fig) => state.langs.includes(fig.lang))) return false;
+  if (state.cells.length && !anyMember(main, (fig) => state.cells.includes(figCells(fig)))) return false;
   if (tagSelect.value) {
-    const tagged = [main, ...variantFigs(main)].some((fig) => (fig.tags || []).includes(tagSelect.value));
+    const tagged = membersOf(main).some((fig) => (fig.tags || []).includes(tagSelect.value));
     if (!tagged) return false;
   }
   const query = q.value.trim().toLowerCase();
   if (!query) return true;
   return cardBlob(main).includes(query);
+}
+
+function vocabList(key) {
+  return (state.taxonomy && state.taxonomy[key]) || [];
+}
+
+function vocabLabel(item) {
+  if (!item) return "";
+  if (typeof item === "string") return item;
+  return (item.zh || item.id) + (item.en ? " " + item.en : "");
+}
+
+function toggleValue(list, value) {
+  const index = list.indexOf(value);
+  if (index >= 0) list.splice(index, 1);
+  else list.push(value);
+}
+
+function writeFiltersToUrl() {
+  const params = new URLSearchParams();
+  if (q.value.trim()) params.set("q", q.value.trim());
+  if (state.task) params.set("task", state.task);
+  if (tagSelect.value) params.set("tag", tagSelect.value);
+  if (state.domains.length) params.set("domain", state.domains.join(","));
+  if (state.shapes.length) params.set("shape", state.shapes.join(","));
+  if (state.families.length) params.set("family", state.families.join(","));
+  if (state.styles.length) params.set("style", state.styles.join(","));
+  if (state.langs.length) params.set("lang", state.langs.join(","));
+  if (state.cells.length) params.set("cells", state.cells.join(","));
+  const search = params.toString();
+  const next = location.pathname + (search ? "?" + search : "") + location.hash;
+  if (next !== location.pathname + location.search + location.hash) {
+    history.replaceState(null, "", next);
+  }
+}
+
+function readFiltersFromUrl() {
+  const params = new URLSearchParams(location.search);
+  q.value = params.get("q") || "";
+  state.task = params.get("task") || "";
+  tagSelect.value = params.get("tag") || "";
+  const split = (key) => (params.get(key) || "").split(",").map((item) => item.trim()).filter(Boolean);
+  state.domains = split("domain");
+  state.shapes = split("shape");
+  state.families = split("family");
+  state.styles = split("style");
+  state.langs = split("lang");
+  state.cells = split("cells");
 }
 
 function preferredSlug(main) {
@@ -448,12 +637,35 @@ function shortCanvas(fig) {
   return /^\d+(?:\.\d+)? × \d+(?:\.\d+)? mm$/.test(label) ? label : "";
 }
 
+function catalogCounts() {
+  const data = dataFigures();
+  const schematics = state.figures.filter(isSchematic).length + schematicExtra;
+  return {
+    cards: mains().length,
+    data: data.length,
+    schematics: schematics,
+    total: data.length + schematics,
+    r: data.filter((fig) => fig.lang === "R").length,
+    python: data.filter((fig) => fig.lang === "Python").length
+  };
+}
+
 function renderStats(shownCount) {
-  const cards = mains().length;
-  const total = dataFigures().length;
-  let text = cards + " 张卡片 · " + total + " 张图";
-  if (shownCount !== cards) text += " · 当前 " + shownCount + " 张卡片";
+  const counts = catalogCounts();
+  const cards = mains();
+  const cardR = cards.filter((fig) => fig.lang === "R").length;
+  const cardPython = cards.filter((fig) => fig.lang === "Python").length;
+  let text = counts.cards + " 张卡片 · " + counts.data + " 张数据图 · 卡片 R " + cardR + " / Python " + cardPython;
+  if (shownCount !== counts.cards) text += " · 当前 " + shownCount + " 张卡片";
   document.querySelector("#stats").textContent = text;
+  const zh = document.querySelector("#schem-lead-zh");
+  const en = document.querySelector("#schem-lead-en");
+  if (zh) {
+    zh.textContent = "图库共有" + counts.total + "张图。其中有" + counts.data + "张数据图（R " + counts.r + "，Python " + counts.python + "）。示意图 " + counts.schematics + " 个，有单独的画廊部分，并与数据图分开计算。每个模板文件夹包含 template.drawio、figure.svg 以及 preview.png。这里没有数据文件。多数模板没有绘图脚本；selective-sweep-concept 另带 build.py，可重新生成上述文件。figure.svg 中的文本是可编辑的矢量文本。文本不是图片。";
+  }
+  if (en) {
+    en.textContent = "The gallery has " + counts.total + " figures in total. There are " + counts.data + " data figures (R " + counts.r + ", Python " + counts.python + "). There are " + counts.schematics + " schematic templates. Schematics have their own gallery section and are counted separately. Each template folder has template.drawio, figure.svg and preview.png. There is no data file. Most templates have no plot script; selective-sweep-concept also ships build.py, which regenerates these files. Text in figure.svg is editable vector text. Text is not pictures.";
+  }
 }
 
 function chipButton(label, pressed, onClick) {
@@ -463,6 +675,42 @@ function chipButton(label, pressed, onClick) {
   btn.setAttribute("aria-pressed", pressed ? "true" : "false");
   btn.addEventListener("click", onClick);
   return btn;
+}
+
+function renderChipGroup(el, items, selected, onToggle, allLabel) {
+  if (!el) return;
+  el.replaceChildren();
+  el.appendChild(chipButton(allLabel, selected.length === 0, () => {
+    selected.splice(0, selected.length);
+    render();
+  }));
+  items.forEach((item) => {
+    const id = item.id || item;
+    const count = item.count;
+    if (!count && !selected.includes(id)) return;
+    const label = (item.label || id) + (count != null ? " " + count : "");
+    el.appendChild(chipButton(label, selected.includes(id), () => {
+      toggleValue(selected, id);
+      render();
+    }));
+  });
+}
+
+function facetCounts(cards, getter) {
+  const counts = {};
+  cards.forEach((main) => {
+    const values = new Set();
+    membersOf(main).forEach((fig) => {
+      const got = getter(fig);
+      (Array.isArray(got) ? got : [got]).forEach((value) => {
+        if (value) values.add(String(value));
+      });
+    });
+    values.forEach((value) => {
+      counts[value] = (counts[value] || 0) + 1;
+    });
+  });
+  return counts;
 }
 
 function renderFilters() {
@@ -480,6 +728,116 @@ function renderFilters() {
       state.task = state.task === task.id ? "" : task.id;
       render();
     }));
+  });
+  const domainCounts = facetCounts(cards, (fig) => fig.domains || []);
+  renderChipGroup(
+    document.querySelector("#domains"),
+    vocabList("domains").map((item) => ({ id: item.id, label: vocabLabel(item), count: domainCounts[item.id] || 0 })),
+    state.domains,
+    null,
+    "全部领域"
+  );
+  const shapeCounts = facetCounts(cards, (fig) => fig.data_shapes || []);
+  renderChipGroup(
+    document.querySelector("#shapes"),
+    vocabList("data_shapes").map((item) => ({ id: item.id, label: vocabLabel(item), count: shapeCounts[item.id] || 0 })),
+    state.shapes,
+    null,
+    "全部结构"
+  );
+  const familyCounts = facetCounts(cards, (fig) => fig.chart_family);
+  renderChipGroup(
+    document.querySelector("#families"),
+    vocabList("chart_families").map((item) => ({ id: item.id, label: vocabLabel(item), count: familyCounts[item.id] || 0 })),
+    state.families,
+    null,
+    "全部家族"
+  );
+  const styleCounts = facetCounts(cards, (fig) => fig.visual_style || []);
+  renderChipGroup(
+    document.querySelector("#styles"),
+    vocabList("visual_styles").map((item) => ({ id: item.id, label: vocabLabel(item), count: styleCounts[item.id] || 0 })),
+    state.styles,
+    null,
+    "全部风格"
+  );
+  const langCounts = facetCounts(cards, (fig) => fig.lang);
+  renderChipGroup(
+    document.querySelector("#langs"),
+    ["R", "Python"].map((id) => ({ id: id, label: id, count: langCounts[id] || 0 })),
+    state.langs,
+    null,
+    "全部语言"
+  );
+  const cellCounts = facetCounts(cards, (fig) => figCells(fig));
+  const cellIds = Object.keys(cellCounts).sort();
+  renderChipGroup(
+    document.querySelector("#cells"),
+    cellIds.map((id) => ({ id: id, label: id, count: cellCounts[id] })),
+    state.cells,
+    null,
+    "全部格数"
+  );
+}
+
+function chooserMatches() {
+  return mains().filter((main) => {
+    if (state.chooserShape && !anyMember(main, (fig) => (fig.data_shapes || []).includes(state.chooserShape))) return false;
+    if (state.chooserDomain && !anyMember(main, (fig) => (fig.domains || []).includes(state.chooserDomain))) return false;
+    return Boolean(state.chooserShape || state.chooserDomain);
+  }).slice(0, 6);
+}
+
+function renderChooser() {
+  const shapeEl = document.querySelector("#chooser-shapes");
+  const domainEl = document.querySelector("#chooser-domains");
+  const results = document.querySelector("#chooser-results");
+  if (!shapeEl || !domainEl || !results) return;
+  const cards = mains();
+  const shapeCounts = facetCounts(cards, (fig) => fig.data_shapes || []);
+  shapeEl.replaceChildren();
+  vocabList("data_shapes").forEach((item) => {
+    const count = shapeCounts[item.id] || 0;
+    if (!count) return;
+    shapeEl.appendChild(chipButton(vocabLabel(item) + " " + count, state.chooserShape === item.id, () => {
+      state.chooserShape = state.chooserShape === item.id ? "" : item.id;
+      renderChooser();
+    }));
+  });
+  const domainCounts = facetCounts(cards, (fig) => fig.domains || []);
+  domainEl.replaceChildren();
+  vocabList("domains").forEach((item) => {
+    const count = domainCounts[item.id] || 0;
+    if (!count) return;
+    domainEl.appendChild(chipButton(vocabLabel(item) + " " + count, state.chooserDomain === item.id, () => {
+      state.chooserDomain = state.chooserDomain === item.id ? "" : item.id;
+      renderChooser();
+    }));
+  });
+  results.replaceChildren();
+  chooserMatches().forEach((main) => {
+    const fig = activeFig(main);
+    const card = document.createElement("article");
+    card.className = "chooser-card";
+    const title = document.createElement("button");
+    title.type = "button";
+    title.className = "linkish";
+    title.textContent = (fig.title_zh || fig.slug) + " / " + (fig.title || fig.slug);
+    title.addEventListener("click", () => openSlug(fig.slug));
+    const question = document.createElement("p");
+    question.textContent = fig.question || fig.when_to_use || "";
+    card.append(title, question);
+    (fig.alternatives || []).forEach((alt) => {
+      const line = document.createElement("p");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "linkish";
+      btn.textContent = alt.slug;
+      btn.addEventListener("click", () => openSlug(alt.slug));
+      line.append(btn, document.createTextNode(alt.when ? " — " + alt.when : ""));
+      card.appendChild(line);
+    });
+    results.appendChild(card);
   });
 }
 
@@ -554,7 +912,9 @@ function renderGrid() {
 
 function render() {
   renderFilters();
+  renderChooser();
   renderGrid();
+  writeFiltersToUrl();
 }
 
 function clearNode(node) {
@@ -664,7 +1024,7 @@ function fillDialog(fig) {
   const img = document.querySelector("#dlg-img");
   img.src = fig.docs_preview;
   img.alt = fig.title_zh || fig.title || "";
-  document.querySelector("#dlg-when").textContent = fig.when_to_use || "";
+  document.querySelector("#dlg-when").textContent = fig.question || fig.when_to_use || "";
   const canvas = document.querySelector("#dlg-canvas");
   if (isSchematic(fig)) canvas.textContent = "";
   else canvas.textContent = fig.canvas && fig.canvas.label ? "画布 " + fig.canvas.label : "画布大小未写在 pv_save 里";
@@ -787,8 +1147,17 @@ dlg.addEventListener("close", () => {
   loadToken += 1;
   clearHash();
 });
-q.addEventListener("input", renderGrid);
-tagSelect.addEventListener("change", renderGrid);
+q.addEventListener("input", () => {
+  renderGrid();
+  writeFiltersToUrl();
+});
+tagSelect.addEventListener("change", () => {
+  renderGrid();
+  writeFiltersToUrl();
+});
+document.querySelectorAll("#decision [data-slug]").forEach((btn) => {
+  btn.addEventListener("click", () => openSlug(btn.getAttribute("data-slug")));
+});
 window.addEventListener("hashchange", () => {
   if (syncing) return;
   const slug = decodeURIComponent(location.hash.replace(/^#/, ""));
@@ -889,7 +1258,9 @@ function loadSchematics(catalogFigures) {
         alt: item.alt_zh + " " + item.alt_en,
         desc: item.desc_zh + " " + item.desc_en
       }));
+      schematicExtra = items.length;
       renderSchematics(items.concat(fromCatalog));
+      renderStats(mains().filter(cardMatches).length);
       // the gallery grid above renders late, so redo the jump for a #schematics link
       if (location.hash === "#schematics") document.querySelector("#schematics").scrollIntoView();
     })
@@ -908,22 +1279,30 @@ fetch("catalog.json")
     state.figures = data.figures || [];
     state.bySlug = Object.fromEntries(state.figures.map((fig) => [fig.slug, fig]));
     state.tasks = data.tasks || [];
+    state.taxonomy = data.taxonomy || {};
     if (data.raw_base) state.rawBase = data.raw_base;
     if (data.github_base) state.blobBase = data.github_base;
-    const tags = new Set(dataFigures().flatMap((fig) => fig.tags || []));
+    const tagCounts = {};
+    dataFigures().forEach((fig) => {
+      (fig.tags || []).forEach((tag) => {
+        tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+      });
+    });
     const current = tagSelect.value;
     tagSelect.replaceChildren();
     const first = document.createElement("option");
     first.value = "";
     first.textContent = "全部标签";
     tagSelect.appendChild(first);
-    [...tags].sort().forEach((value) => {
+    Object.keys(tagCounts).sort().forEach((value) => {
+      if (tagCounts[value] < 2) return;
       const option = document.createElement("option");
       option.value = value;
-      option.textContent = value;
+      option.textContent = value + " (" + tagCounts[value] + ")";
       tagSelect.appendChild(option);
     });
-    tagSelect.value = current;
+    readFiltersFromUrl();
+    if (current && [...tagSelect.options].some((opt) => opt.value === current)) tagSelect.value = current;
     render();
     loadSchematics(state.figures);
     const slug = decodeURIComponent(location.hash.replace(/^#/, ""));

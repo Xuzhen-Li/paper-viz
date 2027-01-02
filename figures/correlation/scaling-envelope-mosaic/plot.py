@@ -102,7 +102,7 @@ ax_a.set_xlabel("Training FLOPs")
 ax_a.set_ylabel("Training loss")
 ylo, yhi = runs.loss.min(), runs.loss.max()
 ax_a.set_ylim(ylo - 0.04 * (yhi - ylo), yhi + 0.04 * (yhi - ylo))
-ax_a.text(0.97, 0.97, "Envelope:\nminimum loss per FLOP", transform=ax_a.transAxes, ha="right", va="top",
+ax_a.text(0.97, 0.97, "Envelope\nminimum loss per FLOP", transform=ax_a.transAxes, ha="right", va="top",
           fontsize=7, color=T_ENV, linespacing=1.2)
 ax_a.text(0.97, 0.80, f"Grey: {n_runs} runs\n({n_sizes} sizes × {n_cycles} cosine cycles)",
           transform=ax_a.transAxes, ha="right", va="top", fontsize=6, color=grey["mid"], linespacing=1.2)

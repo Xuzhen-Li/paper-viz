@@ -1,0 +1,26 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: Cell-type proportion stacked bars with connectors
+title_zh: 带连线的细胞类型比例堆积柱
+slug: cell-proportion-stacked
+category: composition
+tags:
+  - stacked-bar
+  - cell-proportion
+  - single-cell
+  - composition
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  sample: 样本编号（字符串）
+  condition: 条件名称（字符串）
+  cell_type: 细胞类型（字符串）
+  count: 该样本中该类型的细胞数（整数）
+when_to_use: 比较多个样本或条件的细胞类型组成时用：每根柱是一个样本的比例堆积，相邻样本之间用同色半透明带连接同一类型，柱右侧直接标类型名。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`sample_order`、`type_order`、`type_cols`、`bar_width`、`connector_alpha`。本图用 2×2 格（89 × 89 mm）：默认堆积柱是 2×1，但连线、条件括号和右侧类型名在 43 mm 高度里会叠在一起。
+lang: Python
+style: house
+cells: 2x2
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.

@@ -1,0 +1,30 @@
+# Simulated data. References are links only (URL + figure number); no text or images copied.
+title: UMAP coloured by marker-gene expression
+title_zh: 按标记基因表达着色的 UMAP 组图
+slug: umap-feature-expression
+category: dimension-reduction
+tags:
+  - umap
+  - feature-plot
+  - gene-expression
+  - single-cell
+  - house-style
+packages:
+  - matplotlib
+  - numpy
+  - pandas
+data_columns:
+  cell: 细胞编号（字符串）
+  cluster: 细胞群名称（字符串，绘图不读取）
+  umap1: UMAP 第一维坐标（数值）
+  umap2: UMAP 第二维坐标（数值）
+  CD3D: CD3D 对数归一化表达量（数值）
+  CD8A: CD8A 对数归一化表达量（数值）
+  MS4A1: MS4A1 对数归一化表达量（数值）
+  LYZ: LYZ 对数归一化表达量（数值）
+when_to_use: 要在同一套 UMAP 坐标上对照多个标记基因的表达位置时用：每个面板一个基因，低表达细胞为浅灰，高表达用暖色顺序色，右侧共用一条色标。
+customize: 改 `plot.py` 顶部参数块后在本目录运行 `python3 plot.py`；换数据时按列名替换 `data.csv`（`make_data.py` 用固定种子生成模拟数据）。常改项：`genes`（面板基因，须与 CSV 列名一致）、`vmax`（色标上限）、`low_cut`、`point_size`。本图 2×2 格（89 × 89 mm）放 4 个面板。
+lang: Python
+style: house
+cells: 2x2
+references_note: No published reference figure; layout follows the house rules in styles/style-contract.md.
